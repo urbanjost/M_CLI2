@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inset &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4>Variables</h4><ul><li><a href="#variable-i"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>i</a></li><li><a href="#variable-nl"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>nl</a></li></ul>
+<h4>On this page</h4><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#source">Source</a></li></ul>
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul><li><a href="../proc/cget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>cget</a></li><li><a href="../interface/cgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>cgets</a></li><li><a href="../proc/dget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>dget</a></li><li><a href="../interface/dgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>dgets</a></li><li><a href="../interface/get_args.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args</a></li><li><a href="../interface/get_args_fixed_length.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_length</a></li><li><a href="../interface/get_args_fixed_size.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_size</a></li><li><a href="../proc/get_env.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_env</a></li><li><a href="../proc/get_subcommand.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_subcommand</a></li><li><a href="../proc/iget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>iget</a></li><li><a class="more" href="../lists/procedures.html">All 37&hellip;</a></li></ul>
+<h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fid.f90.html">fid.f90</a> <span class="sep">&rsaquo;</span> <a href="../program/test_id.html">test_id</a></div>
+<h1><span class="kind">function</span>inset</h1>
+<div class="sig">character(len=:) <span class="k">function</span> inset(<span class="intent attr-in" title="intent(in)">string</span>) <span class="k">result</span>(longer)</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-string"><td class="name">string</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="result">Result</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-longer"><td class="name">longer</td><td class="type">character(len=:)</td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">function</span> inset(string) <span class="k">result</span>(longer)
+<span class="k">character</span>(<span class="k">len</span>=*),<span class="k">intent</span>(in)  :: string
+<span class="k">character</span>(<span class="k">len</span>=:),<span class="k">allocatable</span> :: longer
+<span class="k">character</span>(<span class="k">len</span>=*),<span class="k">parameter</span>   :: nl=<span class="k">new_line</span>(<span class="s">'a'</span>)
+<span class="k">integer</span>                      :: i
+   longer=<span class="s">''</span>
+   <span class="k">do</span> i=<span class="n">1</span>,<span class="k">len</span>(string)
+      longer=longer//string(i:i)
+      <span class="k">if</span>(string(i:i)<span class="k">.eq.</span>nl)<span class="k">then</span>
+         longer=longer//<span class="s">'   '</span>
+      <span class="k">endif</span>
+   enddo
+<span class="k">end</span> <span class="k">function</span> inset</code></pre></details>
+<h2 id="graphs">Graphs</h2>
+<h3>Called by</h3>
+<div class="graph"><svg width="249pt" height="30pt"
+ viewBox="0 0 249 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/inset.html" fill="white" stroke="none"><rect fill="#0b7285" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="54" height="21.6"/><text x="27" y="-6.1">inset</text></a><a href="../proc/platform.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="90" y="-21.6" width="61.4" height="21.6"/><text x="120.7" y="-6.1">platform</text></a><path d="M89.7,-10.8C81.3,-10.8 72.1,-10.8 63.4,-10.8"/><polygon fill="#8a93a5" points="63.5,-8.4 56.5,-10.8 63.5,-13.3"/><a href="../program/test_id.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="187.4" y="-21.6" width="54" height="21.6"/><text x="214.4" y="-6.1">test_id</text></a><path d="M187.3,-10.8C178.8,-10.8 169.2,-10.8 160,-10.8"/><polygon fill="#8a93a5" points="160.2,-8.4 153.2,-10.8 160.2,-13.3"/></g>
+</svg>
+</div>
+<h2 id="variables">Variables</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-i"><td class="name">i</td><td class="type">integer</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+<tr id="variable-nl"><td class="name">nl</td><td class="type">character(len=*)</td><td class="attributes"><span class="attr attr-parameter">parameter</span></td><td class="default">new_line('a')</td><td></td></tr>
+</tbody>
+</table>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

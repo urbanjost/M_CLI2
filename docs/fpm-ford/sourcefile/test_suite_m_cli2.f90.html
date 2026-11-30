@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test_suite_M_CLI2.f90 &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a class="here" href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><ul><li><a href="../sourcefile/demo1.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo1.f90</a></li><li><a href="../sourcefile/demo11.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo11.f90</a></li><li><a href="../sourcefile/demo12.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo12.f90</a></li><li><a href="../sourcefile/demo13.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo13.f90</a></li><li><a href="../sourcefile/demo14.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo14.f90</a></li><li><a href="../sourcefile/demo15.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo15.f90</a></li><li><a href="../sourcefile/demo16.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo16.f90</a></li><li><a href="../sourcefile/demo18.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo18.f90</a></li><li><a href="../sourcefile/demo2.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo2.f90</a></li><li><a href="../sourcefile/demo3.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo3.f90</a></li><li><a class="more" href="../lists/files.html">All 32&hellip;</a></li></ul>
+<h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<h1><span class="kind">file</span>test_suite_M_CLI2.f90</h1>
+<h2 id="contents">Contents</h2>
+<div class="item" id="program-basic"><h3><a href="../program/basic.html">basic</a></h3>
+<p>STACK OF TESTS &ndash; some systems will have a limit on how much process spawning is allowed</p>
+</div>
+<h2 id="source">Source</h2>
+<pre class="source"><code><a class="ln" id="ln-1" href="#ln-1"></a><span class="k">program</span> basic
+<a class="ln" id="ln-2" href="#ln-2"></a><span class="d">!! STACK OF TESTS -- some systems will have a limit on how much process spawning is allowed</span>
+<a class="ln" id="ln-3" href="#ln-3"></a><span class="k">use</span> M_CLI2,  <span class="k">only</span> : set_args, get_args
+<a class="ln" id="ln-4" href="#ln-4"></a><span class="k">use</span> M_CLI2,  <span class="k">only</span> : get_args_fixed_length, get_args_fixed_size
+<a class="ln" id="ln-5" href="#ln-5"></a><span class="k">implicit</span> <span class="k">none</span>
+<a class="ln" id="ln-6" href="#ln-6"></a>
+<a class="ln" id="ln-7" href="#ln-7"></a><span class="k">integer</span>                      :: casen=<span class="n">0</span>
+<a class="ln" id="ln-8" href="#ln-8"></a>
+<a class="ln" id="ln-9" href="#ln-9"></a><span class="k">integer</span>                      :: x,y,z      
+<a class="ln" id="ln-10" href="#ln-10"></a><span class="k">integer</span>                      :: ithree(<span class="n">3</span>)
+<a class="ln" id="ln-11" href="#ln-11"></a><span class="k">integer</span>,<span class="k">allocatable</span>          :: ints(:)
+<a class="ln" id="ln-12" href="#ln-12"></a>
+<a class="ln" id="ln-13" href="#ln-13"></a><span class="k">real</span>                         :: r_x,r_y,r_z      
+<a class="ln" id="ln-14" href="#ln-14"></a><span class="k">real</span>                         :: rfour(<span class="n">4</span>)
+<a class="ln" id="ln-15" href="#ln-15"></a><span class="k">real</span>,<span class="k">allocatable</span>             :: reals(:)
+<a class="ln" id="ln-16" href="#ln-16"></a>
+<a class="ln" id="ln-17" href="#ln-17"></a><span class="k">logical</span>                      :: l_x,l_y
+<a class="ln" id="ln-18" href="#ln-18"></a><span class="k">logical</span>                      :: lfive(<span class="n">5</span>)
+<a class="ln" id="ln-19" href="#ln-19"></a><span class="k">logical</span>,<span class="k">allocatable</span>          :: logicals(:)
+<a class="ln" id="ln-20" href="#ln-20"></a>
+<a class="ln" id="ln-21" href="#ln-21"></a><span class="k">character</span>(<span class="k">len</span>=<span class="n">30</span>)            :: string     
+<a class="ln" id="ln-22" href="#ln-22"></a>
+<a class="ln" id="ln-23" href="#ln-23"></a><span class="k">complex</span>                      :: c_x, c_y, c_z   <span class="c">! scalars</span>
+<a class="ln" id="ln-24" href="#ln-24"></a><span class="k">complex</span>,<span class="k">allocatable</span>          :: c_aarr(:)       <span class="c">! allocatable array</span>
+<a class="ln" id="ln-25" href="#ln-25"></a><span class="k">complex</span>                      :: c_three(<span class="n">3</span>)      <span class="c">! fixed-size array</span>
+<a class="ln" id="ln-26" href="#ln-26"></a>
+<a class="ln" id="ln-27" href="#ln-27"></a><span class="k">character</span>(<span class="k">len</span>=:),<span class="k">allocatable</span> :: command
+<a class="ln" id="ln-28" href="#ln-28"></a><span class="k">character</span>(<span class="k">len</span>=<span class="n">4096</span>)          :: cmd
+<a class="ln" id="ln-29" href="#ln-29"></a><span class="k">integer</span>                      :: e
+<a class="ln" id="ln-30" href="#ln-30"></a><span class="k">integer</span>                      :: i
+<a class="ln" id="ln-31" href="#ln-31"></a><span class="k">character</span>(<span class="k">len</span>=*),<span class="k">parameter</span>   :: gen=<span class="s">'(*(g0,1x))'</span>
+<a class="ln" id="ln-32" href="#ln-32"></a>
+<a class="ln" id="ln-33" href="#ln-33"></a>   <span class="k">call</span> <span class="k">get_command_argument</span>(<span class="n">0</span>,cmd) <span class="c">! get name of this executable</span>
+<a class="ln" id="ln-34" href="#ln-34"></a>   e=<span class="k">len_trim</span>(cmd)+<span class="n">1</span>
+<a class="ln" id="ln-35" href="#ln-35"></a>   
+<a class="ln" id="ln-36" href="#ln-36"></a>   command=<span class="s">' &amp;
+<a class="ln" id="ln-37" href="#ln-37"></a>   &amp; --ints 11,22,33,b111,o111,z111 &amp;
+<a class="ln" id="ln-38" href="#ln-38"></a>   &amp; -x 10 -y 20 -z 10#30 &amp;
+<a class="ln" id="ln-39" href="#ln-39"></a>   &amp; --ithree -1,-2,-3 &amp;
+<a class="ln" id="ln-40" href="#ln-40"></a>   ! character</span>
+<a class="ln" id="ln-41" href="#ln-41"></a>   &amp; -string <span class="s">"My string,""again"</span> &amp;
+<a class="ln" id="ln-42" href="#ln-42"></a>   <span class="c">! real</span>
+<a class="ln" id="ln-43" href="#ln-43"></a>   &amp; -r_x -<span class="n">8</span> -r_y -<span class="n">88</span> -r_z -<span class="n">888</span> &amp;
+<a class="ln" id="ln-44" href="#ln-44"></a>   &amp; --reals <span class="n">1.2</span>,<span class="n">2.3</span>,<span class="n">3.4</span>,<span class="n">4.5</span>,<span class="n">5.6</span>,<span class="n">6.7</span>,<span class="n">7.8</span> &amp;
+<a class="ln" id="ln-45" href="#ln-45"></a>   &amp; --rfour <span class="n">1.1</span>,<span class="n">2.2</span>,<span class="n">3.3</span>,<span class="n">4.4</span> &amp;
+<a class="ln" id="ln-46" href="#ln-46"></a>   <span class="c">! logical</span>
+<a class="ln" id="ln-47" href="#ln-47"></a>   &amp; --logicals T:.true:<span class="k">.TRUE.</span>:<span class="k">.false.</span>:F:FALSE:TRUE -l_x T -l_y F -lfive T,F,T,F,T &amp; 
+<a class="ln" id="ln-48" href="#ln-48"></a>   <span class="c">! complex</span>
+<a class="ln" id="ln-49" href="#ln-49"></a>   &amp; --c_three -<span class="n">999</span>,-<span class="n">999</span>,-<span class="n">999</span>,-<span class="n">999</span>,-<span class="n">999</span>,-<span class="n">999</span> &amp;
+<a class="ln" id="ln-50" href="#ln-50"></a>   &amp; -c_x -<span class="n">999</span>,-<span class="n">999</span> -c_y -<span class="n">999</span>,-<span class="n">999</span> -c_z -<span class="n">999</span>,-<span class="n">999</span> &amp;
+<a class="ln" id="ln-51" href="#ln-51"></a>   &amp; --c_aarr -<span class="n">999</span>:-<span class="n">999</span>::-<span class="n">999</span>:-<span class="n">999</span> &amp;
+<a class="ln" id="ln-52" href="#ln-52"></a>   <span class="c">! case number</span>
+<a class="ln" id="ln-53" href="#ln-53"></a>   &amp; -casen <span class="n">0</span> &amp;
+<a class="ln" id="ln-54" href="#ln-54"></a>   &amp;<span class="s">'</span>
+<a class="ln" id="ln-55" href="#ln-55"></a>   <span class="k">call</span> readcli()                              <span class="c">! assume initially called with no parameters so that parameters are default values</span>
+<a class="ln" id="ln-56" href="#ln-56"></a>   <span class="k">select</span> <span class="k">case</span>(casen)
+<a class="ln" id="ln-57" href="#ln-57"></a>   <span class="k">case</span>(<span class="n">0</span>)
+<a class="ln" id="ln-58" href="#ln-58"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'COMMAND:'</span>,command
+<a class="ln" id="ln-59" href="#ln-59"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'check defaults'</span>
+<a class="ln" id="ln-60" href="#ln-60"></a>
+<a class="ln" id="ln-61" href="#ln-61"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'default integers'</span>
+<a class="ln" id="ln-62" href="#ln-62"></a>      <span class="k">call</span> printit(<span class="k">all</span>([x,y,z,ints,ithree] == [<span class="n">10</span>,<span class="n">20</span>,<span class="n">30</span>,<span class="n">11</span>,<span class="n">22</span>,<span class="n">33</span>,<span class="n">7</span>,<span class="n">73</span>,<span class="n">273</span>,-<span class="n">1</span>,-<span class="n">2</span>,-<span class="n">3</span>]))
+<a class="ln" id="ln-63" href="#ln-63"></a>
+<a class="ln" id="ln-64" href="#ln-64"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'default reals scalar'</span>
+<a class="ln" id="ln-65" href="#ln-65"></a>      <span class="k">call</span> printit(<span class="k">all</span>([r_x,r_y,r_z] == [-<span class="n">8.0</span>,-<span class="n">88.0</span>,-<span class="n">888.0</span>]))
+<a class="ln" id="ln-66" href="#ln-66"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'default reals fixed array'</span>
+<a class="ln" id="ln-67" href="#ln-67"></a>      <span class="k">call</span> printit(<span class="k">all</span>(rfour == [<span class="n">1.1</span>,<span class="n">2.2</span>,<span class="n">3.3</span>,<span class="n">4.4</span>])) 
+<a class="ln" id="ln-68" href="#ln-68"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'default allocatable array'</span>
+<a class="ln" id="ln-69" href="#ln-69"></a>      <span class="k">write</span>(*,*)reals
+<a class="ln" id="ln-70" href="#ln-70"></a>      <span class="k">write</span>(*,*)[<span class="n">1.2</span>,<span class="n">2.3</span>,<span class="n">3.4</span>,<span class="n">4.5</span>,<span class="n">5.6</span>,<span class="n">6.7</span>,<span class="n">7.8</span>]
+<a class="ln" id="ln-71" href="#ln-71"></a>      <span class="k">call</span> printit(<span class="k">all</span>(reals == [<span class="n">1.2</span>,<span class="n">2.3</span>,<span class="n">3.4</span>,<span class="n">4.5</span>,<span class="n">5.6</span>,<span class="n">6.7</span>,<span class="n">7.8</span>]))
+<a class="ln" id="ln-72" href="#ln-72"></a>
+<a class="ln" id="ln-73" href="#ln-73"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'default logicals'</span>
+<a class="ln" id="ln-74" href="#ln-74"></a>      <span class="k">call</span> printit(<span class="k">all</span>([l_x ,l_y,lfive,logicals]<span class="k">.eqv.</span> &amp;
+<a class="ln" id="ln-75" href="#ln-75"></a>      &amp; [<span class="k">.true.</span>, <span class="k">.false.</span>, <span class="k">.true.</span>, <span class="k">.false.</span>, <span class="k">.true.</span>, <span class="k">.false.</span>, <span class="k">.true.</span>, <span class="k">.true.</span>, <span class="k">.true.</span>, <span class="k">.true.</span>, <span class="k">.false.</span>, <span class="k">.false.</span>, <span class="k">.false.</span>, <span class="k">.true.</span>]))
+<a class="ln" id="ln-76" href="#ln-76"></a>
+<a class="ln" id="ln-77" href="#ln-77"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'default complex'</span>
+<a class="ln" id="ln-78" href="#ln-78"></a>      <span class="k">call</span> printit(<span class="k">all</span>([c_x,c_y,c_z,c_three,c_aarr] ==  [(<span class="k">cmplx</span>(-<span class="n">999</span>,-<span class="n">999</span>),i=<span class="n">1</span>,<span class="n">8</span>)]))
+<a class="ln" id="ln-79" href="#ln-79"></a>
+<a class="ln" id="ln-80" href="#ln-80"></a>      <span class="k">call</span> runit(<span class="s">'-x 4 -y 5 -z 6 -casen 1'</span>)       <span class="c">! now call itself with some values specified</span>
+<a class="ln" id="ln-81" href="#ln-81"></a>   <span class="k">case</span>(<span class="n">1</span>)
+<a class="ln" id="ln-82" href="#ln-82"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'scalar ints'</span>
+<a class="ln" id="ln-83" href="#ln-83"></a>      <span class="k">call</span> printit(<span class="k">all</span>([x,y,z] == [<span class="n">4</span>,<span class="n">5</span>,<span class="n">6</span>]))       <span class="c">! options set on command line in previous case</span>
+<a class="ln" id="ln-84" href="#ln-84"></a>      <span class="k">call</span> runit(<span class="s">'-r_x 40 -r_y 50 -r_z 60 -casen 2'</span>)
+<a class="ln" id="ln-85" href="#ln-85"></a>   <span class="k">case</span>(<span class="n">2</span>)
+<a class="ln" id="ln-86" href="#ln-86"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'scalar reals'</span>
+<a class="ln" id="ln-87" href="#ln-87"></a>      <span class="k">call</span> printit(<span class="k">all</span>([r_x,r_y,r_z] == [<span class="n">40.0</span>,<span class="n">50.0</span>,<span class="n">60.0</span>]))
+<a class="ln" id="ln-88" href="#ln-88"></a>      <span class="k">call</span> runit(<span class="s">'-x 400 -y 500 -z 600 --ints -1,-2,-3 --ithree -11,-22,-33 -casen 3'</span>)
+<a class="ln" id="ln-89" href="#ln-89"></a>   <span class="k">case</span>(<span class="n">3</span>)
+<a class="ln" id="ln-90" href="#ln-90"></a>      <span class="k">call</span> printit(<span class="k">all</span>([x,y,z,ints,ithree] == [<span class="n">400</span>,<span class="n">500</span>,<span class="n">600</span>,-<span class="n">1</span>,-<span class="n">2</span>,-<span class="n">3</span>,-<span class="n">11</span>,-<span class="n">22</span>,-<span class="n">33</span>]))
+<a class="ln" id="ln-91" href="#ln-91"></a>      <span class="k">call</span> runit(<span class="s">'-c_x "(1,2)" -c_y 10,20 -c_z "(2#111,16#-AB)" -c_three 1,2,3,4,5,6 -c_aarr 111::222,333::444 -casen 4'</span>)
+<a class="ln" id="ln-92" href="#ln-92"></a>   <span class="k">case</span>(<span class="n">4</span>)
+<a class="ln" id="ln-93" href="#ln-93"></a>      <span class="c">! test results for case 4</span>
+<a class="ln" id="ln-94" href="#ln-94"></a>
+<a class="ln" id="ln-95" href="#ln-95"></a>      <span class="k">write</span>(<span class="n">6</span>,gen)<span class="s">'CASE4 EXPECTED:'</span>,&amp;
+<a class="ln" id="ln-96" href="#ln-96"></a>      [<span class="k">cmplx</span>(<span class="n">1.0</span>,<span class="n">2.0</span>),<span class="k">cmplx</span>(<span class="n">10.0</span>,<span class="n">20.0</span>),<span class="k">cmplx</span>(<span class="n">7</span>,-<span class="n">171</span>),<span class="k">cmplx</span>(<span class="n">1</span>,<span class="n">2</span>),<span class="k">cmplx</span>(<span class="n">3</span>,<span class="n">4</span>),<span class="k">cmplx</span>(<span class="n">5</span>,<span class="n">6</span>),<span class="k">cmplx</span>(<span class="n">111</span>,<span class="n">222</span>),<span class="k">cmplx</span>(<span class="n">333</span>,<span class="n">444</span>)]
+<a class="ln" id="ln-97" href="#ln-97"></a>         
+<a class="ln" id="ln-98" href="#ln-98"></a>      <span class="k">write</span>(<span class="n">6</span>,gen)<span class="s">'CASE4 RESULTS:'</span>,[c_x,c_y,c_z,c_three,c_aarr]
+<a class="ln" id="ln-99" href="#ln-99"></a>
+<a class="ln" id="ln-100" href="#ln-100"></a>      <span class="k">write</span>(<span class="n">6</span>,gen)<span class="s">'CASE4 TESTS:'</span>,[c_x,c_y,c_z,c_three,c_aarr] == &amp;
+<a class="ln" id="ln-101" href="#ln-101"></a>      &amp; [<span class="k">cmplx</span>(<span class="n">1.0</span>,<span class="n">2.0</span>),<span class="k">cmplx</span>(<span class="n">10.0</span>,<span class="n">20.0</span>),<span class="k">cmplx</span>(<span class="n">7</span>,-<span class="n">171</span>),<span class="k">cmplx</span>(<span class="n">1</span>,<span class="n">2</span>),<span class="k">cmplx</span>(<span class="n">3</span>,<span class="n">4</span>),<span class="k">cmplx</span>(<span class="n">5</span>,<span class="n">6</span>),<span class="k">cmplx</span>(<span class="n">111</span>,<span class="n">222</span>),<span class="k">cmplx</span>(<span class="n">333</span>,<span class="n">444</span>)]
+<a class="ln" id="ln-102" href="#ln-102"></a>
+<a class="ln" id="ln-103" href="#ln-103"></a>      <span class="k">call</span> printit(<span class="k">all</span>([c_x,c_y,c_z,c_three,c_aarr] == &amp;
+<a class="ln" id="ln-104" href="#ln-104"></a>      &amp; [<span class="k">cmplx</span>(<span class="n">1.0</span>,<span class="n">2.0</span>),<span class="k">cmplx</span>(<span class="n">10.0</span>,<span class="n">20.0</span>),<span class="k">cmplx</span>(<span class="n">7</span>,-<span class="n">171</span>),<span class="k">cmplx</span>(<span class="n">1</span>,<span class="n">2</span>),<span class="k">cmplx</span>(<span class="n">3</span>,<span class="n">4</span>),<span class="k">cmplx</span>(<span class="n">5</span>,<span class="n">6</span>),<span class="k">cmplx</span>(<span class="n">111</span>,<span class="n">222</span>),<span class="k">cmplx</span>(<span class="n">333</span>,<span class="n">444</span>)]))
+<a class="ln" id="ln-105" href="#ln-105"></a>
+<a class="ln" id="ln-106" href="#ln-106"></a>      <span class="k">flush</span>(unit=<span class="n">6</span>)
+<a class="ln" id="ln-107" href="#ln-107"></a>
+<a class="ln" id="ln-108" href="#ln-108"></a>      <span class="c">! run next case</span>
+<a class="ln" id="ln-109" href="#ln-109"></a>      <span class="k">call</span> runit(<span class="s">'-x 400 -y 500 -z 600 --ints -1,-2,-3 -casen 900'</span>)
+<a class="ln" id="ln-110" href="#ln-110"></a>   <span class="k">case</span>(<span class="n">5</span>)
+<a class="ln" id="ln-111" href="#ln-111"></a>   <span class="k">case</span>(<span class="n">6</span>)
+<a class="ln" id="ln-112" href="#ln-112"></a>   <span class="k">case</span>(<span class="n">7</span>)
+<a class="ln" id="ln-113" href="#ln-113"></a>   <span class="k">case</span>(<span class="n">8</span>)
+<a class="ln" id="ln-114" href="#ln-114"></a>   <span class="k">case</span>(<span class="n">9</span>)
+<a class="ln" id="ln-115" href="#ln-115"></a>   <span class="k">case</span>(<span class="n">900</span>)
+<a class="ln" id="ln-116" href="#ln-116"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'USAGE'</span>
+<a class="ln" id="ln-117" href="#ln-117"></a>      <span class="k">flush</span>(unit=<span class="n">6</span>)
+<a class="ln" id="ln-118" href="#ln-118"></a>      <span class="k">call</span> runit(<span class="s">'--casen 901 --usage'</span>)
+<a class="ln" id="ln-119" href="#ln-119"></a>      <span class="k">call</span> runit(<span class="s">'--casen 901'</span>)
+<a class="ln" id="ln-120" href="#ln-120"></a>   <span class="k">case</span>(<span class="n">901</span>)
+<a class="ln" id="ln-121" href="#ln-121"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'HELP'</span>
+<a class="ln" id="ln-122" href="#ln-122"></a>      <span class="k">flush</span>(unit=<span class="n">6</span>)
+<a class="ln" id="ln-123" href="#ln-123"></a>      <span class="k">call</span> runit(<span class="s">'--casen 902 --help'</span>)
+<a class="ln" id="ln-124" href="#ln-124"></a>      <span class="k">call</span> runit(<span class="s">'--casen 902'</span>)
+<a class="ln" id="ln-125" href="#ln-125"></a>   <span class="k">case</span>(<span class="n">902</span>)
+<a class="ln" id="ln-126" href="#ln-126"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'VERSION'</span>
+<a class="ln" id="ln-127" href="#ln-127"></a>      <span class="k">flush</span>(unit=<span class="n">6</span>)
+<a class="ln" id="ln-128" href="#ln-128"></a>      <span class="k">call</span> runit(<span class="s">'--casen 999 --version'</span>)
+<a class="ln" id="ln-129" href="#ln-129"></a>      <span class="k">call</span> runit(<span class="s">'--casen 999'</span>)
+<a class="ln" id="ln-130" href="#ln-130"></a>   <span class="k">case</span>(<span class="n">999</span>)
+<a class="ln" id="ln-131" href="#ln-131"></a>   <span class="k">case</span> default
+<a class="ln" id="ln-132" href="#ln-132"></a>      <span class="k">write</span>(<span class="n">6</span>,<span class="s">'(a)'</span>)<span class="s">'default - should not get here'</span>
+<a class="ln" id="ln-133" href="#ln-133"></a>      <span class="k">flush</span>(unit=<span class="n">6</span>)
+<a class="ln" id="ln-134" href="#ln-134"></a>      <span class="k">stop</span>
+<a class="ln" id="ln-135" href="#ln-135"></a>   <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-136" href="#ln-136"></a>
+<a class="ln" id="ln-137" href="#ln-137"></a><span class="k">contains</span>
+<a class="ln" id="ln-138" href="#ln-138"></a>
+<a class="ln" id="ln-139" href="#ln-139"></a><span class="k">subroutine</span> runit(string)
+<a class="ln" id="ln-140" href="#ln-140"></a><span class="k">character</span>(<span class="k">len</span>=*),<span class="k">intent</span>(in) :: string
+<a class="ln" id="ln-141" href="#ln-141"></a>      <span class="k">write</span>(<span class="n">6</span>,*)<span class="s">'RUN:'</span>,string
+<a class="ln" id="ln-142" href="#ln-142"></a>      <span class="k">flush</span>(unit=<span class="n">6</span>)
+<a class="ln" id="ln-143" href="#ln-143"></a>      <span class="k">call</span> <span class="k">execute_command_line</span>(cmd(:e)//string)
+<a class="ln" id="ln-144" href="#ln-144"></a><span class="k">end</span> <span class="k">subroutine</span> runit
+<a class="ln" id="ln-145" href="#ln-145"></a>
+<a class="ln" id="ln-146" href="#ln-146"></a><span class="k">subroutine</span> printit(testit)
+<a class="ln" id="ln-147" href="#ln-147"></a><span class="k">logical</span> testit
+<a class="ln" id="ln-148" href="#ln-148"></a>   <span class="k">write</span>(<span class="n">6</span>,<span class="s">'(*(g0,1x))'</span>,advance=<span class="s">'no'</span>)<span class="s">'CASE '</span>,casen,<span class="k">merge</span>(<span class="s">'PASSED:'</span>,<span class="s">'FAILED:'</span>,testit)
+<a class="ln" id="ln-149" href="#ln-149"></a>   <span class="k">write</span>(<span class="n">6</span>,<span class="s">'(/,a)'</span>)<span class="k">repeat</span>(<span class="s">'='</span>,<span class="n">132</span>)
+<a class="ln" id="ln-150" href="#ln-150"></a>   <span class="k">flush</span>(unit=<span class="n">6</span>)
+<a class="ln" id="ln-151" href="#ln-151"></a><span class="k">end</span> <span class="k">subroutine</span> printit
+<a class="ln" id="ln-152" href="#ln-152"></a>
+<a class="ln" id="ln-153" href="#ln-153"></a><span class="k">subroutine</span> readcli()
+<a class="ln" id="ln-154" href="#ln-154"></a>   <span class="k">flush</span>(unit=<span class="n">6</span>)
+<a class="ln" id="ln-155" href="#ln-155"></a>   <span class="k">call</span> set_args(command)
+<a class="ln" id="ln-156" href="#ln-156"></a>   <span class="c">! integer</span>
+<a class="ln" id="ln-157" href="#ln-157"></a>   <span class="k">call</span> get_args(<span class="s">'x'</span>,x)
+<a class="ln" id="ln-158" href="#ln-158"></a>   <span class="k">call</span> get_args(<span class="s">'y'</span>,y)
+<a class="ln" id="ln-159" href="#ln-159"></a>   <span class="k">call</span> get_args(<span class="s">'z'</span>,z)
+<a class="ln" id="ln-160" href="#ln-160"></a>   <span class="k">call</span> get_args(<span class="s">'ints'</span>,ints)
+<a class="ln" id="ln-161" href="#ln-161"></a>   <span class="k">call</span> get_args_fixed_size(<span class="s">'ithree'</span>,ithree)
+<a class="ln" id="ln-162" href="#ln-162"></a>   <span class="c">! logical</span>
+<a class="ln" id="ln-163" href="#ln-163"></a>   <span class="k">call</span> get_args(<span class="s">'l_x'</span>,l_x)
+<a class="ln" id="ln-164" href="#ln-164"></a>   <span class="k">call</span> get_args(<span class="s">'l_y'</span>,l_y)
+<a class="ln" id="ln-165" href="#ln-165"></a>   <span class="k">call</span> get_args(<span class="s">'logicals'</span>,logicals)
+<a class="ln" id="ln-166" href="#ln-166"></a>   <span class="k">call</span> get_args_fixed_size(<span class="s">'lfive'</span>,lfive)
+<a class="ln" id="ln-167" href="#ln-167"></a>   <span class="c">! real</span>
+<a class="ln" id="ln-168" href="#ln-168"></a>   <span class="k">call</span> get_args(<span class="s">'r_x'</span>,r_x)
+<a class="ln" id="ln-169" href="#ln-169"></a>   <span class="k">call</span> get_args(<span class="s">'r_y'</span>,r_y)
+<a class="ln" id="ln-170" href="#ln-170"></a>   <span class="k">call</span> get_args(<span class="s">'r_z'</span>,r_z)
+<a class="ln" id="ln-171" href="#ln-171"></a>   <span class="k">call</span> get_args(<span class="s">'reals'</span>,reals)
+<a class="ln" id="ln-172" href="#ln-172"></a>   <span class="k">call</span> get_args_fixed_size(<span class="s">'rfour'</span>,rfour)
+<a class="ln" id="ln-173" href="#ln-173"></a>   <span class="c">! character</span>
+<a class="ln" id="ln-174" href="#ln-174"></a>   <span class="k">call</span> get_args_fixed_length(<span class="s">'string'</span>,string)
+<a class="ln" id="ln-175" href="#ln-175"></a>   <span class="c">! complex</span>
+<a class="ln" id="ln-176" href="#ln-176"></a>   <span class="k">call</span> get_args(<span class="s">'c_x'</span>,c_x)
+<a class="ln" id="ln-177" href="#ln-177"></a>   <span class="k">call</span> get_args(<span class="s">'c_y'</span>,c_y)
+<a class="ln" id="ln-178" href="#ln-178"></a>   <span class="k">call</span> get_args(<span class="s">'c_z'</span>,c_z)
+<a class="ln" id="ln-179" href="#ln-179"></a>   <span class="k">call</span> get_args(<span class="s">'c_aarr'</span>,c_aarr)
+<a class="ln" id="ln-180" href="#ln-180"></a>   <span class="k">call</span> get_args_fixed_size(<span class="s">'c_three'</span>,c_three)
+<a class="ln" id="ln-181" href="#ln-181"></a>   <span class="c">!</span>
+<a class="ln" id="ln-182" href="#ln-182"></a>   <span class="k">call</span> get_args(<span class="s">'casen'</span>,casen)
+<a class="ln" id="ln-183" href="#ln-183"></a><span class="k">end</span> <span class="k">subroutine</span> readcli
+<a class="ln" id="ln-184" href="#ln-184"></a>
+<a class="ln" id="ln-185" href="#ln-185"></a><span class="k">end</span> <span class="k">program</span> basic
+<a class="ln" id="ln-186" href="#ln-186"></a></code></pre>
+<h2 id="graphs">Graphs</h2>
+<h3>Files this one depends on</h3>
+<div class="graph"><svg width="274pt" height="30pt"
+ viewBox="0 0 274 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../sourcefile/test_suite_m_cli2.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" stroke="#f0a868" stroke-width="2" rx="7.2" x="121.9" y="-21.6" width="144.5" height="21.6"/><text x="194.2" y="-6.1">test_suite_M_CLI2.f90</text></a><a href="../sourcefile/m_cli2.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="0" y="-21.6" width="85.9" height="21.6"/><text x="43" y="-6.1">M_CLI2.F90</text></a><path d="M121.2,-10.8C112.2,-10.8 103.3,-10.8 94.7,-10.8"/><polygon fill="#8a93a5" points="94.9,-8.4 87.9,-10.8 94.9,-13.3"/></g>
+</svg>
+</div>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

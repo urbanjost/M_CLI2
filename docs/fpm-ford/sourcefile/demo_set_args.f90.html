@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demo_set_args.f90 &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a class="here" href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><ul><li><a href="../sourcefile/demo1.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo1.f90</a></li><li><a href="../sourcefile/demo11.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo11.f90</a></li><li><a href="../sourcefile/demo12.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo12.f90</a></li><li><a href="../sourcefile/demo13.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo13.f90</a></li><li><a href="../sourcefile/demo14.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo14.f90</a></li><li><a href="../sourcefile/demo15.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo15.f90</a></li><li><a href="../sourcefile/demo16.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo16.f90</a></li><li><a href="../sourcefile/demo18.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo18.f90</a></li><li><a href="../sourcefile/demo2.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo2.f90</a></li><li><a href="../sourcefile/demo3.f90.html"><span class="ico ico-_" title="source file" aria-hidden="true">&equiv;</span>demo3.f90</a></li><li><a class="more" href="../lists/files.html">All 32&hellip;</a></li></ul>
+<h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<h1><span class="kind">file</span>demo_set_args.f90</h1>
+<h2 id="contents">Contents</h2>
+<div class="item" id="program-demo_set_args"><h3><a href="../program/demo_set_args.html">demo_set_args</a></h3>
+
+</div>
+<h2 id="source">Source</h2>
+<pre class="source"><code><a class="ln" id="ln-1" href="#ln-1"></a>      <span class="k">program</span> demo_set_args
+<a class="ln" id="ln-2" href="#ln-2"></a>      <span class="k">use</span> M_CLI2,  <span class="k">only</span> : filenames=&gt;unnamed, set_args, get_args
+<a class="ln" id="ln-3" href="#ln-3"></a>      <span class="k">use</span> M_CLI2,  <span class="k">only</span> : get_args_fixed_size
+<a class="ln" id="ln-4" href="#ln-4"></a>      <span class="k">implicit</span> <span class="k">none</span>
+<a class="ln" id="ln-5" href="#ln-5"></a>      <span class="k">integer</span>                      :: i
+<a class="ln" id="ln-6" href="#ln-6"></a>      <span class="c">! DEFINE ARGS</span>
+<a class="ln" id="ln-7" href="#ln-7"></a>      <span class="k">real</span>                         :: x, y, z
+<a class="ln" id="ln-8" href="#ln-8"></a>      <span class="k">real</span>                         :: p(<span class="n">3</span>)
+<a class="ln" id="ln-9" href="#ln-9"></a>      <span class="k">character</span>(<span class="k">len</span>=:),<span class="k">allocatable</span> :: title
+<a class="ln" id="ln-10" href="#ln-10"></a>      <span class="k">logical</span>                      :: l, lbig
+<a class="ln" id="ln-11" href="#ln-11"></a>      <span class="k">integer</span>,<span class="k">allocatable</span>          :: ints(:)
+<a class="ln" id="ln-12" href="#ln-12"></a>      <span class="c">!</span>
+<a class="ln" id="ln-13" href="#ln-13"></a>      <span class="c">!  DEFINE COMMAND (TO SET INITIAL VALUES AND ALLOWED KEYWORDS)</span>
+<a class="ln" id="ln-14" href="#ln-14"></a>      <span class="c">!  AND READ COMMAND LINE</span>
+<a class="ln" id="ln-15" href="#ln-15"></a>      <span class="k">call</span> set_args(<span class="s">' &amp;
+<a class="ln" id="ln-16" href="#ln-16"></a>         ! reals</span>
+<a class="ln" id="ln-17" href="#ln-17"></a>         &amp; -x <span class="n">1</span> -y <span class="n">2.3</span> -z <span class="n">3.4e2</span> &amp;
+<a class="ln" id="ln-18" href="#ln-18"></a>         <span class="c">! integer array</span>
+<a class="ln" id="ln-19" href="#ln-19"></a>         &amp; -p -<span class="n">1</span>,-<span class="n">2</span>,-<span class="n">3</span> &amp;
+<a class="ln" id="ln-20" href="#ln-20"></a>         <span class="c">! always double-quote strings</span>
+<a class="ln" id="ln-21" href="#ln-21"></a>         &amp; --title <span class="s">"my title"</span> &amp;
+<a class="ln" id="ln-22" href="#ln-22"></a>         <span class="c">! string should be a single character at a minimum</span>
+<a class="ln" id="ln-23" href="#ln-23"></a>         &amp; --label <span class="s">" "</span>, &amp;
+<a class="ln" id="ln-24" href="#ln-24"></a>         <span class="c">! set all logical values to F</span>
+<a class="ln" id="ln-25" href="#ln-25"></a>         &amp; -l F -L F &amp;
+<a class="ln" id="ln-26" href="#ln-26"></a>         <span class="c">! set allocatable size to zero if you like by using a delimiter</span>
+<a class="ln" id="ln-27" href="#ln-27"></a>         &amp; --ints , &amp;
+<a class="ln" id="ln-28" href="#ln-28"></a>         &amp; <span class="s">')</span>
+<a class="ln" id="ln-29" href="#ln-29"></a>      <span class="c">! ASSIGN VALUES TO ELEMENTS</span>
+<a class="ln" id="ln-30" href="#ln-30"></a>      <span class="c">!     SCALARS</span>
+<a class="ln" id="ln-31" href="#ln-31"></a>      <span class="k">call</span> get_args(<span class="s">'x'</span>,x)
+<a class="ln" id="ln-32" href="#ln-32"></a>      <span class="k">call</span> get_args(<span class="s">'y'</span>,y)
+<a class="ln" id="ln-33" href="#ln-33"></a>      <span class="k">call</span> get_args(<span class="s">'z'</span>,z)
+<a class="ln" id="ln-34" href="#ln-34"></a>      <span class="k">call</span> get_args(<span class="s">'l'</span>,l)
+<a class="ln" id="ln-35" href="#ln-35"></a>      <span class="k">call</span> get_args(<span class="s">'L'</span>,lbig)
+<a class="ln" id="ln-36" href="#ln-36"></a>      <span class="k">call</span> get_args(<span class="s">'ints'</span>,ints)      <span class="c">! ALLOCATABLE ARRAY</span>
+<a class="ln" id="ln-37" href="#ln-37"></a>      <span class="k">call</span> get_args(<span class="s">'title'</span>,title)    <span class="c">! ALLOCATABLE STRING</span>
+<a class="ln" id="ln-38" href="#ln-38"></a>      <span class="k">call</span> get_args_fixed_size(<span class="s">'p'</span>,p) <span class="c">! NON-ALLOCATABLE ARRAY</span>
+<a class="ln" id="ln-39" href="#ln-39"></a>      <span class="c">! USE VALUES</span>
+<a class="ln" id="ln-40" href="#ln-40"></a>      <span class="k">write</span>(*,*)<span class="s">'x='</span>,x
+<a class="ln" id="ln-41" href="#ln-41"></a>      <span class="k">write</span>(*,*)<span class="s">'y='</span>,y
+<a class="ln" id="ln-42" href="#ln-42"></a>      <span class="k">write</span>(*,*)<span class="s">'z='</span>,z
+<a class="ln" id="ln-43" href="#ln-43"></a>      <span class="k">write</span>(*,*)<span class="s">'p='</span>,p
+<a class="ln" id="ln-44" href="#ln-44"></a>      <span class="k">write</span>(*,*)<span class="s">'title='</span>,title
+<a class="ln" id="ln-45" href="#ln-45"></a>      <span class="k">write</span>(*,*)<span class="s">'ints='</span>,ints
+<a class="ln" id="ln-46" href="#ln-46"></a>      <span class="k">write</span>(*,*)<span class="s">'l='</span>,l
+<a class="ln" id="ln-47" href="#ln-47"></a>      <span class="k">write</span>(*,*)<span class="s">'L='</span>,lbig
+<a class="ln" id="ln-48" href="#ln-48"></a>      <span class="c">! UNNAMED VALUES</span>
+<a class="ln" id="ln-49" href="#ln-49"></a>      <span class="k">if</span>(<span class="k">size</span>(filenames) &gt; <span class="n">0</span>)<span class="k">then</span>
+<a class="ln" id="ln-50" href="#ln-50"></a>         <span class="k">write</span>(*,<span class="s">'(i6.6,3a)'</span>)(i,<span class="s">'['</span>,filenames(i),<span class="s">']'</span>,i=<span class="n">1</span>,<span class="k">size</span>(filenames))
+<a class="ln" id="ln-51" href="#ln-51"></a>      <span class="k">endif</span>
+<a class="ln" id="ln-52" href="#ln-52"></a>      <span class="k">end</span> <span class="k">program</span> demo_set_args
+<a class="ln" id="ln-53" href="#ln-53"></a></code></pre>
+<h2 id="graphs">Graphs</h2>
+<h3>Files this one depends on</h3>
+<div class="graph"><svg width="256pt" height="30pt"
+ viewBox="0 0 256 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../sourcefile/demo_set_args.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" stroke="#f0a868" stroke-width="2" rx="7.2" x="121.9" y="-21.6" width="125.7" height="21.6"/><text x="184.8" y="-6.1">demo_set_args.f90</text></a><a href="../sourcefile/m_cli2.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="0" y="-21.6" width="85.9" height="21.6"/><text x="43" y="-6.1">M_CLI2.F90</text></a><path d="M121.2,-10.8C112.4,-10.8 103.4,-10.8 94.8,-10.8"/><polygon fill="#8a93a5" points="94.9,-8.4 87.9,-10.8 94.9,-13.3"/></g>
+</svg>
+</div>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -2,12 +2,12 @@
 src_dir: src
          example
          test
-	 docs/images
+         docs/images
 output_dir: docs/fpm-ford
 project: M_CLI2
 summary: command line parsing
 project_github: https://github.com/urbanjost/M_CLI2
-project_download:
+project_download: https://github.com/urbanjost/M_CLI2/archive/refs/heads/master.zip
 author: John S. Urban
 author_email: urbanjost@comcast.net
 github: https://github.com/urbanjost/M_CLI2

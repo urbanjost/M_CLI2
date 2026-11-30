@@ -15,10 +15,13 @@ of the program, which is generally just a few lines:
    program compartmentalized
    use M_CLI2, only : set_args, sget, rget, dget, iget, lget
    implicit none
+      
      ! define command and default values and parse command line
+     !
      call set_args('-x 1 -y 2.0 -i 11 --title:T "my title" -l F -L F', &
 
      ! optional block of text to display when the --help option appears
+     !
      help_text=[character(len=80):: &
      'NAME                                                           ', &
      '  compartmentalized - example program for parsing command line ', &
@@ -33,6 +36,7 @@ of the program, which is generally just a few lines:
      ''], &
 
      ! optional block of text to display when the --version option appears
+     !
      version_text=[character(len=80):: &
      'PROGRAM:     compartmentalized               ', &
      'DESCRIPTION: Illustrate command line parsing ', &
@@ -78,16 +82,21 @@ You can query whether a keyword has been specified or not using
 **SPECIFIED**(3).
 
 **M_CLI2**(3) intentionally does not include validating values beyond
-type because Fortran is already very good at that. The example program
-in the document for
-[**SPECIFIED**(3)](example/demos/demo_specified.f90)
-shows how to determine if required parameters are present, to ensure
-only one of a number of mutually exclusive options has been chosen,
-that a value matches a specified range or is a member of a given set, ...
+type because Fortran is already very good at that.
+
+The example program in the document for
+[**SPECIFIED**(3)](example/demos/demo_specified.f90) shows how to
+determine if required parameters are present, to ensure only one of
+a number of mutually exclusive options has been chosen, that a value
+matches a specified range or is a member of a given set, ...
 
 As illustrated, text blocks to display when --help or --version
 is supplied on the command line can optionally be added to the
-**SET_ARGS**(3) call.
+**SET_ARGS**(3) call. Specifying a short desciption for each option
+to use as a prompt or description is also possible and perhaps simpler
+to keep synchonized with the variable but with experience I have found
+passing the help text as a single formatted block is easily maintained
+and more flexible.
 
 A few additional modes are also available. For example, by default
 Boolean short names may not be concatenated, but in "strict" mode they
@@ -131,8 +140,9 @@ described under **SET_ARGS**(3).
      keyword name.
    + separate lists of values with commas
    + if the value can start with a dash and you want to allow the
-     syntax "--keyword value" add a : to the end of the keyword, which
-     means "next argument is a value even if it starts with " -".
+     syntax "--keyword value" add a : to the end of the keyword
+     specification, which means "next argument is a value even if it
+     starts with " -".
 
 ### Example call to **SET_ARGS**(3):
 ```bash
@@ -177,6 +187,7 @@ These demo programs provide templates for the most common usage:
 * [demo15](example/demo15.f90) Allowing bundling short Boolean keys using "strict" mode
 * [demo14](example/demo14.f90) Optional mode for case-insensitive long keys
 * [demo13](example/demo13.f90) Mode for equivalencing dash to underscore in keynames
+* [demo18](example/demo18.f90) Allowing command line options to have defaults set via environment variables
 * [demo12](example/demo12.f90) Enabling response files
 
 ## Niche examples
@@ -203,6 +214,7 @@ dozens of options where various values are frequently reused.
 - HTML [book-form ](https://urbanjost.github.io/M_CLI2/BOOK_M_CLI2.html) of pages consolidated using JavaScript
 + [manpages.zip](https://urbanjost.github.io/M_CLI2/manpages.zip) for installing wherever the man(1) command is available
 + [manpages.tgz](https://urbanjost.github.io/M_CLI2/manpages.tgz) is an alternative tar(1) format archive
++ [manual.txt](https://urbanjost.github.io/M_CLI2/manual.txt) all manpages in one flat-text file
 
 ### developer documentation
 - [doxygen(1) output](https://urbanjost.github.io/M_CLI2/doxygen_out/html/index.html).
@@ -422,7 +434,8 @@ commit `732bcadf95e753ccdf025cec2c08d776ea2534c2` was tested on 2023-02-10 with
  + GNU Fortran (Ubuntu 11.1.0-1ubuntu1~20.04) 11.1.0
 ---
 <!--
-Last updated:   Wed Sep 29 17:34:52 2021 -0400
+Last update: Wed Sep 29 17:34:52 2021 -0400
 Last update: Sat 21 Jan 2023 11:10:53 PM EST
--->
 Last update: Saturday, February 4th, 2023 1:12:54 AM UTC-05:00
+-->
+Last update: Mon Nov 30 00:37:41 EST 2026

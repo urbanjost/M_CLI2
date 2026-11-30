@@ -1,473 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <meta name="description" content="command line parsing">
-    <meta name="author" content="John S. Urban" >
-    <link rel="icon" href="../favicon.png">
-
-    <title>demo4 &ndash; M_CLI2</title>
-
-    <link href="../css/bootstrap.min.css" rel="stylesheet">
-    <link href="../css/pygments.css" rel="stylesheet">
-    <link href="../css/font-awesome.min.css" rel="stylesheet">
-    <link href="../css/local.css" rel="stylesheet">
-    <link  href="../tipuesearch/tipuesearch.css" rel="stylesheet">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    
-    <script src="../js/jquery-2.1.3.min.js"></script>
-    <script src="../js/svg-pan-zoom.min.js"></script>
-
-  </head>
-
-  <body>
-
-    <!-- Fixed navbar -->
-    <nav class="navbar navbar-inverse navbar-fixed-top">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="../index.html">M_CLI2 </a>
-        </div>
-        <div id="navbar" class="navbar-collapse collapse">
-          <ul class="nav navbar-nav">
-            <li class="dropdown hidden-xs visible-sm visible-md hidden-lg">
-              <a href="#" class="dropdown-toggle"
-              data-toggle="dropdown" role="button"
-              aria-haspopup="true"
-     aria-expanded="false">Contents <span class="caret"></span></a>
-        <ul class="dropdown-menu">
-            <li><a href="../lists/files.html">Source Files</a></li>
-            <li><a href="../lists/modules.html">Modules</a></li>
-            <li><a href="../lists/procedures.html">Procedures</a></li>
-                   <li><a href="../lists/types.html">Derived Types</a></li>
-            <li><a href="../lists/programs.html">Programs</a></li>
-       
-            </ul>
-        
-            </li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/files.html">Source Files</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/modules.html">Modules</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/procedures.html">Procedures</a></li>
-                             <li class="visible-xs hidden-sm visible-lg"><a href="../lists/types.html">Derived Types</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/programs.html">Programs</a></li>
-          </ul>
-        <form action="../search.html" class="navbar-form navbar-right" role="search">
-        <div class="form-group">
-          <input type="text" class="form-control" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
-        </div>
-<!--
-        <button type="submit" class="btn btn-default">Submit</button>
--->
-        </form>
-        </div><!--/.nav-collapse -->
-      </div>
-    </nav>
-
-    <div class="container">
-  <div class="row">
-    <h1>demo4      <small>Program</small>
-      
-    </h1>
-      <div class="row" id="info-bar">
-    <div class="col-lg-12">
-      <div class="well well-sm">
-        <ul class="list-inline" style="margin-bottom:0px;display:inline">
-
-          <li id="statements"><i class="fa fa-list-ol"></i>
-            <a data-toggle="tooltip"
-               data-placement="bottom" data-html="true"
-               title=" 2.3% of total for programs.">19 statements</a>
-          </li>
-
-            <li id="source-file">
-              <i class="fa fa-code"></i>
-              <a href="../src/demo4.f90"> Source File</a>
-            </li>
-        </ul>
-        <ol class="breadcrumb in-well text-right">
-              <li><a href='../sourcefile/demo4.f90.html'>demo4.f90</a></li>
-          <li class="active">demo4</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-  <script>
-    $(function () {
-    $('[data-toggle="tooltip"]').tooltip()
-    })
-  </script>
-
-  </div>
-  
-  <div class="row">
-    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
-      <div id="sidebar">
-      <h3>Contents</h3>
-  
-      <div class="panel panel-primary">
-      <div class="panel-heading text-left">
-        <h3 class="panel-title">
-          <a data-toggle="collapse" href="#vars-0">Variables</a>
-        </h3>
-      </div>
-      <div id="vars-0" class="panel-collapse collapse">
-        <div class="list-group">
-            <a class="list-group-item" href="../program/demo4.html#variable-aarr">aarr</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-form">form</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-forms">forms</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-three">three</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-x~10">x</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-y~10">y</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-z~6">z</a>
-        </div>
-      </div>
-    </div>
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-    <div class="panel panel-primary">
-      <div class="panel-heading text-left"><h3 class="panel-title">Source Code</h3></div>
-      <div class="list-group">
-        <a class="list-group-item" href="../program/demo4.html#src">demo4</a>
-      </div>
-    </div>
-
-
-  </div>
-
-    </div>
-    
-    <div class="col-md-9" id='text'>
-        <div class="panel panel-default">
-      <div class="panel-heading">
-        <h3 class="panel-title">Uses</h3>
-      </div>
-      <ul class="list-group">
-          <li class="list-group-item">
-            <ul class="list-inline">
-                <li><a href='../module/m_cli2.html'>M_CLI2</a></li>
-            </ul>
-          </li>
-      </ul>
-    </div>
-
-    <p>@(#) <em>COMPLEX</em> type values</p>
-<br>
-     <section class="visible-xs visible-sm hidden-md">
-         <h3>Contents</h3>
-  
-      <div class="panel panel-primary">
-      <div class="panel-heading text-left">
-        <h3 class="panel-title">
-          <a data-toggle="collapse" href="#vars-1">Variables</a>
-        </h3>
-      </div>
-      <div id="vars-1" class="panel-collapse collapse">
-        <div class="list-group">
-            <a class="list-group-item" href="../program/demo4.html#variable-aarr">aarr</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-form">form</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-forms">forms</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-three">three</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-x~10">x</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-y~10">y</a>
-            <a class="list-group-item" href="../program/demo4.html#variable-z~6">z</a>
-        </div>
-      </div>
-    </div>
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-    <div class="panel panel-primary">
-      <div class="panel-heading text-left"><h3 class="panel-title">Source Code</h3></div>
-      <div class="list-group">
-        <a class="list-group-item" href="../program/demo4.html#src">demo4</a>
-      </div>
-    </div>
-
-
-     </section>
-     <br class="visible-xs visible-sm hidden-md">
-
-
-    <section>
-    <h2>Variables</h2>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Attributes</th>
-        <th></th>
-        <th>Name</th>
-<th></th><th>Initial</th>        <th></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-aarr"></span>
-              complex,
-            </td>
-            <td>
-              allocatable
-            </td>
-            <td>::</td>
-            <td><strong>aarr</strong>(:)</td>
-                <td></td>
-                <td></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-form"></span>
-              character(len=*),
-            </td>
-            <td>
-parameter               
-            </td>
-            <td>::</td>
-            <td><strong>form</strong></td>
-<td> =</td>
-                <td>'("(",g0,",",g0,"i)":,1x)'</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-forms"></span>
-              character(len=*),
-            </td>
-            <td>
-parameter               
-            </td>
-            <td>::</td>
-            <td><strong>forms</strong></td>
-<td> =</td>
-                <td>'(*("(",g0,",",g0,"i)":,",",1x))'</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-three"></span>
-              complex
-            </td>
-            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>three</strong>(3)</td>
-                <td></td>
-                <td></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-x~10"></span>
-              complex
-            </td>
-            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>x</strong></td>
-                <td></td>
-                <td></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-y~10"></span>
-              complex
-            </td>
-            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>y</strong></td>
-                <td></td>
-                <td></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-z~6"></span>
-              complex
-            </td>
-            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>z</strong></td>
-                <td></td>
-                <td></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    </section>
-    <br>
-    
-    
-    
-
-    
-
-
-    
-    <section>
-    <h2 id="src">Source Code</h2>
-    <div class="highlight"><pre><span></span><span class="k">program </span><span class="n">demo4</span><span class="w"></span>
-<span class="c">!!  @(#) _COMPLEX_ type values</span>
-<span class="k">use </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="k">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">set_args</span><span class="p">,</span><span class="w"> </span><span class="n">get_args</span><span class="p">,</span><span class="w"> </span><span class="n">get_args_fixed_size</span><span class="w"></span>
-<span class="k">implicit none</span>
-<span class="kt">complex</span><span class="w">                      </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w">   </span><span class="c">! scalars</span>
-<span class="kt">complex</span><span class="p">,</span><span class="k">allocatable</span><span class="w">          </span><span class="kd">::</span><span class="w"> </span><span class="n">aarr</span><span class="p">(:)</span><span class="w">   </span><span class="c">! allocatable array</span>
-<span class="kt">complex</span><span class="w">                      </span><span class="kd">::</span><span class="w"> </span><span class="n">three</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">  </span><span class="c">! fixed-size array</span>
-
-<span class="c">! formats to pretty-print a complex value and small complex vector</span>
-<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="k">parameter</span><span class="w">   </span><span class="kd">::</span><span class="w"> </span><span class="n">form</span><span class="o">=</span><span class="s1">&#39;(&quot;(&quot;,g0,&quot;,&quot;,g0,&quot;i)&quot;:,1x)&#39;</span><span class="w"></span>
-<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="k">parameter</span><span class="w">   </span><span class="kd">::</span><span class="w"> </span><span class="n">forms</span><span class="o">=</span><span class="s1">&#39;(*(&quot;(&quot;,g0,&quot;,&quot;,g0,&quot;i)&quot;:,&quot;,&quot;,1x))&#39;</span><span class="w"></span>
-
-<span class="w">   </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="s1">&#39;demo4: COMPLEX argument example&#39;</span><span class="w"></span>
-
-<span class="w">   </span><span class="c">! COMPLEX VALUES</span>
-<span class="w">   </span><span class="c">!</span>
-<span class="w">   </span><span class="c">!  o parenthesis are optional and are ignored in complex values.</span>
-<span class="w">   </span><span class="c">!</span>
-<span class="w">   </span><span class="c">!  o base#value is acceptable for base 2 to 32 for whole numbers,</span>
-<span class="w">   </span><span class="c">!    which is why &quot;i&quot; is not allowed as a suffix on imaginary values</span>
-<span class="w">   </span><span class="c">!    (because some bases include &quot;i&quot; as a digit).</span>
-<span class="w">   </span><span class="c">!</span>
-<span class="w">   </span><span class="c">!  o normally arrays are allocatable. if a fixed size array is used</span>
-<span class="w">   </span><span class="c">!    call get_args_fixed_size(3f) and all the values must be</span>
-<span class="w">   </span><span class="c">!    specified. This is useful when you have something that requires</span>
-<span class="w">   </span><span class="c">!    a specific number of values. Perhaps a point in space must always</span>
-<span class="w">   </span><span class="c">!    have three values, for example.</span>
-<span class="w">   </span><span class="c">!</span>
-<span class="w">   </span><span class="c">!  o default delimiters are whitespace, comma and colon. Note that</span>
-<span class="w">   </span><span class="c">!    whitespace delimiters should not be used in the definition,</span>
-<span class="w">   </span><span class="c">!    but are OK on command input if the entire parameter value is</span>
-<span class="w">   </span><span class="c">!    quoted. Using space delimiters in the prototype definition is</span>
-<span class="w">   </span><span class="c">!    not supported (but works) and requires that the value be quoted</span>
-<span class="w">   </span><span class="c">!    on input in common shells. Adjacent delimiters are treated as</span>
-<span class="w">   </span><span class="c">!    a single delimiter.</span>
-<span class="w">   </span><span class="c">!</span>
-<span class="w">   </span><span class="k">call </span><span class="n">set_args</span><span class="p">(</span><span class="s1">&#39;-x (1,2) -y 10,20 -z (2#111,16#-AB) -three 1,2,3,4,5,6 -aarr 111::222,333::444&#39;</span><span class="p">)</span><span class="w"></span>
-<span class="w">   </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="n">x</span><span class="p">)</span><span class="w"></span>
-<span class="w">   </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="n">y</span><span class="p">)</span><span class="w"></span>
-<span class="w">   </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">&#39;z&#39;</span><span class="p">,</span><span class="n">z</span><span class="p">)</span><span class="w"></span>
-<span class="w">   </span><span class="k">call </span><span class="n">get_args_fixed_size</span><span class="p">(</span><span class="s1">&#39;three&#39;</span><span class="p">,</span><span class="n">three</span><span class="p">)</span><span class="w"></span>
-<span class="w">   </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">&#39;aarr&#39;</span><span class="p">,</span><span class="n">aarr</span><span class="p">)</span><span class="w"></span>
-<span class="w">   </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">form</span><span class="p">)</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="o">+</span><span class="n">z</span><span class="w"></span>
-<span class="w">   </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">forms</span><span class="p">)</span><span class="n">three</span><span class="w"></span>
-<span class="w">   </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">forms</span><span class="p">)</span><span class="n">aarr</span><span class="w"></span>
-<span class="k">end program </span><span class="n">demo4</span><span class="w"></span>
-</pre></div>
-
-    </section>
-    
-    </div>
-  </div>
-
-    <hr>    
-    </div> <!-- /container -->
-    <footer>
-      <div class="container">
-      <div class="row">
-        <div class="col-xs-6 col-md-6"><p>M_CLI2 was developed by John S. Urban<br>&copy; 2023 
-</p>
-        </div>
-        <div class="col-xs-6 col-md-6">
-          <p class="text-right">
-            Documentation generated by 
-            <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2023-02-10 18:53            </p>
-        </div>
-      </div>
-      <br>
-      </div> <!-- /container -->    
-    </footer>
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-<!--
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
--->
-    <script src="../js/bootstrap.min.js"></script>
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <script src="../js/ie10-viewport-bug-workaround.js"></script>
-
-    <!-- MathJax JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script type="text/x-mathjax-config">
-      MathJax.Hub.Config({
-        TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'AMS' } },
-        jax: ['input/TeX','input/MathML','output/HTML-CSS'],
-        extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']
-      });
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    
-    <script src="../tipuesearch/tipuesearch_content.js"></script>
-    <script src="../tipuesearch/tipuesearch_set.js"></script>
-    <script src="../tipuesearch/tipuesearch.js"></script>
-    
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demo4 &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a class="here" href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4>Variables</h4><ul><li><a href="#variable-aarr"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>aarr</a></li><li><a href="#variable-form"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>form</a></li><li><a href="#variable-forms"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>forms</a></li><li><a href="#variable-three"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>three</a></li><li><a href="#variable-x"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>x</a></li><li><a href="#variable-y"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>y</a></li><li><a href="#variable-z"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>z</a></li></ul>
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><ul><li><a href="../program/basic.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>basic</a></li><li><a href="../program/demo1.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo1</a></li><li><a href="../program/demo11.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo11</a></li><li><a href="../program/demo12.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo12</a></li><li><a href="../program/demo13.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo13</a></li><li><a href="../program/demo14.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo14</a></li><li><a href="../program/demo15.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo15</a></li><li><a href="../program/demo16.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo16</a></li><li><a href="../program/demo18.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo18</a></li><li><a href="../program/demo18~2.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo18</a></li><li><a class="more" href="../lists/programs.html">All 31&hellip;</a></li></ul>
+<h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/demo4.f90.html">demo4.f90</a></div>
+<h1><span class="kind">program</span>demo4</h1>
+<div class="doc">
+<p>(#): <em>COMPLEX</em> type values</p>
+</div>
+<h2 id="uses">Uses</h2>
+<ul class="chips"><li><a href="../module/m_cli2.html">m_cli2</a></li></ul>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/set_args.html">set_args</a></li><li><a href="../interface/get_args.html">get_args</a></li><li><a href="../interface/get_args_fixed_size.html">get_args_fixed_size</a></li></ul>
+<h2 id="graphs">Graphs</h2>
+<h3>Calls</h3>
+<div class="graph"><svg width="367pt" height="110pt"
+ viewBox="0 0 367 110" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 105.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../program/demo4.html" fill="white" stroke="none"><rect fill="#a61e69" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-61.6" width="54.1" height="21.6"/><text x="27.1" y="-46.1">demo4</text></a><a href="../proc/set_args.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="123" y="-101.6" width="64.3" height="21.6"/><text x="155.2" y="-86.1">set_args</text></a><path d="M54.9,-59.5C65.9,-63 78.6,-67.1 90.1,-70.8 98.1,-73.3 106.5,-76 114.6,-78.5"/><polygon fill="#8a93a5" points="113.7,-80.8 121.1,-80.5 115.2,-76.1"/><a href="../interface/get_args.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="122.7" y="-61.6" width="65" height="21.6"/><text x="155.2" y="-46.1">get_args</text></a><path d="M55.1,-50.8C72.3,-50.8 94.8,-50.8 114,-50.8"/><polygon fill="#8a93a5" points="113.7,-53.3 120.7,-50.8 113.7,-48.4"/><a href="../interface/get_args_fixed_size.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="90.1" y="-21.6" width="130" height="21.6"/><text x="155.2" y="-6.1">get_args_fixed_size</text></a><path d="M54.9,-42.1C65.9,-38.6 78.6,-34.5 90.1,-30.8 96.6,-28.7 103.4,-26.6 110.1,-24.5"/><polygon fill="#8a93a5" points="110.5,-26.9 116.5,-22.5 109.1,-22.3"/><a href="../proc/print_dictionary.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="256.2" y="-101.6" width="102.6" height="21.6"/><text x="307.5" y="-86.1">print_dictionary</text></a><path d="M187.7,-90.8C205,-90.8 227.1,-90.8 247.4,-90.8"/><polygon fill="#8a93a5" points="247.3,-93.3 254.3,-90.8 247.3,-88.4"/></g>
+</svg>
+</div>
+<h3>Uses</h3>
+<div class="graph"><svg width="298pt" height="30pt"
+ viewBox="0 0 298 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../program/demo4.html" fill="white" stroke="none"><rect fill="#a61e69" stroke="#f0a868" stroke-width="2" rx="7.2" x="235.9" y="-21.6" width="54.1" height="21.6"/><text x="263" y="-6.1">demo4</text></a><a href="../module/m_cli2.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="140" y="-21.6" width="59.9" height="21.6"/><text x="170" y="-6.1">M_CLI2</text></a><path d="M235.2,-10.8C226.8,-10.8 217.5,-10.8 208.5,-10.8"/><polygon fill="#8a93a5" points="208.7,-8.4 201.7,-10.8 208.7,-13.3"/><a href="http://fortranwiki.org/fortran/show/iso_fortran_env" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="0" y="-21.6" width="104" height="21.6"/><text x="52" y="-6.1">iso_fortran_env</text></a><path d="M139.7,-10.8C131.4,-10.8 122,-10.8 112.6,-10.8"/><polygon fill="#8a93a5" points="112.9,-8.4 105.9,-10.8 112.9,-13.3"/></g>
+</svg>
+</div>
+<h2 id="variables">Variables</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-aarr"><td class="name">aarr</td><td class="type">complex</td><td class="attributes"><span class="attr attr-allocatable">allocatable</span><span class="attr attr-dimension">dimension(:)</span></td><td class="default"></td><td></td></tr>
+<tr id="variable-form"><td class="name">form</td><td class="type">character(len=*)</td><td class="attributes"><span class="attr attr-parameter">parameter</span></td><td class="default">'("(",g0,",",g0,"i)":,1x)'</td><td></td></tr>
+<tr id="variable-forms"><td class="name">forms</td><td class="type">character(len=*)</td><td class="attributes"><span class="attr attr-parameter">parameter</span></td><td class="default">'(*("(",g0,",",g0,"i)":,",",1x))'</td><td></td></tr>
+<tr id="variable-three"><td class="name">three</td><td class="type">complex</td><td class="attributes"><span class="attr attr-dimension">dimension(3)</span></td><td class="default"></td><td></td></tr>
+<tr id="variable-x"><td class="name">x</td><td class="type">complex</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+<tr id="variable-y"><td class="name">y</td><td class="type">complex</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+<tr id="variable-z"><td class="name">z</td><td class="type">complex</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+</tbody>
+</table>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
 </html>

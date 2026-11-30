@@ -5,7 +5,12 @@ what's new in the M_CLI2 project. It is a curated, chronologically ordered
 list of notable changes including records of change such as bug fixes,
 new features, changes, and relevant notifications.
 ---
-**2023-02-01**  ZUO Zhihua <https://github.com/zoziha>
+**2026-11-29**  John S. Urban <https://github.com/urbanjost>
+### :green_circle: ADD:
+   + add SET_MODE(3f) option "env_fallback"to allow environment variables
+     to be used for setting fallback default values automatically.
+---
+**2023-02-01**  John S. Urban <https://github.com/urbanjost>
 ### :green_circle: ADD:
    + add SET_MODE(3f) and the initial modes to ignore keyword case, allow
      bundling of short Boolean keywords when strict mode is activated,

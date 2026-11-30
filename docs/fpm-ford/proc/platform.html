@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>platform &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4>Variables</h4><ul><li><a href="#variable-break"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>break</a></li><li><a href="#variable-col"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>col</a></li><li><a href="#variable-i"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>i</a></li><li><a href="#variable-last"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>last</a></li><li><a href="#variable-nl"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>nl</a></li><li><a href="#variable-options"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>options</a></li><li><a href="#variable-start"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>start</a></li><li><a href="#variable-version"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>version</a></li><li><a href="#variable-where"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>where</a></li></ul>
+<h4>On this page</h4><ul><li><a href="#uses">Uses</a></li><li><a href="#calls">Calls</a></li><li><a href="#source">Source</a></li></ul>
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul><li><a href="../proc/cget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>cget</a></li><li><a href="../interface/cgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>cgets</a></li><li><a href="../proc/dget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>dget</a></li><li><a href="../interface/dgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>dgets</a></li><li><a href="../interface/get_args.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args</a></li><li><a href="../interface/get_args_fixed_length.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_length</a></li><li><a href="../interface/get_args_fixed_size.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_size</a></li><li><a href="../proc/get_env.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_env</a></li><li><a href="../proc/get_subcommand.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_subcommand</a></li><li><a href="../proc/iget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>iget</a></li><li><a class="more" href="../lists/procedures.html">All 37&hellip;</a></li></ul>
+<h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fid.f90.html">fid.f90</a> <span class="sep">&rsaquo;</span> <a href="../program/test_id.html">test_id</a></div>
+<h1><span class="kind">subroutine</span>platform</h1>
+<div class="sig"><span class="k">subroutine</span> platform()</div>
+<h2 id="uses">Uses</h2>
+<ul class="chips"><li><a href="http://fortranwiki.org/fortran/show/iso_fortran_env">iso_fortran_env</a></li><li><a href="http://fortranwiki.org/fortran/show/iso_fortran_env">iso_fortran_env</a></li></ul>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/inset.html">inset</a></li></ul>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> platform()
+<span class="k">use</span>, <span class="k">intrinsic</span> :: iso_fortran_env, <span class="k">only</span> : <span class="k">compiler_version</span>
+<span class="k">use</span>, <span class="k">intrinsic</span> :: iso_fortran_env, <span class="k">only</span> : <span class="k">compiler_options</span>
+<span class="k">implicit</span> <span class="k">none</span>
+<span class="k">character</span>(<span class="k">len</span>=:),<span class="k">allocatable</span> :: version, options
+<span class="k">character</span>(<span class="k">len</span>=*),<span class="k">parameter</span>   :: nl=<span class="k">new_line</span>(<span class="s">'a'</span>)
+<span class="k">integer</span>                      :: <span class="k">where</span>, start, break, i, last, col
+   version=<span class="k">compiler_version</span>()//<span class="s">' '</span>
+   options=<span class="s">' '</span>//<span class="k">compiler_options</span>()
+   start=<span class="n">1</span>
+   <span class="k">do</span> 
+      <span class="k">where</span>=<span class="k">index</span>(options(start:),<span class="s">' -'</span>)
+      <span class="k">if</span>(<span class="k">where</span><span class="k">.eq.</span><span class="n">0</span>)<span class="k">exit</span>
+      break=<span class="k">where</span>+start-<span class="n">1</span>
+      options(break:break)=nl
+      start=<span class="k">where</span>
+   enddo
+   <span class="k">if</span>(start<span class="k">.eq.</span><span class="n">1</span>)<span class="k">then</span>
+      <span class="k">do</span> 
+         <span class="k">where</span>=<span class="k">index</span>(options(start:),<span class="s">' /'</span>)
+         <span class="k">if</span>(<span class="k">where</span><span class="k">.eq.</span><span class="n">0</span>)<span class="k">exit</span>
+         break=<span class="k">where</span>+start-<span class="n">1</span>
+         options(break:break)=nl
+         start=<span class="k">where</span>
+      enddo
+   <span class="k">endif</span>
+   last=<span class="k">len_trim</span>(version)+<span class="n">1</span>
+   col=<span class="n">0</span>
+   <span class="k">do</span> i=<span class="n">1</span>,<span class="k">len_trim</span>(version)
+    col=col+<span class="n">1</span>
+    <span class="k">if</span>(version(i:i)<span class="k">.eq.</span><span class="s">' '</span>)last=i
+    <span class="k">if</span>(col<span class="k">.gt.</span><span class="n">76</span>)<span class="k">then</span>
+       version(last:last)=nl
+       col=<span class="n">0</span>
+    <span class="k">endif</span>
+   enddo
+   <span class="k">print</span> <span class="s">'(a,/,3x,*(a))'</span>, <span class="s">'This file was compiled by :'</span>, inset(version)
+   <span class="k">if</span>(options<span class="k">.ne.</span><span class="s">''</span>)<span class="k">then</span>
+      <span class="k">print</span> <span class="s">'(*(a))'</span>, <span class="s">'using the options :'</span>, inset(options)
+   <span class="k">endif</span>
+<span class="k">end</span> <span class="k">subroutine</span> platform</code></pre></details>
+<h2 id="graphs">Graphs</h2>
+<h3>Calls</h3>
+<div class="graph"><svg width="159pt" height="30pt"
+ viewBox="0 0 159 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/platform.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="61.4" height="21.6"/><text x="30.7" y="-6.1">platform</text></a><a href="../proc/inset.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="97.4" y="-21.6" width="54" height="21.6"/><text x="124.4" y="-6.1">inset</text></a><path d="M62.2,-10.8C70.6,-10.8 79.9,-10.8 88.5,-10.8"/><polygon fill="#8a93a5" points="88.4,-13.3 95.4,-10.8 88.4,-8.4"/></g>
+</svg>
+</div>
+<h3>Called by</h3>
+<div class="graph"><svg width="159pt" height="30pt"
+ viewBox="0 0 159 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/platform.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="61.4" height="21.6"/><text x="30.7" y="-6.1">platform</text></a><a href="../program/test_id.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="97.4" y="-21.6" width="54" height="21.6"/><text x="124.4" y="-6.1">test_id</text></a><path d="M97.3,-10.8C89.1,-10.8 79.7,-10.8 70.8,-10.8"/><polygon fill="#8a93a5" points="70.8,-8.4 63.8,-10.8 70.8,-13.3"/></g>
+</svg>
+</div>
+<h2 id="variables">Variables</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-break"><td class="name">break</td><td class="type">integer</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+<tr id="variable-col"><td class="name">col</td><td class="type">integer</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+<tr id="variable-i"><td class="name">i</td><td class="type">integer</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+<tr id="variable-last"><td class="name">last</td><td class="type">integer</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+<tr id="variable-nl"><td class="name">nl</td><td class="type">character(len=*)</td><td class="attributes"><span class="attr attr-parameter">parameter</span></td><td class="default">new_line('a')</td><td></td></tr>
+<tr id="variable-options"><td class="name">options</td><td class="type">character(len=:)</td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td class="default"></td><td></td></tr>
+<tr id="variable-start"><td class="name">start</td><td class="type">integer</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+<tr id="variable-version"><td class="name">version</td><td class="type">character(len=:)</td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td class="default"></td><td></td></tr>
+<tr id="variable-where"><td class="name">where</td><td class="type">integer</td><td class="attributes"></td><td class="default"></td><td></td></tr>
+</tbody>
+</table>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>
