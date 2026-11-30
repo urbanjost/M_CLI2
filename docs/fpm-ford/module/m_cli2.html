@@ -1,0 +1,2123 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="command line parsing">
+    <meta name="author" content="John S. Urban" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>M_CLI2 &ndash; M_CLI2</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">M_CLI2 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/namelists.html">Namelists</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>M_CLI2
+      <small>Module</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title="100.0% of total for modules and submodules.">2922 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/M_CLI2.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/m_cli2.f90.html'>M_CLI2.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">M_CLI2</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/m_cli2.html#variable-cli_auto_quiet">CLI_AUTO_QUIET</a>
+            <a class="list-group-item" href="../module/m_cli2.html#variable-cli_auto_response_file">CLI_AUTO_RESPONSE_FILE</a>
+            <a class="list-group-item" href="../module/m_cli2.html#variable-cli_response_file">CLI_RESPONSE_FILE</a>
+            <a class="list-group-item" href="../module/m_cli2.html#variable-args">args</a>
+            <a class="list-group-item" href="../module/m_cli2.html#variable-remaining">remaining</a>
+            <a class="list-group-item" href="../module/m_cli2.html#variable-unnamed">unnamed</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#inters-0"
+         aria-expanded="false" aria-controls="inters-0">
+         <h4 class="card-header bg-primary text-white">Interfaces</h4>
+      </a>
+      <div id="inters-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/m_cli2.html#interface-cgets">cgets</a>
+            <a class="list-group-item" href="../module/m_cli2.html#interface-dgets">dgets</a>
+            <a class="list-group-item" href="../module/m_cli2.html#interface-get_args">get_args</a>
+            <a class="list-group-item" href="../module/m_cli2.html#interface-get_args_fixed_length">get_args_fixed_length</a>
+            <a class="list-group-item" href="../module/m_cli2.html#interface-get_args_fixed_size">get_args_fixed_size</a>
+            <a class="list-group-item" href="../module/m_cli2.html#interface-igets">igets</a>
+            <a class="list-group-item" href="../module/m_cli2.html#interface-lgets">lgets</a>
+            <a class="list-group-item" href="../module/m_cli2.html#interface-rgets">rgets</a>
+            <a class="list-group-item" href="../module/m_cli2.html#interface-sgets">sgets</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#funcs-0"
+         aria-expanded="false" aria-controls="funcs-0">
+         <h4 class="card-header bg-primary text-white">Functions</h4>
+      </a>
+      <div id="funcs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/m_cli2.html#proc-cget">cget</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-dget">dget</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-get_subcommand">get_subcommand</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-iget">iget</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-lget">lget</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-rget">rget</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-sget">sget</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-specified">specified</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#subs-0"
+         aria-expanded="false" aria-controls="subs-0">
+         <h4 class="card-header bg-primary text-white">Subroutines</h4>
+      </a>
+      <div id="subs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/m_cli2.html#proc-print_dictionary">print_dictionary</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-set_args">set_args</a>
+            <a class="list-group-item" href="../module/m_cli2.html#proc-set_mode">set_mode</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+      <h3 id="name">NAME</h3>
+<div class="codehilite"><pre><span></span><code><span class="nx">M_CLI2</span><span class="p">(</span><span class="mi">3</span><span class="nx">fm</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">[</span><span class="nx">ARGUMENTS</span><span class="p">:</span><span class="nx">M_CLI2</span><span class="o">::</span><span class="nx">INTRO</span><span class="p">]</span><span class="w"> </span><span class="nx">command</span><span class="w"> </span><span class="nx">line</span><span class="w"> </span><span class="nx">argument</span>
+<span class="nx">parsing</span><span class="w"> </span><span class="nx">using</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">prototype</span><span class="w"> </span><span class="nx">command</span>
+<span class="p">(</span><span class="nx">LICENSE</span><span class="p">:</span><span class="nx">PD</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="synopsis">SYNOPSIS</h3>
+<p>Available procedures and variables:</p>
+<div class="codehilite"><pre><span></span><code><span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">basic</span><span class="w"> </span><span class="n">procedures</span>
+<span class="w">  </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">set_args</span><span class="p">,</span><span class="w"> </span><span class="n">get_args</span><span class="p">,</span><span class="w"> </span><span class="n">specified</span><span class="p">,</span><span class="w"> </span><span class="n">set_mode</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">convenience</span><span class="w"> </span><span class="n">functions</span>
+<span class="w">  </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">dget</span><span class="p">,</span><span class="w"> </span><span class="n">iget</span><span class="p">,</span><span class="w"> </span><span class="n">lget</span><span class="p">,</span><span class="w"> </span><span class="n">rget</span><span class="p">,</span><span class="w"> </span><span class="n">sget</span><span class="p">,</span><span class="w"> </span><span class="n">cget</span>
+<span class="w">  </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">dgets</span><span class="p">,</span><span class="w"> </span><span class="n">igets</span><span class="p">,</span><span class="w"> </span><span class="n">lgets</span><span class="p">,</span><span class="w"> </span><span class="n">rgets</span><span class="p">,</span><span class="w"> </span><span class="n">sgets</span><span class="p">,</span><span class="w"> </span><span class="n">cgets</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">variables</span>
+<span class="w">  </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">unnamed</span><span class="p">,</span><span class="w"> </span><span class="n">remaining</span><span class="p">,</span><span class="w"> </span><span class="n">args</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">working</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">non</span><span class="o">-</span><span class="n">allocatable</span><span class="w"> </span><span class="n">strings</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">arrays</span>
+<span class="w">  </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">get_args_fixed_length</span><span class="p">,</span><span class="w"> </span><span class="n">get_args_fixed_size</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">special</span><span class="w"> </span><span class="n">function</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">creating</span><span class="w"> </span><span class="n">subcommands</span>
+<span class="w">  </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">get_subcommand</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="description">DESCRIPTION</h3>
+<div class="codehilite"><pre><span></span><code>The M_CLI2 module cracks a Unix-style command line.
+
+Typically one call to SET_ARGS(3) is made to define the command
+arguments, set default values and parse the command line. Then a call
+is made to the convenience procedures or GET_ARGS(3) proper for each
+command keyword to obtain the argument values.
+
+Detailed descriptions of each procedure and example programs are
+included.
+</code></pre></div>
+
+<h3 id="examples">EXAMPLES</h3>
+<p>Sample minimal program:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="nx">program</span><span class="w"> </span><span class="nx">minimal</span>
+<span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">set_args</span><span class="p">,</span><span class="w"> </span><span class="nx">lget</span><span class="p">,</span><span class="w"> </span><span class="nx">rget</span><span class="p">,</span><span class="w"> </span><span class="nx">sgets</span>
+<span class="w"> </span><span class="nx">implicit</span><span class="w"> </span><span class="nx">none</span>
+<span class="w"> </span><span class="nx">real</span><span class="w">    </span><span class="o">::</span><span class="w"> </span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span>
+<span class="w"> </span><span class="nx">integer</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="nx">i</span>
+<span class="w"> </span><span class="nx">character</span><span class="p">(</span><span class="nx">len</span><span class="p">=:),</span><span class="nx">allocatable</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="nx">version_text</span><span class="p">(:),</span><span class="w"> </span><span class="nx">help_text</span><span class="p">(:)</span>
+<span class="w"> </span><span class="nx">character</span><span class="p">(</span><span class="nx">len</span><span class="p">=:),</span><span class="nx">allocatable</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="nx">filenames</span><span class="p">(:)</span>
+<span class="w">    </span><span class="p">!</span><span class="w"> </span><span class="nx">define</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nx">crack</span><span class="w"> </span><span class="nx">command</span><span class="w"> </span><span class="nx">line</span><span class="p">.</span>
+<span class="w">    </span><span class="p">!</span><span class="w"> </span><span class="nx">creates</span><span class="w"> </span><span class="nx">argument</span><span class="w"> </span><span class="o">--</span><span class="nx">yvalue</span><span class="w"> </span><span class="nx">with</span><span class="w"> </span><span class="nx">short</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="nx">y</span><span class="w"> </span><span class="nx">with</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="p">!</span><span class="w"> </span><span class="nx">creates</span><span class="w"> </span><span class="nx">argument</span><span class="w"> </span><span class="o">--</span><span class="nx">xvalue</span><span class="w"> </span><span class="nx">with</span><span class="w"> </span><span class="nx">short</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="nx">with</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="p">!</span><span class="w"> </span><span class="nx">creates</span><span class="w"> </span><span class="nx">boolean</span><span class="w"> </span><span class="nx">argument</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">setup</span><span class="p">()</span><span class="w"> </span><span class="p">!</span><span class="w"> </span><span class="nx">define</span><span class="w"> </span><span class="nx">help</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nx">version</span><span class="w"> </span><span class="nx">text</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">set_args</span><span class="p">(</span><span class="err">'</span><span class="w"> </span><span class="o">--</span><span class="nx">yvalue</span><span class="p">:</span><span class="nx">y</span><span class="w"> </span><span class="m m-Double">0.0</span><span class="w"> </span><span class="o">--</span><span class="nx">xvalue</span><span class="p">:</span><span class="nx">x</span><span class="w"> </span><span class="m m-Double">0.0</span><span class="w"> </span><span class="o">--</span><span class="nx">debug</span><span class="w"> </span><span class="nx">F</span><span class="err">'</span><span class="p">,</span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="nx">help_text</span><span class="p">=</span><span class="nx">help_text</span><span class="p">,</span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="nx">version_text</span><span class="p">=</span><span class="nx">version_text</span><span class="p">)</span>
+<span class="w">    </span><span class="p">!</span><span class="w"> </span><span class="nx">get</span><span class="w"> </span><span class="nx">values</span>
+<span class="w">    </span><span class="nx">x</span><span class="p">=</span><span class="nx">rget</span><span class="p">(</span><span class="err">'</span><span class="nx">xvalue</span><span class="err">'</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">y</span><span class="p">=</span><span class="nx">rget</span><span class="p">(</span><span class="err">'</span><span class="nx">yvalue</span><span class="err">'</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="nx">lget</span><span class="p">(</span><span class="err">'</span><span class="nx">debug</span><span class="err">'</span><span class="p">))</span><span class="k">then</span>
+<span class="w">       </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">X</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">x</span>
+<span class="w">       </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">Y</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">y</span>
+<span class="w">       </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">ATAN2</span><span class="p">(</span><span class="nx">Y</span><span class="p">,</span><span class="nx">X</span><span class="p">)=</span><span class="err">'</span><span class="p">,</span><span class="nx">atan2</span><span class="p">(</span><span class="nx">x</span><span class="p">=</span><span class="nx">x</span><span class="p">,</span><span class="nx">y</span><span class="p">=</span><span class="nx">y</span><span class="p">)</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">       </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="nx">atan2</span><span class="p">(</span><span class="nx">x</span><span class="p">=</span><span class="nx">x</span><span class="p">,</span><span class="nx">y</span><span class="p">=</span><span class="nx">y</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">endif</span>
+<span class="w">    </span><span class="nx">filenames</span><span class="p">=</span><span class="nx">sgets</span><span class="p">()</span><span class="w"> </span><span class="p">!</span><span class="w"> </span><span class="nx">sgets</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="nx">with</span><span class="w"> </span><span class="nx">no</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="nx">gets</span><span class="w"> </span><span class="s">"unnamed"</span><span class="w"> </span><span class="nx">values</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="nx">size</span><span class="p">(</span><span class="nx">filenames</span><span class="p">)</span><span class="w"> </span><span class="p">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="k">then</span>
+<span class="w">       </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="err">'</span><span class="p">(</span><span class="nx">g0</span><span class="p">)</span><span class="sc">')'</span><span class="nx">filenames</span><span class="p">:</span><span class="err">'</span>
+<span class="w">       </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="err">'</span><span class="p">(</span><span class="nx">i6</span><span class="m m-Double">.6</span><span class="p">,</span><span class="mi">3</span><span class="nx">a</span><span class="p">)</span><span class="err">'</span><span class="p">)(</span><span class="nx">i</span><span class="p">,</span><span class="sc">'['</span><span class="p">,</span><span class="nx">filenames</span><span class="p">(</span><span class="nx">i</span><span class="p">),</span><span class="sc">']'</span><span class="p">,</span><span class="nx">i</span><span class="p">=</span><span class="mi">1</span><span class="p">,</span><span class="nx">size</span><span class="p">(</span><span class="nx">filenames</span><span class="p">))</span>
+<span class="w">    </span><span class="nx">endif</span>
+<span class="w"> </span><span class="nx">contains</span>
+<span class="w"> </span><span class="nx">subroutine</span><span class="w"> </span><span class="nx">setup</span><span class="p">()</span>
+
+<span class="w"> </span><span class="nx">help_text</span><span class="p">=[</span><span class="nx">character</span><span class="p">(</span><span class="nx">len</span><span class="p">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">             </span><span class="o">&amp;</span><span class="w"> </span><span class="s">"wish I put instructions"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">             </span><span class="o">&amp;</span><span class="w"> </span><span class="s">"here I suppose.        "</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">             </span><span class="o">&amp;</span><span class="w"> </span><span class="s">" "</span><span class="p">]</span>
+
+<span class="w"> </span><span class="nx">version_text</span><span class="p">=[</span><span class="nx">character</span><span class="p">(</span><span class="nx">len</span><span class="p">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"version 1.0"</span><span class="p">,</span><span class="s">"author: me"</span><span class="p">]</span>
+
+<span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="nx">subroutine</span><span class="w"> </span><span class="nx">setup</span>
+<span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="nx">program</span><span class="w"> </span><span class="nx">minimal</span>
+</code></pre></div>
+
+<p>which may be called in various ways:</p>
+<div class="codehilite"><pre><span></span><code> mimimal -x 100.3 -y 3.0e4
+ mimimal --xvalue=300 --debug
+ mimimal --yvalue 400
+ mimimal -x 10 file1 file2 file3
+</code></pre></div>
+
+<p>Sample program using get_args() and variants</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="n">demo_M_CLI2</span>
+<span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">set_args</span><span class="p">,</span><span class="w"> </span><span class="n">get_args</span>
+<span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">filenames</span><span class="o">=&gt;</span><span class="n">unnamed</span>
+<span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">get_args_fixed_length</span><span class="p">,</span><span class="w"> </span><span class="n">get_args_fixed_size</span>
+<span class="w"> </span><span class="n">implicit</span><span class="w"> </span><span class="n">none</span>
+<span class="w"> </span><span class="n">integer</span><span class="p">,</span><span class="n">parameter</span><span class="w">            </span><span class="p">::</span><span class="w"> </span><span class="n">dp</span><span class="o">=</span><span class="n">kind</span><span class="p">(</span><span class="mf">0.0</span><span class="n">d0</span><span class="p">)</span>
+<span class="w"> </span><span class="n">integer</span><span class="w">                      </span><span class="p">::</span><span class="w"> </span><span class="n">i</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">Define</span><span class="w"> </span><span class="n">ARGS</span>
+<span class="w"> </span><span class="n">real</span><span class="w">                         </span><span class="p">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">z</span>
+<span class="w"> </span><span class="n">logical</span><span class="w">                      </span><span class="p">::</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">lbig</span>
+<span class="w"> </span><span class="n">character</span><span class="p">(</span><span class="n">len</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="w">            </span><span class="p">::</span><span class="w"> </span><span class="n">label</span><span class="w">    </span><span class="o">!</span><span class="w"> </span><span class="n">FIXED</span><span class="w"> </span><span class="n">LENGTH</span>
+<span class="w"> </span><span class="n">real</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">dp</span><span class="p">),</span><span class="n">allocatable</span><span class="w">    </span><span class="p">::</span><span class="w"> </span><span class="n">point</span><span class="p">(:)</span>
+<span class="w"> </span><span class="n">logical</span><span class="p">,</span><span class="n">allocatable</span><span class="w">          </span><span class="p">::</span><span class="w"> </span><span class="n">logicals</span><span class="p">(:)</span>
+<span class="w"> </span><span class="n">character</span><span class="p">(</span><span class="n">len</span><span class="o">=</span><span class="p">:),</span><span class="n">allocatable</span><span class="w"> </span><span class="p">::</span><span class="w"> </span><span class="n">title</span><span class="w">    </span><span class="o">!</span><span class="w"> </span><span class="n">VARIABLE</span><span class="w"> </span><span class="n">LENGTH</span>
+<span class="w"> </span><span class="n">real</span><span class="w">                         </span><span class="p">::</span><span class="w"> </span><span class="n">p</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">     </span><span class="o">!</span><span class="w"> </span><span class="n">FIXED</span><span class="w"> </span><span class="n">SIZE</span>
+<span class="w"> </span><span class="n">logical</span><span class="w">                      </span><span class="p">::</span><span class="w"> </span><span class="n">logi</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">FIXED</span><span class="w"> </span><span class="n">SIZE</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">DEFINE</span><span class="w"> </span><span class="n">AND</span><span class="w"> </span><span class="n">PARSE</span><span class="w"> </span><span class="p">(</span><span class="n">TO</span><span class="w"> </span><span class="n">SET</span><span class="w"> </span><span class="n">INITIAL</span><span class="w"> </span><span class="n">VALUES</span><span class="p">)</span><span class="w"> </span><span class="n">COMMAND</span><span class="w"> </span><span class="n">LINE</span>
+<span class="w">  </span><span class="o">!</span><span class="w">   </span><span class="n">o</span><span class="w"> </span><span class="n">set</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">keywords</span><span class="o">.</span>
+<span class="w">  </span><span class="o">!</span><span class="w">   </span><span class="n">o</span><span class="w"> </span><span class="n">double</span><span class="o">-</span><span class="n">quote</span><span class="w"> </span><span class="n">strings</span><span class="p">,</span><span class="w"> </span><span class="n">strings</span><span class="w"> </span><span class="n">must</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">least</span><span class="w"> </span><span class="n">one</span><span class="w"> </span><span class="n">space</span>
+<span class="w">  </span><span class="o">!</span><span class="w">     </span><span class="n">because</span><span class="w"> </span><span class="n">adjacent</span><span class="w"> </span><span class="n">double</span><span class="o">-</span><span class="n">quotes</span><span class="w"> </span><span class="n">designate</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">double</span><span class="o">-</span><span class="n">quote</span>
+<span class="w">  </span><span class="o">!</span><span class="w">     </span><span class="ow">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="o">.</span>
+<span class="w">  </span><span class="o">!</span><span class="w">   </span><span class="n">o</span><span class="w"> </span><span class="n">set</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">logical</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">F</span>
+<span class="w">  </span><span class="o">!</span><span class="w">   </span><span class="n">o</span><span class="w"> </span><span class="n">numeric</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">support</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="s2">"e"</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s2">"E"</span><span class="w"> </span><span class="n">exponent</span>
+<span class="w">  </span><span class="o">!</span><span class="w">   </span><span class="n">o</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">lists</span><span class="w"> </span><span class="n">delimit</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">comma</span><span class="p">,</span><span class="w"> </span><span class="n">colon</span><span class="p">,</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">space</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">set_args</span><span class="p">(</span><span class="s1">'                         &amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="n">x</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="n">y</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="n">z</span><span class="w"> </span><span class="mi">3</span><span class="w">                </span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="w">                   </span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="n">point</span><span class="w"> </span><span class="mf">11.11</span><span class="p">,</span><span class="w"> </span><span class="mf">22.22</span><span class="p">,</span><span class="w"> </span><span class="mf">33.33e0</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="n">title</span><span class="w"> </span><span class="s2">"my title"</span><span class="w"> </span><span class="o">-</span><span class="n">l</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="o">-</span><span class="n">L</span><span class="w"> </span><span class="n">F</span><span class="w">  </span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="n">logicals</span><span class="w">  </span><span class="n">F</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">F</span><span class="w">         </span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="n">logi</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">F</span><span class="w">                  </span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="n">label</span><span class="w"> </span><span class="s2">" "</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">         </span><span class="o">!</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="n">space</span><span class="w"> </span><span class="n">between</span><span class="w"> </span><span class="n">quotes</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">required</span>
+<span class="w">         </span><span class="o">&amp;</span><span class="w"> </span><span class="s1">')</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">Assign</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">elements</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="n">G_ARGS</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">non</span><span class="o">-</span><span class="n">allocatable</span><span class="w"> </span><span class="n">scalars</span><span class="w"> </span><span class="n">can</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="n">up</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">twenty</span><span class="w"> </span><span class="n">per</span><span class="w"> </span><span class="n">call</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s1">'y'</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="s1">'z'</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="s1">'l'</span><span class="p">,</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="s1">'L'</span><span class="p">,</span><span class="n">lbig</span><span class="p">)</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">convenience</span><span class="w"> </span><span class="n">multiple</span><span class="w"> </span><span class="n">pairs</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">keywords</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">variables</span><span class="w"> </span><span class="n">may</span><span class="w"> </span><span class="n">be</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">specified</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">scalars</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">CHARACTER</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">variables</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">length</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">pre</span><span class="o">-</span><span class="n">allocated</span><span class="o">.</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">After</span><span class="w"> </span><span class="n">SET_ARGS</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">parsed</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="n">line</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">GET_ARGS</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">retrieves</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">keywords</span><span class="w"> </span><span class="n">except</span><span class="w"> </span><span class="k">for</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">two</span><span class="w"> </span><span class="n">special</span><span class="w"> </span><span class="n">cases</span><span class="o">.</span><span class="w"> </span><span class="n">For</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">length</span><span class="w"> </span><span class="n">CHARACTER</span><span class="w"> </span><span class="n">variables</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">see</span><span class="w"> </span><span class="n">GET_ARGS_FIXED_LENGTH</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="w"> </span><span class="n">For</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">size</span><span class="w"> </span><span class="n">arrays</span><span class="w"> </span><span class="n">see</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">GET_ARGS_FIXED_SIZE</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">allocatables</span><span class="w"> </span><span class="n">should</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="n">one</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">time</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'title'</span><span class="p">,</span><span class="n">title</span><span class="p">)</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="n">allocatable</span><span class="w"> </span><span class="n">string</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'point'</span><span class="p">,</span><span class="n">point</span><span class="p">)</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="n">allocatable</span><span class="w"> </span><span class="n">arrays</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'logicals'</span><span class="p">,</span><span class="n">logicals</span><span class="p">)</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">less</span><span class="w"> </span><span class="n">commonly</span><span class="w"> </span><span class="o">...</span>
+
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">length</span><span class="w"> </span><span class="n">strings</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">get_args_fixed_length</span><span class="p">(</span><span class="s1">'label'</span><span class="p">,</span><span class="n">label</span><span class="p">)</span>
+
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">non</span><span class="o">-</span><span class="n">allocatable</span><span class="w"> </span><span class="n">arrays</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">get_args_fixed_size</span><span class="p">(</span><span class="s1">'p'</span><span class="p">,</span><span class="n">p</span><span class="p">)</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">get_args_fixed_size</span><span class="p">(</span><span class="s1">'logi'</span><span class="p">,</span><span class="n">logi</span><span class="p">)</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="n">parsing</span><span class="p">,</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">values</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'x='</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s1">'y='</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="s1">'z='</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="o">+</span><span class="n">z</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'p='</span><span class="p">,</span><span class="n">p</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'point='</span><span class="p">,</span><span class="n">point</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'title='</span><span class="p">,</span><span class="n">title</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'label='</span><span class="p">,</span><span class="n">label</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'l='</span><span class="p">,</span><span class="n">l</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'L='</span><span class="p">,</span><span class="n">lbig</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'logicals='</span><span class="p">,</span><span class="n">logicals</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'logi='</span><span class="p">,</span><span class="n">logi</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">unnamed</span><span class="w"> </span><span class="n">strings</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">filenames</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="n">then</span>
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="s1">'(i6.6,3a)'</span><span class="p">)(</span><span class="n">i</span><span class="p">,</span><span class="s1">'['</span><span class="p">,</span><span class="n">filenames</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="s1">']'</span><span class="p">,</span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">size</span><span class="p">(</span><span class="n">filenames</span><span class="p">))</span>
+<span class="w"> </span><span class="n">endif</span>
+<span class="w">  </span><span class="o">!</span>
+<span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="n">demo_M_CLI2</span>
+</code></pre></div>
+
+<p>Results:</p>
+<blockquote>
+<p>x=1.00000000     y=2.00000000     z=3.00000000       6.00000000
+ p=  -1.00000000      -2.00000000      -3.00000000
+ point=   11.109999999999999 22.219999999999999 33.329999999999998
+ title=my title
+ label=
+ l= F
+ L= F
+ logicals= F F F F F
+ logi= F T F</p>
+</blockquote>
+<h3 id="author">AUTHOR</h3>
+<div class="codehilite"><pre><span></span><code> John S. Urban, 2019
+</code></pre></div>
+
+<h3 id="license">LICENSE</h3>
+<div class="codehilite"><pre><span></span><code> Public Domain
+</code></pre></div>
+
+<h3 id="see-also">SEE ALSO</h3>
+<div class="codehilite"><pre><span></span><code> + get_args(3)
+ + get_args_fixed_size(3)
+ + get_args_fixed_length(3)
+ + get_subcommand(3)
+ + set_mode(3)
+ + specified(3)
+</code></pre></div>
+
+<p>Note that the convenience routines are described under get_args(3):
+ dget(3), iget(3), lget(3), rget(3), sget(3), cget(3) dgets(3),
+ igets(3), lgets(3), rgets(3), sgets(3), cgets(3)</p>
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+              </ul>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cli_auto_quiet"></span>
+              logical,
+            </td>
+              <td>public,</td>
+            <td>
+              save
+            </td>
+            <td>::</td>
+            <td><strong>CLI_AUTO_QUIET</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cli_auto_response_file"></span>
+              logical,
+            </td>
+              <td>public,</td>
+            <td>
+              save
+            </td>
+            <td>::</td>
+            <td><strong>CLI_AUTO_RESPONSE_FILE</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cli_response_file"></span>
+              logical,
+            </td>
+              <td>public,</td>
+            <td>
+              save
+            </td>
+            <td>::</td>
+            <td><strong>CLI_RESPONSE_FILE</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-args"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>args</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-remaining"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>remaining</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-unnamed"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>unnamed</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+        <section>
+          <h2>Interfaces</h2>
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-cgets"></span>
+      <h3>public        interface <a href='../interface/cgets.html'>cgets</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  function cgs(n)  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~12"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>complex, allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private  function cg()  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+    <em>None</em>
+    <h4>
+    Return Value
+    <small>complex, allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-dgets"></span>
+      <h3>public        interface <a href='../interface/dgets.html'>dgets</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  function dgs(n)  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~10"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=dp), allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private  function dg()  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+    <em>None</em>
+    <h4>
+    Return Value
+    <small>real(kind=dp), allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-get_args"></span>
+      <h3>public        interface <a href='../interface/get_args.html'>get_args</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  subroutine get_anyarray_d(keyword, darray, delimiters)  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-keyword~5"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>keyword</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-darray"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>darray</strong>(:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delimiters~3"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>delimiters</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-get_args_fixed_length"></span>
+      <h3>public        interface <a href='../interface/get_args_fixed_length.html'>get_args_fixed_length</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  subroutine get_args_fixed_length_a_array(keyword, strings, delimiters)  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-keyword~10"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>keyword</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-strings~2"></span>
+              character(len=*),
+            </td>
+<td></td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>strings</strong>(:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delimiters~8"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>delimiters</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-get_args_fixed_size"></span>
+      <h3>public        interface <a href='../interface/get_args_fixed_size.html'>get_args_fixed_size</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  subroutine get_fixedarray_class(keyword, generic, delimiters)  
+
+    </h3>
+  <h3 id="name">NAME</h3>
+<div class="codehilite"><pre><span></span><code>get_args(3) - [ARGUMENTS:M_CLI2] return keyword values when parsing
+command line arguments
+(LICENSE:PD)
+</code></pre></div>
+
+<h3 id="synopsis">SYNOPSIS</h3>
+<p>get_args(3) and its convenience functions:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span>use<span class="w"> </span>M_CLI2,<span class="w"> </span>only<span class="w"> </span>:<span class="w"> </span>get_args
+<span class="w"> </span>!<span class="w"> </span>convenience<span class="w"> </span>functions
+<span class="w"> </span>use<span class="w"> </span>M_CLI2,<span class="w"> </span>only<span class="w"> </span>:<span class="w"> </span>dget,<span class="w"> </span>iget,<span class="w"> </span>lget,<span class="w"> </span>rget,<span class="w"> </span>sget,<span class="w"> </span>cget
+<span class="w"> </span>use<span class="w"> </span>M_CLI2,<span class="w"> </span>only<span class="w"> </span>:<span class="w"> </span>dgets,<span class="w"> </span>igets,<span class="w"> </span>lgets,<span class="w"> </span>rgets,<span class="w"> </span>sgets,<span class="w"> </span>cgets
+
+<span class="w"> </span>subroutine<span class="w"> </span>get_args(name,value,delimiters)
+
+<span class="w">  </span>character(len=*),intent(in)<span class="w"> </span>::<span class="w"> </span>name
+
+<span class="w">  </span>type(<span class="cp">${</span><span class="n">TYPE</span><span class="cp">}</span>),allocatable,intent(out)<span class="w"> </span>::<span class="w"> </span>value(:)
+<span class="w">  </span>!<span class="w"> </span>or
+<span class="w">  </span>type(<span class="cp">${</span><span class="n">TYPE</span><span class="cp">}</span>),allocatable,intent(out)<span class="w"> </span>::<span class="w"> </span>value
+
+<span class="w">  </span>character(len=*),intent(in),optional<span class="w"> </span>::<span class="w"> </span>delimiters
+
+<span class="w">  </span>where<span class="w"> </span><span class="cp">${</span><span class="n">TYPE</span><span class="cp">}</span><span class="w"> </span>may<span class="w"> </span>be<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>set
+<span class="w">          </span>{real,doubleprecision,integer,logical,complex,character(len=:)}
+</code></pre></div>
+
+<h3 id="description">DESCRIPTION</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">GET_ARGS</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">returns</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">keywords</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">SET_ARGS</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">has</span>
+<span class="n">been</span><span class="w"> </span><span class="n">called</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">parse</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="n">line</span><span class="o">.</span><span class="w"> </span><span class="n">For</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">length</span><span class="w"> </span><span class="n">CHARACTER</span>
+<span class="n">variables</span><span class="w"> </span><span class="n">see</span><span class="w"> </span><span class="n">GET_ARGS_FIXED_LENGTH</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="w"> </span><span class="n">For</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">size</span><span class="w"> </span><span class="n">arrays</span><span class="w"> </span><span class="n">see</span>
+<span class="n">GET_ARGS_FIXED_SIZE</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span>
+
+<span class="n">As</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">convenience</span><span class="w"> </span><span class="n">multiple</span><span class="w"> </span><span class="n">pairs</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">keywords</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">variables</span><span class="w"> </span><span class="n">may</span><span class="w"> </span><span class="n">be</span>
+<span class="n">specified</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">scalars</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">CHARACTER</span>
+<span class="n">variables</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">length</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">pre</span><span class="o">-</span><span class="n">allocated</span><span class="o">.</span>
+</code></pre></div>
+
+<h3 id="options">OPTIONS</h3>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="n">NAME</span><span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">commandline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">obtain</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span>
+<span class="w"> </span><span class="n">VALUE</span><span class="w">       </span><span class="n">variable</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">hold</span><span class="w"> </span><span class="n">returned</span><span class="w"> </span><span class="n">value</span><span class="o">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">kind</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span>
+<span class="w">             </span><span class="k">is</span><span class="w"> </span><span class="n">used</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">determine</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">returned</span><span class="w"> </span><span class="n">value</span><span class="o">.</span><span class="w"> </span><span class="n">May</span>
+<span class="w">             </span><span class="n">be</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">scalar</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">allocatable</span><span class="w"> </span><span class="n">array</span><span class="o">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CHARACTER</span>
+<span class="w">             </span><span class="n">the</span><span class="w"> </span><span class="n">scalar</span><span class="w"> </span><span class="n">must</span><span class="w"> </span><span class="n">have</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">allocatable</span><span class="w"> </span><span class="n">length</span><span class="o">.</span>
+<span class="w"> </span><span class="n">DELIMITERS</span><span class="w">  </span><span class="n">By</span><span class="w"> </span><span class="n">default</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">delimiter</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">comma</span><span class="p">,</span>
+<span class="w">             </span><span class="n">colon</span><span class="p">,</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">whitespace</span><span class="o">.</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">containing</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">alternate</span>
+<span class="w">             </span><span class="n">list</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">delimiter</span><span class="w"> </span><span class="n">characters</span><span class="w"> </span><span class="n">may</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">supplied</span><span class="o">.</span>
+</code></pre></div>
+
+<h3 id="convenience-functions">CONVENIENCE FUNCTIONS</h3>
+<div class="codehilite"><pre><span></span><code><span class="nx">There</span><span class="w"> </span><span class="nx">are</span><span class="w"> </span><span class="nx">convenience</span><span class="w"> </span><span class="nx">functions</span><span class="w"> </span><span class="nx">that</span><span class="w"> </span><span class="nx">are</span><span class="w"> </span><span class="nx">replacements</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">calls</span><span class="w"> </span><span class="nx">to</span>
+<span class="nx">get_args</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">each</span><span class="w"> </span><span class="nx">supported</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">intrinsic</span><span class="w"> </span><span class="k">type</span>
+
+<span class="w">  </span><span class="nx">o</span><span class="w"> </span><span class="nx">scalars</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="nx">dget</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nx">iget</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nx">lget</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nx">rget</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nx">sget</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="w">               </span><span class="nx">cget</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">  </span><span class="nx">o</span><span class="w"> </span><span class="nx">vectors</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="nx">dgets</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nx">igets</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nx">lgets</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nx">rgets</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="w">               </span><span class="nx">sgets</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nx">cgets</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="nx">D</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">DOUBLEPRECISION</span><span class="p">,</span><span class="w"> </span><span class="nx">I</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="nx">L</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">LOGICAL</span><span class="p">,</span><span class="w"> </span><span class="nx">R</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">REAL</span><span class="p">,</span>
+<span class="nx">S</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">(</span><span class="nx">CHARACTER</span><span class="p">),</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nx">C</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">COMPLEX</span><span class="p">.</span>
+
+<span class="nx">If</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">functions</span><span class="w"> </span><span class="nx">are</span><span class="w"> </span><span class="nx">called</span><span class="w"> </span><span class="nx">with</span><span class="w"> </span><span class="nx">no</span><span class="w"> </span><span class="nx">argument</span><span class="w"> </span><span class="nx">they</span><span class="w"> </span><span class="nx">will</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">the</span>
+<span class="nx">UNNAMED</span><span class="w"> </span><span class="nx">array</span><span class="w"> </span><span class="nx">converted</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">specified</span><span class="w"> </span><span class="k">type</span><span class="p">;</span><span class="w"> </span><span class="nx">which</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="nx">all</span><span class="w"> </span><span class="nx">the</span>
+<span class="nx">values</span><span class="w"> </span><span class="nx">on</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">command</span><span class="w"> </span><span class="nx">line</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="nx">associated</span><span class="w"> </span><span class="nx">with</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">keyword</span><span class="w"> </span><span class="nx">that</span>
+<span class="nx">should</span><span class="w"> </span><span class="nx">come</span><span class="w"> </span><span class="nx">at</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="nx">of</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">command</span><span class="w"> </span><span class="nx">line</span><span class="p">.</span>
+</code></pre></div>
+
+<h3 id="examples">EXAMPLES</h3>
+<p>Sample program:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="nx">program</span><span class="w"> </span><span class="nx">demo_get_args</span>
+<span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">filenames</span><span class="o">=&gt;</span><span class="nx">unnamed</span><span class="p">,</span><span class="w"> </span><span class="nx">set_args</span><span class="p">,</span><span class="w"> </span><span class="nx">get_args</span>
+<span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">dget</span><span class="p">,</span><span class="w"> </span><span class="nx">iget</span><span class="p">,</span><span class="w"> </span><span class="nx">lget</span><span class="p">,</span><span class="w"> </span><span class="nx">rget</span><span class="p">,</span><span class="w"> </span><span class="nx">sget</span><span class="p">,</span><span class="w"> </span><span class="nx">cget</span>
+<span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">dgets</span><span class="p">,</span><span class="w"> </span><span class="nx">igets</span><span class="p">,</span><span class="w"> </span><span class="nx">lgets</span><span class="p">,</span><span class="w"> </span><span class="nx">rgets</span><span class="p">,</span><span class="w"> </span><span class="nx">sgets</span><span class="p">,</span><span class="w"> </span><span class="nx">cgets</span>
+<span class="w"> </span><span class="nx">implicit</span><span class="w"> </span><span class="nx">none</span>
+<span class="w"> </span><span class="nx">integer</span><span class="w">                      </span><span class="o">::</span><span class="w"> </span><span class="nx">i</span>
+<span class="w">  </span><span class="p">!</span><span class="w"> </span><span class="nx">Define</span><span class="w"> </span><span class="nx">ARGS</span>
+<span class="w"> </span><span class="nx">real</span><span class="w">                         </span><span class="o">::</span><span class="w"> </span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="p">,</span><span class="w"> </span><span class="nx">z</span>
+<span class="w"> </span><span class="nx">real</span><span class="p">,</span><span class="nx">allocatable</span><span class="w">             </span><span class="o">::</span><span class="w"> </span><span class="nx">p</span><span class="p">(:)</span>
+<span class="w"> </span><span class="nx">character</span><span class="p">(</span><span class="nx">len</span><span class="p">=:),</span><span class="nx">allocatable</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="nx">title</span>
+<span class="w"> </span><span class="nx">logical</span><span class="w">                      </span><span class="o">::</span><span class="w"> </span><span class="nx">l</span><span class="p">,</span><span class="w"> </span><span class="nx">lbig</span>
+<span class="w">  </span><span class="p">!</span><span class="w"> </span><span class="nx">Define</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nx">parse</span><span class="w"> </span><span class="p">(</span><span class="nx">to</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">initial</span><span class="w"> </span><span class="nx">values</span><span class="p">)</span><span class="w"> </span><span class="nx">command</span><span class="w"> </span><span class="nx">line</span>
+<span class="w">  </span><span class="p">!</span><span class="w">   </span><span class="nx">o</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="nx">quote</span><span class="w"> </span><span class="nx">strings</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">double</span><span class="o">-</span><span class="nx">quotes</span>
+<span class="w">  </span><span class="p">!</span><span class="w">   </span><span class="nx">o</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">all</span><span class="w"> </span><span class="nx">logical</span><span class="w"> </span><span class="nx">values</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">F</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="nx">T</span><span class="p">.</span>
+<span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="nx">set_args</span><span class="p">(</span><span class="err">'</span><span class="w">         </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="nx">x</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="nx">y</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="nx">z</span><span class="w"> </span><span class="mi">3</span><span class="w">     </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="nx">p</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">3</span><span class="w">        </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="nx">title</span><span class="w"> </span><span class="s">"my title"</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="nx">l</span><span class="w"> </span><span class="nx">F</span><span class="w"> </span><span class="o">-</span><span class="nx">L</span><span class="w"> </span><span class="nx">F</span><span class="w">          </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="nx">label</span><span class="w"> </span><span class="s">" "</span><span class="w">        </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="err">'</span><span class="p">)</span>
+<span class="w">  </span><span class="p">!</span><span class="w"> </span><span class="nx">Assign</span><span class="w"> </span><span class="nx">values</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">elements</span>
+<span class="w">  </span><span class="p">!</span><span class="w"> </span><span class="nx">Scalars</span>
+<span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args</span><span class="p">(</span><span class="w"> </span><span class="sc">'x'</span><span class="p">,</span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="sc">'y'</span><span class="p">,</span><span class="nx">y</span><span class="p">,</span><span class="w"> </span><span class="sc">'z'</span><span class="p">,</span><span class="nx">z</span><span class="p">,</span><span class="w"> </span><span class="sc">'l'</span><span class="p">,</span><span class="nx">l</span><span class="p">,</span><span class="w"> </span><span class="sc">'L'</span><span class="p">,</span><span class="nx">lbig</span><span class="w"> </span><span class="p">)</span>
+<span class="w">  </span><span class="p">!</span><span class="w"> </span><span class="nx">Allocatable</span><span class="w"> </span><span class="kt">string</span>
+<span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args</span><span class="p">(</span><span class="err">'</span><span class="nx">title</span><span class="err">'</span><span class="p">,</span><span class="nx">title</span><span class="p">)</span>
+<span class="w">  </span><span class="p">!</span><span class="w"> </span><span class="nx">Allocatable</span><span class="w"> </span><span class="nx">arrays</span>
+<span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args</span><span class="p">(</span><span class="sc">'p'</span><span class="p">,</span><span class="nx">p</span><span class="p">)</span>
+<span class="w">  </span><span class="p">!</span><span class="w"> </span><span class="nx">Use</span><span class="w"> </span><span class="nx">values</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="err">'</span><span class="p">(</span><span class="mi">1</span><span class="nx">x</span><span class="p">,</span><span class="nx">g0</span><span class="p">,</span><span class="s">"="</span><span class="p">,</span><span class="nx">g0</span><span class="p">)</span><span class="sc">')'</span><span class="nx">x</span><span class="err">'</span><span class="p">,</span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="sc">'y'</span><span class="p">,</span><span class="nx">y</span><span class="p">,</span><span class="w"> </span><span class="sc">'z'</span><span class="p">,</span><span class="nx">z</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">p</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">p</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">title</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">title</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">l</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">l</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">L</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">lbig</span>
+<span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="nx">size</span><span class="p">(</span><span class="nx">filenames</span><span class="p">)</span><span class="w"> </span><span class="p">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="k">then</span>
+<span class="w">    </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="err">'</span><span class="p">(</span><span class="nx">i6</span><span class="m m-Double">.6</span><span class="p">,</span><span class="mi">3</span><span class="nx">a</span><span class="p">)</span><span class="err">'</span><span class="p">)(</span><span class="nx">i</span><span class="p">,</span><span class="sc">'['</span><span class="p">,</span><span class="nx">filenames</span><span class="p">(</span><span class="nx">i</span><span class="p">),</span><span class="sc">']'</span><span class="p">,</span><span class="nx">i</span><span class="p">=</span><span class="mi">1</span><span class="p">,</span><span class="nx">size</span><span class="p">(</span><span class="nx">filenames</span><span class="p">))</span>
+<span class="w"> </span><span class="nx">endif</span>
+<span class="w"> </span><span class="p">!</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">equivalent</span><span class="w"> </span><span class="nx">using</span><span class="w"> </span><span class="nx">functions</span><span class="w"> </span><span class="nx">instead</span><span class="w"> </span><span class="nx">of</span><span class="w"> </span><span class="nx">get_args</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="err">'</span><span class="p">(</span><span class="mi">1</span><span class="nx">x</span><span class="p">,</span><span class="nx">g0</span><span class="p">,</span><span class="s">"="</span><span class="p">,</span><span class="nx">g0</span><span class="p">)</span><span class="sc">')'</span><span class="nx">x</span><span class="err">'</span><span class="p">,</span><span class="nx">rget</span><span class="p">(</span><span class="sc">'x'</span><span class="p">),</span><span class="w"> </span><span class="sc">'y'</span><span class="p">,</span><span class="nx">rget</span><span class="p">(</span><span class="sc">'y'</span><span class="p">),</span><span class="w"> </span><span class="sc">'z'</span><span class="p">,</span><span class="nx">rget</span><span class="p">(</span><span class="sc">'z'</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">p</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">rgets</span><span class="p">(</span><span class="sc">'p'</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">title</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">sget</span><span class="p">(</span><span class="err">'</span><span class="nx">title</span><span class="err">'</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">l</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">lget</span><span class="p">(</span><span class="sc">'l'</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">L</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">lget</span><span class="p">(</span><span class="sc">'L'</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="nx">program</span><span class="w"> </span><span class="nx">demo_get_args</span>
+</code></pre></div>
+
+<h3 id="author">AUTHOR</h3>
+<div class="codehilite"><pre><span></span><code>  John S. Urban, 2019
+</code></pre></div>
+
+<h3 id="license">LICENSE</h3>
+<div class="codehilite"><pre><span></span><code>  Public Domain
+</code></pre></div>
+
+<h3 id="name_1">NAME</h3>
+<div class="codehilite"><pre><span></span><code>get_args_fixed_length(3) - [ARGUMENTS:M_CLI2] return keyword values
+for fixed-length string when parsing command line
+(LICENSE:PD)
+</code></pre></div>
+
+<h3 id="synopsis_1">SYNOPSIS</h3>
+<div class="codehilite"><pre><span></span><code>subroutine get_args_fixed_length(name,value)
+
+ character(len=*),intent(in)  :: name
+ character(len=:),allocatable :: value
+ character(len=*),intent(in),optional :: delimiters
+</code></pre></div>
+
+<h3 id="description_1">DESCRIPTION</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">get_args_fixed_length</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">returns</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">string</span>
+<span class="n">keyword</span><span class="w"> </span><span class="n">when</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">length</span><span class="w"> </span><span class="n">CHARACTER</span>
+<span class="n">variable</span><span class="o">.</span>
+</code></pre></div>
+
+<h3 id="options_1">OPTIONS</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">NAME</span><span class="w">   </span><span class="n">name</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">commandline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">obtain</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span>
+
+<span class="n">VALUE</span><span class="w">  </span><span class="n">variable</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">hold</span><span class="w"> </span><span class="n">returned</span><span class="w"> </span><span class="n">value</span><span class="o">.</span>
+<span class="w">       </span><span class="n">Must</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">length</span><span class="w"> </span><span class="n">CHARACTER</span><span class="w"> </span><span class="n">variable</span><span class="o">.</span>
+
+<span class="n">DELIMITERS</span><span class="w">  </span><span class="n">By</span><span class="w"> </span><span class="n">default</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">delimiter</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">comma</span><span class="p">,</span>
+<span class="w">            </span><span class="n">colon</span><span class="p">,</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">whitespace</span><span class="o">.</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">containing</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">alternate</span>
+<span class="w">            </span><span class="n">list</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">delimiter</span><span class="w"> </span><span class="n">characters</span><span class="w"> </span><span class="n">may</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">supplied</span><span class="o">.</span>
+</code></pre></div>
+
+<h3 id="examples_1">EXAMPLES</h3>
+<p>Sample program:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="n">demo_get_args_fixed_length</span>
+<span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="n">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">set_args</span><span class="p">,</span><span class="w"> </span><span class="n">get_args_fixed_length</span>
+<span class="w"> </span><span class="n">implicit</span><span class="w"> </span><span class="n">none</span>
+
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">Define</span><span class="w"> </span><span class="n">args</span>
+<span class="w"> </span><span class="n">character</span><span class="p">(</span><span class="n">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="w">   </span><span class="p">::</span><span class="w"> </span><span class="n">title</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">Parse</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="n">line</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">set_args</span><span class="p">(</span><span class="s1">' --title "my title" '</span><span class="p">)</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">Assign</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">variables</span>
+<span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="n">get_args_fixed_length</span><span class="p">(</span><span class="s1">'title'</span><span class="p">,</span><span class="n">title</span><span class="p">)</span>
+<span class="w">  </span><span class="o">!</span><span class="w"> </span><span class="n">Use</span><span class="w"> </span><span class="n">values</span>
+<span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="s1">'title='</span><span class="p">,</span><span class="n">title</span>
+
+<span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="n">demo_get_args_fixed_length</span>
+</code></pre></div>
+
+<h3 id="author_1">AUTHOR</h3>
+<div class="codehilite"><pre><span></span><code>  John S. Urban, 2019
+</code></pre></div>
+
+<h3 id="license_1">LICENSE</h3>
+<div class="codehilite"><pre><span></span><code>  Public Domain
+</code></pre></div>
+
+<h3 id="name_2">NAME</h3>
+<div class="codehilite"><pre><span></span><code>get_args_fixed_size(3) - [ARGUMENTS:M_CLI2] return keyword values
+for fixed-size array when parsing command line arguments
+(LICENSE:PD)
+</code></pre></div>
+
+<h3 id="synopsis_2">SYNOPSIS</h3>
+<div class="codehilite"><pre><span></span><code>subroutine get_args_fixed_size(name,value)
+
+ character(len=*),intent(in) :: name
+ [real|doubleprecision|integer|logical|complex] :: value(NNN)
+    or
+ character(len=MMM) :: value(NNN)
+
+ character(len=*),intent(in),optional :: delimiters
+</code></pre></div>
+
+<h3 id="description_2">DESCRIPTION</h3>
+<div class="codehilite"><pre><span></span><code>get_args_fixed_size(3) returns the value of keywords for fixed-size
+arrays after set_args(3) has been called. On input on the command
+line all values of the array must be specified.
+</code></pre></div>
+
+<h3 id="options_2">OPTIONS</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">NAME</span><span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">commandline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">obtain</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span>
+
+<span class="n">VALUE</span><span class="w">       </span><span class="n">variable</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">hold</span><span class="w"> </span><span class="n">returned</span><span class="w"> </span><span class="n">values</span><span class="o">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">kind</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">used</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">determine</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">returned</span><span class="w"> </span><span class="n">value</span><span class="o">.</span><span class="w"> </span><span class="n">Must</span><span class="w"> </span><span class="n">be</span>
+<span class="w">            </span><span class="n">a</span><span class="w"> </span><span class="n">fixed</span><span class="o">-</span><span class="n">size</span><span class="w"> </span><span class="n">array</span><span class="o">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CHARACTER</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="n">must</span>
+<span class="w">            </span><span class="n">also</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">fixed</span><span class="o">.</span>
+
+<span class="n">DELIMITERS</span><span class="w">  </span><span class="n">By</span><span class="w"> </span><span class="n">default</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">delimiter</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">comma</span><span class="p">,</span>
+<span class="w">            </span><span class="n">colon</span><span class="p">,</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">whitespace</span><span class="o">.</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">containing</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">alternate</span>
+<span class="w">            </span><span class="n">list</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">delimiter</span><span class="w"> </span><span class="n">characters</span><span class="w"> </span><span class="n">may</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">supplied</span><span class="o">.</span>
+</code></pre></div>
+
+<h3 id="examples_2">EXAMPLES</h3>
+<p>Sample program:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="nx">program</span><span class="w"> </span><span class="nx">demo_get_args_fixed_size</span>
+<span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">M_CLI2</span><span class="p">,</span><span class="w">  </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">set_args</span><span class="p">,</span><span class="w"> </span><span class="nx">get_args_fixed_size</span>
+<span class="w"> </span><span class="nx">implicit</span><span class="w"> </span><span class="nx">none</span>
+<span class="w"> </span><span class="nx">integer</span><span class="p">,</span><span class="nx">parameter</span><span class="w">   </span><span class="o">::</span><span class="w"> </span><span class="nx">dp</span><span class="p">=</span><span class="nx">kind</span><span class="p">(</span><span class="m m-Double">0.0</span><span class="nx">d0</span><span class="p">)</span>
+<span class="w"> </span><span class="p">!</span><span class="w"> </span><span class="nx">DEFINE</span><span class="w"> </span><span class="nx">ARGS</span>
+<span class="w"> </span><span class="nx">real</span><span class="w">                </span><span class="o">::</span><span class="w"> </span><span class="nx">x</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">real</span><span class="p">(</span><span class="nx">kind</span><span class="p">=</span><span class="nx">dp</span><span class="p">)</span><span class="w">       </span><span class="o">::</span><span class="w"> </span><span class="nx">y</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">integer</span><span class="w">             </span><span class="o">::</span><span class="w"> </span><span class="nx">p</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">character</span><span class="p">(</span><span class="nx">len</span><span class="p">=</span><span class="mi">80</span><span class="p">)</span><span class="w">   </span><span class="o">::</span><span class="w"> </span><span class="nx">title</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">logical</span><span class="w">             </span><span class="o">::</span><span class="w"> </span><span class="nx">l</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="nx">lbig</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">complex</span><span class="w">             </span><span class="o">::</span><span class="w"> </span><span class="nx">cmp</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w"> </span><span class="p">!</span><span class="w"> </span><span class="nx">DEFINE</span><span class="w"> </span><span class="nx">AND</span><span class="w"> </span><span class="nx">PARSE</span><span class="w"> </span><span class="p">(</span><span class="nx">TO</span><span class="w"> </span><span class="nx">SET</span><span class="w"> </span><span class="nx">INITIAL</span><span class="w"> </span><span class="nx">VALUES</span><span class="p">)</span><span class="w"> </span><span class="nx">COMMAND</span><span class="w"> </span><span class="nx">LINE</span>
+<span class="w"> </span><span class="p">!</span><span class="w">   </span><span class="nx">o</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="nx">quote</span><span class="w"> </span><span class="nx">strings</span>
+<span class="w"> </span><span class="p">!</span><span class="w">   </span><span class="nx">o</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">all</span><span class="w"> </span><span class="nx">logical</span><span class="w"> </span><span class="nx">values</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">F</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="nx">T</span><span class="p">.</span>
+<span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="nx">set_args</span><span class="p">(</span><span class="err">'</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="nx">x</span><span class="w"> </span><span class="m m-Double">10.0</span><span class="p">,</span><span class="m m-Double">20.0</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="nx">y</span><span class="w"> </span><span class="m m-Double">11.0</span><span class="p">,</span><span class="m m-Double">22.0</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="nx">p</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="nx">title</span><span class="w"> </span><span class="s">"my title"</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="nx">l</span><span class="w"> </span><span class="nx">F</span><span class="p">,</span><span class="nx">T</span><span class="p">,</span><span class="nx">F</span><span class="p">,</span><span class="nx">T</span><span class="w"> </span><span class="o">-</span><span class="nx">L</span><span class="w"> </span><span class="nx">T</span><span class="p">,</span><span class="nx">F</span><span class="p">,</span><span class="nx">T</span><span class="p">,</span><span class="nx">F</span><span class="w">  </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="o">--</span><span class="nx">cmp</span><span class="w"> </span><span class="mi">111</span><span class="p">,</span><span class="m m-Double">222.0</span><span class="p">,</span><span class="m m-Double">333.0</span><span class="nx">e0</span><span class="p">,</span><span class="mi">4444</span><span class="w"> </span><span class="o">&amp;</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="err">'</span><span class="p">)</span>
+<span class="w"> </span><span class="p">!</span><span class="w"> </span><span class="nx">ASSIGN</span><span class="w"> </span><span class="nx">VALUES</span><span class="w"> </span><span class="nx">TO</span><span class="w"> </span><span class="nx">ELEMENTS</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args_fixed_size</span><span class="p">(</span><span class="sc">'x'</span><span class="p">,</span><span class="nx">x</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args_fixed_size</span><span class="p">(</span><span class="sc">'y'</span><span class="p">,</span><span class="nx">y</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args_fixed_size</span><span class="p">(</span><span class="sc">'p'</span><span class="p">,</span><span class="nx">p</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args_fixed_size</span><span class="p">(</span><span class="err">'</span><span class="nx">title</span><span class="err">'</span><span class="p">,</span><span class="nx">title</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args_fixed_size</span><span class="p">(</span><span class="sc">'l'</span><span class="p">,</span><span class="nx">l</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args_fixed_size</span><span class="p">(</span><span class="sc">'L'</span><span class="p">,</span><span class="nx">lbig</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">call</span><span class="w"> </span><span class="nx">get_args_fixed_size</span><span class="p">(</span><span class="err">'</span><span class="nx">cmp</span><span class="err">'</span><span class="p">,</span><span class="nx">cmp</span><span class="p">)</span>
+<span class="w"> </span><span class="p">!</span><span class="w"> </span><span class="nx">USE</span><span class="w"> </span><span class="nx">VALUES</span>
+<span class="w">    </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">x</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">x</span>
+<span class="w">    </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">p</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">p</span>
+<span class="w">    </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">title</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">title</span>
+<span class="w">    </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">l</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">l</span>
+<span class="w">    </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">L</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">lbig</span>
+<span class="w">    </span><span class="nx">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="err">'</span><span class="nx">cmp</span><span class="p">=</span><span class="err">'</span><span class="p">,</span><span class="nx">cmp</span>
+<span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="nx">program</span><span class="w"> </span><span class="nx">demo_get_args_fixed_size</span>
+</code></pre></div>
+
+<p>Results:</p>
+<h3 id="author_2">AUTHOR</h3>
+<div class="codehilite"><pre><span></span><code>  John S. Urban, 2019
+</code></pre></div>
+
+<h3 id="license_2">LICENSE</h3>
+<div class="codehilite"><pre><span></span><code>  Public Domain
+</code></pre></div>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-keyword~3"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>keyword</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-generic"></span>
+              class(*)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>generic</strong>(:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delimiters"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>delimiters</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-igets"></span>
+      <h3>public        interface <a href='../interface/igets.html'>igets</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  function igs(n)  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~8"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer, allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private  function ig()  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+    <em>None</em>
+    <h4>
+    Return Value
+    <small>integer, allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-lgets"></span>
+      <h3>public        interface <a href='../interface/lgets.html'>lgets</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  function lgs(n)  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~13"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>logical, allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private  function lg()  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+    <em>None</em>
+    <h4>
+    Return Value
+    <small>logical, allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-rgets"></span>
+      <h3>public        interface <a href='../interface/rgets.html'>rgets</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  function rgs(n)  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~9"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real, allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private  function rg()  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+    <em>None</em>
+    <h4>
+    Return Value
+    <small>real, allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-sgets"></span>
+      <h3>public        interface <a href='../interface/sgets.html'>sgets</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  function sgs(n, delims)  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~11"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delims"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>delims</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>character(len=:), allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private  function sg()  
+
+    </h3>
+  
+
+  <h4>Arguments</h4>
+    <em>None</em>
+    <h4>
+    Return Value
+    <small>character(len=:), allocatable, (:)</small>
+    </h4>
+    
+
+          </li>
+    </ul>
+  </div>
+
+        </section>
+        <br>
+
+
+
+        <section>
+          <h2>Functions</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-cget"></span> <h3>public  function <a href='../proc/cget.html'>cget</a>(n)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~6"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>complex</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dget"></span> <h3>public  function <a href='../proc/dget.html'>dget</a>(n)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~4"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=dp)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-get_subcommand"></span> <h3>public  function <a href='../proc/get_subcommand.html'>get_subcommand</a>() result(sub)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Sample program:</p><a href="../proc/get_subcommand.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+    <em>None</em>
+    <h4>
+    Return Value
+    <small>character(len=:), allocatable</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-iget"></span> <h3>public  function <a href='../proc/iget.html'>iget</a>(n)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~2"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-lget"></span> <h3>public  function <a href='../proc/lget.html'>lget</a>(n)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~7"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>logical</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-rget"></span> <h3>public  function <a href='../proc/rget.html'>rget</a>(n)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~3"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-sget"></span> <h3>public  function <a href='../proc/sget.html'>sget</a>(n)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~5"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>character(len=:), allocatable</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-specified"></span> <h3>public impure elemental function <a href='../proc/specified.html'>specified</a>(key)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Sample program:</p><a href="../proc/specified.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-key"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>key</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>logical</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+        <section>
+          <h2>Subroutines</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-print_dictionary"></span> <h3>public  subroutine <a href='../proc/print_dictionary.html'>print_dictionary</a>(header, stop)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Typical usage:</p><a href="../proc/print_dictionary.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-header"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>header</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-stop"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>stop</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-set_args"></span> <h3>public  subroutine <a href='../proc/set_args.html'>set_args</a>(prototype, help_text, version_text, string, prefix, ierr, errmsg)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Sample program:</p><a href="../proc/set_args.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-prototype"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>prototype</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-help_text~3"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>help_text</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-version_text~3"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>version_text</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-string~5"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>string</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-prefix"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>prefix</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ierr"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ierr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-errmsg"></span>
+              character(len=:),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>errmsg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-set_mode"></span> <h3>public impure elemental subroutine <a href='../proc/set_mode.html'>set_mode</a>(key, mode, env_prefix)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Sample program:</p><a href="../proc/set_mode.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-key~4"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>key</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mode~2"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>mode</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-env_prefix"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>env_prefix</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              M_CLI2
+ was developed by John S. Urban<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-11-30 06:12 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

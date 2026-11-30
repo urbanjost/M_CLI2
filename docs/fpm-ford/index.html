@@ -1,0 +1,596 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="command line parsing">
+    <meta name="author" content="John S. Urban" >
+    <link rel="icon" href="./favicon.png">
+
+    <title> M_CLI2 </title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="./css/fontawesome.min.css" rel="stylesheet">
+    <link href="./css/brands.min.css" rel="stylesheet">
+    <link href="./css/regular.min.css" rel="stylesheet">
+    <link href="./css/solid.min.css" rel="stylesheet">
+    <link href="./css/v4-font-face.min.css" rel="stylesheet">
+    <link href="./css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="./css/local.css" rel="stylesheet">
+    <link href="./css/pygments.css" rel="stylesheet">
+    <script src="./js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="./index.html">M_CLI2 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="./lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/namelists.html">Namelists</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="./search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <!-- Main component for a primary marketing message or call to action -->
+    <div class="p-5 mb-4 bg-light border rounded-3" id="jumbotron">
+      <p>command line parsing</p>
+        <p> Find us on&hellip;</p>
+      <p>
+        <a class="btn btn-lg btn-primary" href="https://github.com/urbanjost/M_CLI2" role="button">GitHub</a>
+        
+        
+        
+        
+        <a class="btn btn-lg btn-danger" style="float:right" href="https://github.com/urbanjost/M_CLI2/archive/refs/heads/master.zip" role="button">Download the Source</a>
+      </p>
+    </div>
+
+      <div class="row" id='text'>
+        <div class=col-md-8>
+          <h1>M_CLI2</h1>
+          <h1 id="m_cli2f90-and-associated-files">M_CLI2.f90 and associated files</h1>
+<p><img alt="M_CLI2" src="docs/images/M_CLI2.gif"></p>
+<h2 id="name">Name</h2>
+<h3 id="m_cli2-parse-unix-like-command-line-arguments-from-fortran">M_CLI2 - parse Unix-like command line arguments from Fortran</h3>
+<h2 id="description">Description</h2>
+<p><strong>M_CLI2</strong>(3) is a Fortran module that will crack the command line when
+given a prototype string that looks very much like an invocation of
+the program. Calls are then made for each parameter name to set
+variables appropriately in the program.</p>
+<p>One common style of use is to isolate all the parsing to the beginning
+of the program, which is generally just a few lines:</p>
+<div class="codehilite"><pre><span></span><code><span class="w">   </span><span class="k">program </span><span class="n">compartmentalized</span>
+<span class="w">   </span><span class="k">use </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">set_args</span><span class="p">,</span><span class="w"> </span><span class="n">sget</span><span class="p">,</span><span class="w"> </span><span class="n">rget</span><span class="p">,</span><span class="w"> </span><span class="n">dget</span><span class="p">,</span><span class="w"> </span><span class="n">iget</span><span class="p">,</span><span class="w"> </span><span class="n">lget</span>
+<span class="w">   </span><span class="k">implicit none</span>
+
+<span class="w">     </span><span class="c">! define command and default values and parse command line</span>
+<span class="w">     </span><span class="c">!</span>
+<span class="w">     </span><span class="k">call </span><span class="n">set_args</span><span class="p">(</span><span class="s1">'-x 1 -y 2.0 -i 11 --title:T "my title" -l F -L F'</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+
+<span class="w">     </span><span class="c">! optional block of text to display when the --help option appears</span>
+<span class="w">     </span><span class="c">!</span>
+<span class="w">     </span><span class="n">help_text</span><span class="o">=</span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'NAME                                                           '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'  compartmentalized - example program for parsing command line '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'DESCRIPTION                                                    '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'   A program to illustrate using M_CLI2 to parse the command   '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'   line including creating help text using a block of text.    '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'OPTIONS                                                        '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">' -x,-y:      some real values                                  '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">' -i:         a whole number                                    '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">' --title,T:  title line                                        '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">' -l,-L       some Boolean options                              '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">''</span><span class="p">],</span><span class="w"> </span><span class="p">&amp;</span>
+
+<span class="w">     </span><span class="c">! optional block of text to display when the --version option appears</span>
+<span class="w">     </span><span class="c">!</span>
+<span class="w">     </span><span class="n">version_text</span><span class="o">=</span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'PROGRAM:     compartmentalized               '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'DESCRIPTION: Illustrate command line parsing '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'VERSION:     1.0, 2026-01-26                 '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'AUTHOR:      Leonardo DaVinci                '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">'LICENSE:     Public Domain                   '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="s1">''</span><span class="p">])</span>
+
+<span class="w">     </span><span class="c">! get all the argument values and assign them to variables of various</span>
+<span class="w">     </span><span class="c">! types</span>
+<span class="w">     </span><span class="k">call </span><span class="n">main</span><span class="p">(&amp;</span>
+<span class="w">     </span><span class="p">&amp;</span><span class="w"> </span><span class="n">x</span><span class="o">=</span><span class="n">rget</span><span class="p">(</span><span class="s1">'x'</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="o">=</span><span class="n">rget</span><span class="p">(</span><span class="s1">'y'</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="c">! get some float values</span>
+<span class="w">     </span><span class="p">&amp;</span><span class="w"> </span><span class="n">title</span><span class="o">=</span><span class="n">sget</span><span class="p">(</span><span class="s1">'title'</span><span class="p">),</span><span class="w">      </span><span class="p">&amp;</span><span class="w"> </span><span class="c">! get a string</span>
+<span class="w">     </span><span class="p">&amp;</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="n">iget</span><span class="p">(</span><span class="s1">'i'</span><span class="p">),</span><span class="w">              </span><span class="p">&amp;</span><span class="w"> </span><span class="c">! get a whole number</span>
+<span class="w">     </span><span class="n">l</span><span class="o">=</span><span class="n">lget</span><span class="p">(</span><span class="s1">'l'</span><span class="p">),</span><span class="w"> </span><span class="n">lbig</span><span class="o">=</span><span class="n">lget</span><span class="p">(</span><span class="s1">'L'</span><span class="p">))</span><span class="w">  </span><span class="c">! get some boolean options</span>
+<span class="w">   </span><span class="k">contains</span>
+
+<span class="k">   subroutine </span><span class="n">main</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">title</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">l</span><span class="p">,</span><span class="n">lbig</span><span class="p">)</span>
+<span class="w">   </span><span class="c">! do something with the values, all the parsing is done</span>
+<span class="w">   </span><span class="kt">real</span><span class="w">                          </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="w">     </span><span class="p">;</span><span class="k">namelist</span><span class="w"> </span><span class="o">/</span><span class="n">args</span><span class="o">/</span><span class="n">x</span><span class="p">,</span><span class="n">y</span>
+<span class="w">   </span><span class="kt">logical</span><span class="w">                       </span><span class="kd">::</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="n">lbig</span><span class="w">  </span><span class="p">;</span><span class="k">namelist</span><span class="w"> </span><span class="o">/</span><span class="n">args</span><span class="o">/</span><span class="n">l</span><span class="p">,</span><span class="n">lbig</span>
+<span class="w">   </span><span class="kt">integer</span><span class="w">                       </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="w">       </span><span class="p">;</span><span class="k">namelist</span><span class="w"> </span><span class="o">/</span><span class="n">args</span><span class="o">/</span><span class="n">i</span>
+<span class="w">   </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="k">allocatable</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">title</span><span class="w">   </span><span class="p">;</span><span class="k">namelist</span><span class="w"> </span><span class="o">/</span><span class="n">args</span><span class="o">/</span><span class="n">title</span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">nml</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+<span class="w">   </span><span class="k">end subroutine </span><span class="n">main</span>
+
+<span class="w">   </span><span class="k">end program </span><span class="n">compartmentalized</span>
+</code></pre></div>
+
+<h2 id="general-overview">General Overview</h2>
+<p>The <strong>SET_ARGS(3)</strong> call defines the command options and default values
+and parses the command line. The common Unix command line style is
+supported where &ldquo;&ndash;keyword=value&rdquo; or &ldquo;&ndash;keyword value&rdquo; for long names
+(multiple character) and &ldquo;-L&rdquo; for short names (where L is a single
+letter).</p>
+<p>The &ldquo;*GET&rdquo; routines are all that is required to assign scalar values from
+the command line values by keyword to Fortran variables.</p>
+<p>Additionally, the matching &ldquo;*GETS&rdquo; functions return arrays of values.</p>
+<p>You can query whether a keyword has been specified or not using
+<strong>SPECIFIED</strong>(3).</p>
+<p><strong>M_CLI2</strong>(3) intentionally does not include validating values beyond
+type because Fortran is already very good at that.</p>
+<p>The example program in the document for
+<a href="example/demos/demo_specified.f90"><strong>SPECIFIED</strong>(3)</a> shows how to
+determine if required parameters are present, to ensure only one of
+a number of mutually exclusive options has been chosen, that a value
+matches a specified range or is a member of a given set, &hellip;</p>
+<p>As illustrated, text blocks to display when &ndash;help or &ndash;version
+is supplied on the command line can optionally be added to the
+<strong>SET_ARGS</strong>(3) call. Specifying a short desciption for each option
+to use as a prompt or description is also possible and perhaps simpler
+to keep synchonized with the variable but with experience I have found
+passing the help text as a single formatted block is easily maintained
+and more flexible.</p>
+<p>A few additional modes are also available. For example, by default
+Boolean short names may not be concatenated, but in &ldquo;strict&rdquo; mode they
+can be (but in &ldquo;strict&rdquo; mode then long keywords must always start with
+two dashes instead of one or two being allowed).</p>
+<p>There are also advanced features such as support for &ldquo;response files&rdquo;
+which let you create platform-independent aliases for long commands,
+support for subcommands, and a few other less-used capabilities.</p>
+<p>All the features are demonstrated via example programs and man-page
+format descriptions of each procedure.</p>
+<p>An arbitrary number of strings such as filenames may be passed in on
+the end of commands; and <strong>get_args</strong>(3)-related routines can be used for
+refining options such as requiring lists of a specified size.</p>
+<p>Note that these parameters are defined automatically</p>
+<div class="codehilite"><pre><span></span><code><span class="w">    </span>--help
+<span class="w">    </span>--usage
+<span class="w">    </span>--verbose
+<span class="w">    </span>--version
+</code></pre></div>
+
+<p>Where you supply text for the optional &ldquo;&ndash;help&rdquo; and &ldquo;&ndash;version&rdquo; keywords, as
+described under <strong>SET_ARGS</strong>(3).</p>
+<h2 id="more-specifically">More specifically &hellip;</h2>
+<h2 id="syntax-rules-for-the-prototype-command-in-set_args3">Syntax rules for the prototype command in <strong>SET_ARGS</strong>(3):</h2>
+<p>The syntax used in <strong>SET_ARGS</strong>(3) is similar to invoking the command
+  from the command using just a few simple rules:</p>
+<ul>
+<li>Each keyword must have a default value specified separated from
+     the keyword by a space.</li>
+<li>double-quote string values</li>
+<li>use a value of F unquoted to designate a keyword as Boolean</li>
+<li>to have both a long and short keyword name designate the long
+     name followed immediately by &ldquo;:LETTER&rdquo; where LETTER is the short
+     keyword name.</li>
+<li>separate lists of values with commas</li>
+<li>if the value can start with a dash and you want to allow the
+     syntax &ldquo;&ndash;keyword value&rdquo; add a : to the end of the keyword
+     specification, which means &ldquo;next argument is a value even if it
+     starts with &rdquo; -&ldquo;.</li>
+</ul>
+<h3 id="example-call-to-set_args3">Example call to <strong>SET_ARGS</strong>(3):</h3>
+<div class="codehilite"><pre><span></span><code><span class="w">    </span>call<span class="w"> </span>set_args<span class="o">(</span><span class="s1">'-a -10 -b 1,2,3 --title:T "my title" -t F'</span><span class="o">)</span>
+</code></pre></div>
+
+<p>That single line defines all the command keywords and their default values
+  and parses the command line.</p>
+<h2 id="getting-keyword-values">Getting keyword values</h2>
+<p>All that remains is to get argument values. To get the values
+* you add calls to the <strong>get_args</strong>(3) subroutine or one of its shortcut
+  function names.</p>
+<p>These alternative shortcut names are convenience procedures
+  (<strong>rget</strong>(3),<strong>sget</strong>(3),<strong>iget</strong>(3) &hellip;) that allow you to use a simple
+  function-based interface.</p>
+<p>Less frequently used are special routines for when you want to use
+  fixed length <strong>CHARACTER</strong> variables or fixed-size arrays instead of
+  the allocatable variables. These require routines that start with
+  &ldquo;GET_ARGS&rdquo;.</p>
+<h2 id="that-is-usually-it">That is usually it</h2>
+<p>Now when you call the program all the values in the program should
+  be updated using values from the prototype and command line and be
+  ready to use in your program.</p>
+<p><img alt="demos" src="docs/images/demo.gif"></p>
+<h2 id="demo-programs">Demo Programs</h2>
+<p>These demo programs provide templates for the most common usage:</p>
+<ul>
+<li><a href="example/demo3.f90">demo3</a>   Example of <strong>basic</strong> use</li>
+<li><a href="example/demo1.f90">demo1</a>   Using the convenience functions</li>
+<li><a href="example/demo9.f90">demo9</a>   Long and short names using &ndash;LONGNAME:SHORTNAME.</li>
+<li><a href="example/demo2.f90">demo2</a>   Putting everything including <strong>help</strong> and <strong>version</strong> information into a contained procedure.</li>
+<li><a href="example/demo17.f90">demo17</a> Using unnamed options as filenames or strings</li>
+<li><a href="example/demo16.f90">demo16</a> Using unnamed values as numbers</li>
+</ul>
+<h2 id="optional-modes">Optional Modes</h2>
+<ul>
+<li><a href="example/demo15.f90">demo15</a> Allowing bundling short Boolean keys using &ldquo;strict&rdquo; mode</li>
+<li><a href="example/demo14.f90">demo14</a> Optional mode for case-insensitive long keys</li>
+<li><a href="example/demo13.f90">demo13</a> Mode for equivalencing dash to underscore in keynames</li>
+<li><a href="example/demo18.f90">demo18</a> Allowing command line options to have defaults set via environment variables</li>
+<li><a href="example/demo12.f90">demo12</a> Enabling response files</li>
+</ul>
+<h2 id="niche-examples">Niche examples</h2>
+<ul>
+<li><a href="example/demo8.f90">demo8</a>   Parsing multiple keywords in a single call to <strong>get_args</strong>(3)</li>
+<li><a href="example/demo4.f90">demo4</a>   <strong>COMPLEX</strong>-type values</li>
+<li><a href="example/demo7.f90">demo7</a>   Controlling delimiter characters for values that are arrays</li>
+<li><a href="example/demo6.f90">demo6</a>   How to create a command with subcommands</li>
+<li><a href="example/demo5.f90">demo5</a>   extended description of using <em>CHARACTER</em> type values</li>
+</ul>
+<h2 id="response-files">Response files</h2>
+<p><a href="response.md">Response files</a> are supported as described in the documentation for
+<a href="https://urbanjost.github.io/M_CLI2/set_args.3m_cli2.html">set_args</a>.
+They are a system-independent way to create short abbreviations for long
+complex commands. This option is generally not needed by programs with
+just a few options, but can be particularly useful for programs with
+dozens of options where various values are frequently reused.</p>
+<p><img alt="docs" src="docs/images/docs.gif"></p>
+<h2 id="documentation">Documentation</h2>
+<p><img alt="manpages" src="docs/images/manpages.gif"></p>
+<h3 id="man-pages">man-pages</h3>
+<ul>
+<li>HTML <a href="https://urbanjost.github.io/M_CLI2/man3.html">man-pages</a> index of individual procedures</li>
+<li>HTML <a href="https://urbanjost.github.io/M_CLI2/BOOK_M_CLI2.html">book-form </a> of pages consolidated using JavaScript</li>
+<li><a href="https://urbanjost.github.io/M_CLI2/manpages.zip">manpages.zip</a> for installing wherever the man(1) command is available</li>
+<li><a href="https://urbanjost.github.io/M_CLI2/manpages.tgz">manpages.tgz</a> is an alternative tar(1) format archive</li>
+<li><a href="https://urbanjost.github.io/M_CLI2/manual.txt">manual.txt</a> all manpages in one flat-text file</li>
+</ul>
+<h3 id="developer-documentation">developer documentation</h3>
+<ul>
+<li><a href="https://urbanjost.github.io/M_CLI2/doxygen_out/html/index.html">doxygen(1) output</a>.</li>
+<li><a href="https://urbanjost.github.io/M_CLI2/fpm-ford/index.html">ford(1) output</a>.</li>
+</ul>
+<h3 id="logs">logs</h3>
+<ul>
+<li><a href="docs/CHANGELOG.md">CHANGELOG</a></li>
+<li><a href="docs/STATUS.md">STATUS</a> of most recent CI/CD runs</li>
+</ul>
+<h3 id="standalone-command-line-documentation-program">standalone command-line documentation program</h3>
+<p>The
+<a href="https://github.com/urbanjost/M_CLI2/releases/tag/V3.2.0">3.2.0 release</a>
+of the command-line parser module
+<a href="https://github.com/urbanjost/M_CLI2">M_CLI2</a>
+has a <a href="https://raw.githubusercontent.com/urbanjost/index/main/bootstrap/fpm-m_cli2.f90">standalone program</a>
+available that will display the help text for the procedures as a
+substitute for the man(1) pages.</p>
+<p>If the program is placed in your search path you can enter</p>
+<div class="codehilite"><pre><span></span><code>fpm-m_cli2 --help
+# if an fpm user
+fpm m_cli2 --help
+</code></pre></div>
+
+<p>for a description of usage.
+An example to build it on a typical Linux platform would be</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># create a scratch directory for the build</span>
+mkdir<span class="w"> </span>temp
+<span class="nb">cd</span><span class="w"> </span>temp
+<span class="c1"># get the documentation program</span>
+curl<span class="w"> </span>https://raw.githubusercontent.com/urbanjost/index/main/bootstrap/fpm-m_cli2.f90
+<span class="c1"># compile the program</span>
+gfortran<span class="w"> </span>fpm-m_cli2.f90<span class="w"> </span>-o<span class="w"> </span>fpm-m_cli2
+<span class="c1"># copy it to somewhere in your path</span>
+mv<span class="w"> </span>fpm-m_cli2<span class="w"> </span><span class="nv">$HOME</span>/.local/bin/
+</code></pre></div>
+
+<p><img alt="gmake" src="docs/images/gnu.gif"></p>
+<h2 id="download-and-build-with-make1">Download and Build with Make(1)</h2>
+<p>Compile the <strong>M_CLI2</strong> module and build all the example programs.</p>
+<div class="codehilite"><pre><span></span><code><span class="w">   </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/urbanjost/M_CLI2.git
+<span class="w">   </span><span class="nb">cd</span><span class="w"> </span>M_CLI2/src
+<span class="w">   </span><span class="c1"># change Makefile if not using one of the listed compilers</span>
+
+<span class="w">   </span><span class="c1"># for gfortran</span>
+<span class="w">   </span>make<span class="w"> </span>clean
+<span class="w">   </span>make<span class="w"> </span>gfortran
+
+<span class="w">   </span><span class="c1"># for ifort</span>
+<span class="w">   </span>make<span class="w"> </span>clean
+<span class="w">   </span>make<span class="w"> </span>ifort
+
+<span class="w">   </span><span class="c1"># for nvfortran</span>
+<span class="w">   </span>make<span class="w"> </span>clean
+<span class="w">   </span>make<span class="w"> </span>nvfortran
+
+<span class="w">   </span><span class="c1"># display other options (test, run, doxygen, ford, ...)</span>
+<span class="w">   </span>make<span class="w"> </span><span class="nb">help</span>
+</code></pre></div>
+
+<p>To install you then generally copy the <em>.mod file and </em>.a file to
+   an appropriate directory.  Unfortunately, the specifics vary but in
+   general if you have a directory $HOME/.local/lib and copy those files
+   there then you can generally enter something like</p>
+<div class="codehilite"><pre><span></span><code><span class="w">     </span>gfortran<span class="w"> </span>-L<span class="nv">$HOME</span>/.local/lib<span class="w"> </span>-lM_CLI2<span class="w">  </span>myprogram.f90<span class="w"> </span>-o<span class="w"> </span>myprogram
+</code></pre></div>
+
+<p>There are different methods for adding the directory to your default
+   load path, but frequently you can append the directory you have
+   placed the files in into the colon-separated list of directories
+   in the <strong>$LD_LIBRARY_PATH</strong> or <strong>$LIBRARY_PATH</strong> environment variable, and
+   then the -L option will not be required (or it&rsquo;s equivalent in your
+   programming environment).</p>
+<div class="codehilite"><pre><span></span><code><span class="w">       </span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="nv">$HOME</span>/.local/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+</code></pre></div>
+
+<p><strong>NOTE</strong>: If you use multiple Fortran compilers you may need to create
+   a different directory for each compiler. I would recommend it, such
+   as $HOME/.local/lib/gfortran/.</p>
+<h3 id="creating-a-shared-library">Creating a shared library</h3>
+<p>If you desire a shared library as well, for gfortran you may enter</p>
+<div class="codehilite"><pre><span></span><code><span class="w">     </span>make<span class="w"> </span>clean<span class="w"> </span>gfortran<span class="w"> </span>gfortran_install
+</code></pre></div>
+
+<p>and everything needed by gfortran will be placed in libgfortran/ that
+   you may add to an appropriate area, such as $HOME/.local/lib/gfortran/.</p>
+<div class="codehilite"><pre><span></span><code><span class="w">     </span>make<span class="w"> </span>clean<span class="w"> </span>ifort<span class="w"> </span>ifort_install<span class="w"> </span><span class="c1"># same for ifort</span>
+</code></pre></div>
+
+<p>does the same for the ifort compiler and places the output in libifort/.</p>
+<h3 id="specifics-may-vary">Specifics may vary</h3>
+<p>NOTE: The build instructions above are specific to a ULS (Unix-Like
+   System) and may differ, especially for those wishing to generate shared
+   libraries (which varies significantly depending on the programming
+   environment). For some builds it is simpler to make a Makefile for
+   each compiler, which might be required for a more comprehensive build
+   unless you are very familiar with gmake(1).</p>
+<p>If you always use one compiler it is relatively simple, otherwise
+   make sure you know what your system requires and change the Makefile
+   as appropriate.</p>
+<p><img alt="parse" src="docs/images/fpm_logo.gif"></p>
+<h2 id="build-with-fpm">Build with FPM</h2>
+<p>Alternatively, fpm(1) users may download the github repository and build it with
+   fpm ( as described at <a href="https://github.com/fortran-lang/fpm">Fortran Package Manager</a> )</p>
+<div class="codehilite"><pre><span></span><code><span class="w">        </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/urbanjost/M_CLI2.git
+<span class="w">        </span><span class="nb">cd</span><span class="w"> </span>M_CLI2
+<span class="w">        </span>fpm<span class="w"> </span><span class="nb">test</span><span class="w">   </span><span class="c1"># build and test the module</span>
+<span class="w">        </span>fpm<span class="w"> </span>install<span class="w"> </span><span class="c1"># install the module (in the default location)</span>
+</code></pre></div>
+
+<p>or just list it as a dependency in your fpm.toml project file.</p>
+<div class="codehilite"><pre><span></span><code><span class="w">        </span><span class="k">[dependencies]</span>
+<span class="w">        </span><span class="n">M_CLI2</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/urbanjost/M_CLI2.git"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<hr>
+<h2 id="_1"><img alt="cmake" src="docs/images/cmake_logo-1.png"></h2>
+<h2 id="download-and-build-using-cmake">Download and Build using cmake</h2>
+<p>To download the github repository and build and install with cmake
+(you may wish to change the install path in src/CMakeLists.txt first) :</p>
+<div class="codehilite"><pre><span></span><code><span class="w">      </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/urbanjost/M_CLI2.git
+<span class="w">      </span><span class="nb">cd</span><span class="w"> </span>M_CLI2
+
+<span class="w">      </span><span class="c1"># Create a Build Directory:</span>
+<span class="w">      </span>mkdir<span class="w"> </span>-p<span class="w"> </span>build
+
+<span class="w">      </span><span class="nb">cd</span><span class="w"> </span>build
+<span class="w">      </span>cmake<span class="w"> </span>-S<span class="w"> </span>../src<span class="w"> </span>-B<span class="w"> </span>.
+
+<span class="w">      </span><span class="c1"># Configure the Build, specifying your preferred compiler (ifort, flang, etc.):</span>
+<span class="w">      </span>cmake<span class="w"> </span>.<span class="w"> </span>-DCMAKE_Fortran_COMPILER<span class="o">=</span>gfortran
+
+<span class="w">      </span><span class="c1"># Build the Project:</span>
+<span class="w">      </span>cmake<span class="w"> </span>--build<span class="w"> </span>.
+
+<span class="w">      </span><span class="c1">#This creates:</span>
+<span class="w">      </span><span class="c1">#</span>
+<span class="w">      </span><span class="c1">#    build/lib/libM_CLI2.a (the static library).</span>
+<span class="w">      </span><span class="c1">#    build/include/*.mod (module files).</span>
+<span class="w">      </span><span class="c1">#    build/test/* (test executables).</span>
+<span class="w">      </span><span class="c1">#    build/example/* (example executables).</span>
+
+<span class="w">      </span><span class="c1"># OPTIONAL SECTION:</span>
+
+<span class="w">      </span><span class="c1"># Verify build</span>
+<span class="w">      </span>ls<span class="w"> </span>build/lib/libM_CLI2.a
+<span class="w">      </span>ls<span class="w"> </span>build/include/*.mod
+<span class="w">      </span>ls<span class="w"> </span>build/test/*
+<span class="w">      </span>ls<span class="w"> </span>build/example/*
+
+<span class="w">      </span><span class="c1">#Optionally Run Tests and Examples:</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span>./test/*<span class="w"> </span>./example/*
+<span class="w">      </span><span class="k">do</span>
+<span class="w">         </span><span class="nv">$name</span>
+<span class="w">      </span><span class="k">done</span>
+
+<span class="w">      </span><span class="c1">#Install (Optional):</span>
+<span class="w">      </span><span class="c1"># This installs the library and module files to the system</span>
+<span class="w">      </span><span class="c1"># (e.g., /usr/local/lib/ and /usr/local/include/).</span>
+<span class="w">      </span>cmake<span class="w"> </span>--install<span class="w"> </span>.
+
+<span class="w">      </span><span class="c1"># if you have insufficient permissions sudo(1) may be required</span>
+<span class="w">      </span><span class="c1"># to perform the install</span>
+<span class="w">      </span><span class="c1">#sudo cmake --install .</span>
+
+<span class="w">      </span><span class="c1"># Verify installation</span>
+<span class="w">      </span>ls<span class="w"> </span>/usr/local/lib/libM_CLI2.a
+<span class="w">      </span>ls<span class="w"> </span>/usr/local/include/*.mod
+
+<span class="w">      </span><span class="c1"># Cleaning Up: To clean artifacts, remove the build/ directory:</span>
+<span class="w">      </span>rm<span class="w"> </span>-rf<span class="w"> </span>build
+</code></pre></div>
+
+<h2 id="supports-meson">Supports Meson</h2>
+<p>Alternatively, meson(1) users may download the github repository and build it with
+   meson ( as described at <a href="https://mesonbuild.com/">Meson Build System</a> )</p>
+<div class="codehilite"><pre><span></span><code><span class="w">        </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/urbanjost/M_CLI2.git
+<span class="w">        </span><span class="nb">cd</span><span class="w"> </span>M_CLI2
+<span class="w">        </span>meson<span class="w"> </span>setup<span class="w"> </span>_build
+<span class="w">        </span>meson<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-C<span class="w"> </span>_build<span class="w">  </span><span class="c1"># build and test the module</span>
+
+<span class="w">        </span><span class="c1"># install the module (in the &lt;DIR&gt; location)</span>
+<span class="w">        </span><span class="c1"># --destdir is only on newer versions of meson</span>
+<span class="w">        </span>meson<span class="w"> </span>install<span class="w"> </span>-C<span class="w"> </span>_build<span class="w"> </span>--destdir<span class="w"> </span>&lt;DIR&gt;
+<span class="w">        </span><span class="c1"># older method if --destdir is not available</span>
+<span class="w">        </span>env<span class="w"> </span><span class="nv">DESTDIR</span><span class="o">=</span>&lt;DIR&gt;<span class="w"> </span>meson<span class="w"> </span>install<span class="w"> </span>-C<span class="w"> </span>_build
+</code></pre></div>
+
+<p>or just list it as a <a href="https://mesonbuild.com/Subprojects.html">subproject dependency</a> in your meson.build project file.</p>
+<div class="codehilite"><pre><span></span><code><span class="w">        </span><span class="n">M_CLI2_dep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">subproject</span><span class="p">(</span><span class="s">'M_CLI2'</span><span class="p">).</span><span class="n">get_variable</span><span class="p">(</span><span class="s">'M_CLI2_dep'</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="commit-tests">Commit Tests</h2>
+<p>commit <code>598e44164eee383b8a0775aa75b7d1bb100481c3</code> was tested on 2020-11-22 with
+ + GNU Fortran (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
+ + ifort (IFORT) 19.1.3.304 20200925
+ + nvfortran 20.7-0 LLVM 64-bit target on x86-64 Linux</p>
+<p>commit <code>8fe841d8c0c1867f88847e24009a76a98484b31a</code> was tested on 2021-09-29 with
+ + GNU Fortran (Ubuntu 10.3.0-1ubuntu1~20.04) 10.3.0
+ + ifort (IFORT) 2021.3.0 20210609
+ + nvfortran 21.5-0 LLVM 64-bit target on x86-64 Linux -tp nehalem</p>
+<p>commit <code>732bcadf95e753ccdf025cec2c08d776ea2534c2</code> was tested on 2023-02-10 with
+ + ifort (IFORT) 2021.8.0 20221119
+ + GNU Fortran (Ubuntu 11.1.0-1ubuntu1~20.04) 11.1.0</p>
+<hr>
+<!--
+Last update: Wed Sep 29 17:34:52 2021 -0400
+Last update: Sat 21 Jan 2023 11:10:53 PM EST
+Last update: Saturday, February 4th, 2023 1:12:54 AM UTC-05:00
+-->
+<h2 id="last-update-mon-nov-30-003741-est-2026">Last update: Mon Nov 30 00:37:41 EST 2026</h2>
+        </div>
+          <div class="col-md-4">
+            <div class="card card-body bg-light">
+              <h2 class="card-title">Developer Info</h2>
+              <h4 class="card-text">John S. Urban</h4>
+              <p class="card-text"></p>
+                <div class="text-center"><div class="btn-group" role="group">
+                    
+                    <a class="btn btn-lg btn-primary" href="https://github.com/urbanjost/M_CLI2"><i class="fa fa-github fa-lg"></i></a>
+                    
+                    
+                    
+                    
+                    
+                    
+                </div></div>
+            </div>
+          </div>
+      </div>
+        <div class="row">
+          <hr>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Source Files</h3>
+              <ul><li><a href='sourcefile/demo1.f90.html'>demo1.f90</a></li><li><a href='sourcefile/demo11.f90.html'>demo11.f90</a></li><li><a href='sourcefile/demo12.f90.html'>demo12.f90</a></li><li><a href='sourcefile/demo13.f90.html'>demo13.f90</a></li><li><a href='sourcefile/demo14.f90.html'>demo14.f90</a></li><li><a href='sourcefile/demo15.f90.html'>demo15.f90</a></li><li><a href='sourcefile/demo16.f90.html'>demo16.f90</a></li><li><a href='sourcefile/demo18.f90.html'>demo18.f90</a></li><li><a href='sourcefile/demo2.f90.html'>demo2.f90</a></li><li><a href='sourcefile/demo3.f90.html'>demo3.f90</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/files.html"><em>All source files&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Modules</h3>
+              <ul><li><a href='module/m_cli2.html'>M_CLI2</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/modules.html"><em>All modules&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Procedures</h3>
+              <ul><li><a href='proc/cget.html'>cget</a></li><li><a href='interface/cgets.html'>cgets</a></li><li><a href='proc/dget.html'>dget</a></li><li><a href='interface/dgets.html'>dgets</a></li><li><a href='interface/get_args.html'>get_args</a></li><li><a href='interface/get_args_fixed_length.html'>get_args_fixed_length</a></li><li><a href='interface/get_args_fixed_size.html'>get_args_fixed_size</a></li><li><a href='proc/get_env~2.html'>get_env</a></li><li><a href='proc/get_subcommand.html'>get_subcommand</a></li><li><a href='proc/iget.html'>iget</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/procedures.html"><em>All procedures&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Derived Types</h3>
+              <ul><li><a href='type/point.html'>point</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/types.html"><em>All derived types&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              M_CLI2
+ was developed by John S. Urban<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-11-30 06:12 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>
