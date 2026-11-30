@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>setup &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4>On this page</h4><ul><li><a href="#source">Source</a></li></ul>
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul><li><a href="../proc/cget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>cget</a></li><li><a href="../interface/cgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>cgets</a></li><li><a href="../proc/dget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>dget</a></li><li><a href="../interface/dgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>dgets</a></li><li><a href="../interface/get_args.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args</a></li><li><a href="../interface/get_args_fixed_length.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_length</a></li><li><a href="../interface/get_args_fixed_size.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_size</a></li><li><a href="../proc/get_env.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_env</a></li><li><a href="../proc/get_subcommand.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_subcommand</a></li><li><a href="../proc/iget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>iget</a></li><li><a class="more" href="../lists/procedures.html">All 37&hellip;</a></li></ul>
+<h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/demo12.f90.html">demo12.f90</a> <span class="sep">&rsaquo;</span> <a href="../program/demo12.html">demo12</a></div>
+<h1><span class="kind">subroutine</span>setup</h1>
+<div class="sig"><span class="k">subroutine</span> setup()</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> setup()
+help_text=[<span class="k">character</span>(<span class="k">len</span>=<span class="n">80</span>) :: &amp;
+<span class="s">"   Four score and seven years ago our fathers brought forth on this      "</span>, &amp;
+<span class="s">"   continent,                                                            "</span>, &amp;
+<span class="s">"   a new nation,                                                         "</span>, &amp;
+<span class="s">"   conceived in Liberty,                                                 "</span>, &amp;
+<span class="s">"   and dedicated to the proposition that all men are created equal.      "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   Now we are engaged in a great civil war,                              "</span>, &amp;
+<span class="s">"   testing whether that nation,                                          "</span>, &amp;
+<span class="s">"   or any nation so conceived and so dedicated,                          "</span>, &amp;
+<span class="s">"   can long endure.                                                      "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   We are met on a great battle-field of that war.                       "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   We have come to dedicate a portion of that field,                     "</span>, &amp;
+<span class="s">"   as a final resting place for those who here gave their lives that     "</span>, &amp;
+<span class="s">"   that nation might live.                                               "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   It is altogether fitting and proper that we should do this.           "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   But, in a larger sense,                                               "</span>, &amp;
+<span class="s">"     - we can not dedicate                                               "</span>, &amp;
+<span class="s">"     - we can not consecrate                                             "</span>, &amp;
+<span class="s">"     - we can not hallow                                                 "</span>, &amp;
+<span class="s">"   this ground.                                                          "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   The brave men,                                                        "</span>, &amp;
+<span class="s">"   living and dead,                                                      "</span>, &amp;
+<span class="s">"   who struggled here,                                                   "</span>, &amp;
+<span class="s">"   have consecrated it,                                                  "</span>, &amp;
+<span class="s">"   far above our poor power to add or detract.                           "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   The world will little note,                                           "</span>, &amp;
+<span class="s">"   nor long remember what we say here,                                   "</span>, &amp;
+<span class="s">"   but it can never forget what they did here.                           "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   It is for us the living,                                              "</span>, &amp;
+<span class="s">"   rather,                                                               "</span>, &amp;
+<span class="s">"   to be dedicated here to the unfinished work which they who fought     "</span>, &amp;
+<span class="s">"   here have thus far so nobly advanced.                                 "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"   It is rather for us to be here dedicated to the great task remaining  "</span>, &amp;
+<span class="s">"   before us                                                             "</span>, &amp;
+<span class="s">"                                                                         "</span>, &amp;
+<span class="s">"     - that from these honored dead we take increased devotion to that   "</span>, &amp;
+<span class="s">"       cause for which they gave the last full measure of devotion       "</span>, &amp;
+<span class="s">"     - that we here highly resolve that these dead shall not have died   "</span>, &amp;
+<span class="s">"       in vain                                                           "</span>, &amp;
+<span class="s">"     - that this nation, under God, shall have a new birth of freedom    "</span>, &amp;
+<span class="s">"     - and that government of the people, by the people, for the people, "</span>, &amp;
+<span class="s">"       shall not perish from the earth.                                  "</span>, &amp;
+<span class="s">""</span>] 
+<span class="k">end</span> <span class="k">subroutine</span> setup</code></pre></details>
+<h2 id="graphs">Graphs</h2>
+<h3>Called by</h3>
+<div class="graph"><svg width="159pt" height="30pt"
+ viewBox="0 0 159 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/setup.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="54" height="21.6"/><text x="27" y="-6.1">setup</text></a><a href="../program/demo12.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="90" y="-21.6" width="61.4" height="21.6"/><text x="120.7" y="-6.1">demo12</text></a><path d="M89.7,-10.8C81.3,-10.8 72.1,-10.8 63.4,-10.8"/><polygon fill="#8a93a5" points="63.5,-8.4 56.5,-10.8 63.5,-13.3"/></g>
+</svg>
+</div>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

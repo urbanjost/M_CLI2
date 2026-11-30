@@ -34,7 +34,7 @@
       write(*,*)specified(['floats','ints  '])
 
       ! If you want to know if groups of parameters were specified use
-      ! ANY(3f) and ALL(3f)
+      ! ANY(3) and ALL(3)
       write(*,*)'ANY:',any(specified(['floats','ints  ']))
       write(*,*)'ALL:',all(specified(['floats','ints  ']))
 
@@ -49,7 +49,7 @@
       endif
 
      ! check if all values are in range from 10 to 30 and even
-     write(*,*)'are all numbers good?',all([ints >= 10,ints <= 30,(ints/2)*2 == ints])
+     write(*,*)'are all numbers good?',all([ints>=10,ints<= 30,(ints/2)*2==ints])
 
      ! perhaps you want to check one value at a time
      do i=1,size(ints)
@@ -68,7 +68,7 @@
         write(*,*)color,'not in the list'
      endif
 
-     if(size(ints).eq.3)then
+     if(size(ints) == 3)then
         write(*,*)'ints(:) has expected number of values'
      else
         write(*,*)'ints(:) does not have expected number of values'

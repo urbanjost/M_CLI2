@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>get_env &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4>Variables</h4><ul><li><a href="#variable-howbig"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>howbig</a></li><li><a href="#variable-length"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>length</a></li><li><a href="#variable-stat"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>stat</a></li></ul>
+<h4>On this page</h4><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#source">Source</a></li></ul>
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul><li><a href="../proc/cget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>cget</a></li><li><a href="../interface/cgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>cgets</a></li><li><a href="../proc/dget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>dget</a></li><li><a href="../interface/dgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>dgets</a></li><li><a href="../interface/get_args.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args</a></li><li><a href="../interface/get_args_fixed_length.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_length</a></li><li><a href="../interface/get_args_fixed_size.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_size</a></li><li><a href="../proc/get_env.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_env</a></li><li><a href="../proc/get_subcommand.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_subcommand</a></li><li><a href="../proc/iget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>iget</a></li><li><a class="more" href="../lists/procedures.html">All 37&hellip;</a></li></ul>
+<h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/demo18.f90.html">demo18.f90</a> <span class="sep">&rsaquo;</span> <a href="../program/demo18.html">demo18</a></div>
+<h1><span class="kind">function</span>get_env</h1>
+<div class="sig">character(len=:) <span class="k">function</span> get_env(<span class="intent attr-in" title="intent(in)">NAME</span>, <span class="intent attr-in" title="intent(in)">DEFAULT</span>) <span class="k">result</span>(VALUE)</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-name"><td class="name">NAME</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td></td></tr>
+<tr id="variable-default"><td class="name">DEFAULT</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"><span class="attr attr-optional">optional</span></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="result">Result</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-value"><td class="name">VALUE</td><td class="type">character(len=:)</td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">function</span> get_env(NAME,DEFAULT) <span class="k">result</span>(<span class="k">VALUE</span>)
+<span class="k">character</span>(<span class="k">len</span>=*),<span class="k">intent</span>(in)          :: NAME
+<span class="k">character</span>(<span class="k">len</span>=*),<span class="k">intent</span>(in),<span class="k">optional</span> :: DEFAULT
+<span class="k">character</span>(<span class="k">len</span>=:),<span class="k">allocatable</span>         :: <span class="k">VALUE</span>
+<span class="k">integer</span>                              :: howbig
+<span class="k">integer</span>                              :: <span class="k">stat</span>
+<span class="k">integer</span>                              :: length
+   <span class="c">! get length required to hold value</span>
+   length=<span class="n">0</span>
+   <span class="k">if</span>(NAME /= <span class="s">''</span>)<span class="k">then</span>
+      <span class="k">call</span> <span class="k">get_environment_variable</span>(NAME, length=howbig,status=<span class="k">stat</span>,trim_name=<span class="k">.true.</span>)
+      <span class="k">select</span> <span class="k">case</span> (<span class="k">stat</span>)
+      <span class="k">case</span> (<span class="n">1</span>)
+          <span class="c">!x!print *, NAME, " is not defined in the environment. Strange..."</span>
+          <span class="k">VALUE</span>=<span class="s">''</span>
+      <span class="k">case</span> (<span class="n">2</span>)
+          <span class="c">!x!print *, "This processor doesn't support environment variables. Boooh!"</span>
+          <span class="k">VALUE</span>=<span class="s">''</span>
+      <span class="k">case</span> default
+          <span class="c">! make string to hold value of sufficient size</span>
+          <span class="k">if</span>(<span class="k">allocated</span>(<span class="k">value</span>))<span class="k">deallocate</span>(<span class="k">value</span>)
+          <span class="k">allocate</span>(<span class="k">character</span>(<span class="k">len</span>=<span class="k">max</span>(howbig,<span class="n">1</span>)) :: <span class="k">VALUE</span>)
+          <span class="c">! get value</span>
+         <span class="k">call</span> <span class="k">get_environment_variable</span>(NAME,<span class="k">VALUE</span>,status=<span class="k">stat</span>,trim_name=<span class="k">.true.</span>)
+          <span class="k">if</span>(<span class="k">stat</span> /= <span class="n">0</span>)<span class="k">VALUE</span>=<span class="s">''</span>
+      <span class="k">end</span> <span class="k">select</span>
+   <span class="k">else</span>
+      <span class="k">VALUE</span>=<span class="s">''</span>
+   <span class="k">endif</span>
+   <span class="k">if</span>(<span class="k">VALUE</span> == <span class="s">''</span><span class="k">.and.</span><span class="k">present</span>(DEFAULT))<span class="k">VALUE</span>=DEFAULT
+<span class="k">end</span> <span class="k">function</span> get_env</code></pre></details>
+<h2 id="graphs">Graphs</h2>
+<h3>Called by</h3>
+<div class="graph"><svg width="166pt" height="30pt"
+ viewBox="0 0 166 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/get_env.html" fill="white" stroke="none"><rect fill="#0b7285" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="60.7" height="21.6"/><text x="30.3" y="-6.1">get_env</text></a><a href="../program/demo18.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="96.7" y="-21.6" width="61.4" height="21.6"/><text x="127.4" y="-6.1">demo18</text></a><path d="M96.3,-10.8C87.9,-10.8 78.6,-10.8 69.8,-10.8"/><polygon fill="#8a93a5" points="70,-8.4 63,-10.8 70,-13.3"/></g>
+</svg>
+</div>
+<h2 id="variables">Variables</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-howbig"><td class="name">howbig</td><td class="type">integer</td><td class="attributes"></td><td></td></tr>
+<tr id="variable-length"><td class="name">length</td><td class="type">integer</td><td class="attributes"></td><td></td></tr>
+<tr id="variable-stat"><td class="name">stat</td><td class="type">integer</td><td class="attributes"></td><td></td></tr>
+</tbody>
+</table>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

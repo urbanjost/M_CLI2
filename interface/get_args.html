@@ -1,322 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <meta name="description" content="command line parsing">
-    <meta name="author" content="John S. Urban" >
-    <link rel="icon" href="../favicon.png">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>get_args &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul><li><a href="../proc/cget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>cget</a></li><li><a href="../interface/cgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>cgets</a></li><li><a href="../proc/dget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>dget</a></li><li><a href="../interface/dgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>dgets</a></li><li><a href="../interface/get_args.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args</a></li><li><a href="../interface/get_args_fixed_length.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_length</a></li><li><a href="../interface/get_args_fixed_size.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_size</a></li><li><a href="../proc/get_env.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_env</a></li><li><a href="../proc/get_subcommand.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_subcommand</a></li><li><a href="../proc/iget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>iget</a></li><li><a class="more" href="../lists/procedures.html">All 37&hellip;</a></li></ul>
+<h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/m_cli2.f90.html">M_CLI2.F90</a> <span class="sep">&rsaquo;</span> <a href="../module/m_cli2.html">M_CLI2</a></div>
+<h1><span class="kind">interface</span>get_args</h1>
+<h2 id="procedures">Procedures</h2>
+<div class="item" id="proc-get_anyarray_d"><h3>get_anyarray_d<span class="attr attr-private">private</span></h3>
+<div class="sig"><span class="k">subroutine</span> get_anyarray_d(<span class="intent attr-in" title="intent(in)">keyword</span>, <span class="intent attr-out" title="intent(out)">darray</span>, <span class="intent attr-in" title="intent(in)">delimiters</span>)</div>
 
-    <title>get_args &ndash; M_CLI2</title>
-
-    <link href="../css/bootstrap.min.css" rel="stylesheet">
-    <link href="../css/pygments.css" rel="stylesheet">
-    <link href="../css/font-awesome.min.css" rel="stylesheet">
-    <link href="../css/local.css" rel="stylesheet">
-    <link  href="../tipuesearch/tipuesearch.css" rel="stylesheet">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    
-    <script src="../js/jquery-2.1.3.min.js"></script>
-    <script src="../js/svg-pan-zoom.min.js"></script>
-
-  </head>
-
-  <body>
-
-    <!-- Fixed navbar -->
-    <nav class="navbar navbar-inverse navbar-fixed-top">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="../index.html">M_CLI2 </a>
-        </div>
-        <div id="navbar" class="navbar-collapse collapse">
-          <ul class="nav navbar-nav">
-            <li class="dropdown hidden-xs visible-sm visible-md hidden-lg">
-              <a href="#" class="dropdown-toggle"
-              data-toggle="dropdown" role="button"
-              aria-haspopup="true"
-     aria-expanded="false">Contents <span class="caret"></span></a>
-        <ul class="dropdown-menu">
-            <li><a href="../lists/files.html">Source Files</a></li>
-            <li><a href="../lists/modules.html">Modules</a></li>
-            <li><a href="../lists/procedures.html">Procedures</a></li>
-                   <li><a href="../lists/types.html">Derived Types</a></li>
-            <li><a href="../lists/programs.html">Programs</a></li>
-       
-            </ul>
-        
-            </li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/files.html">Source Files</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/modules.html">Modules</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/procedures.html">Procedures</a></li>
-                             <li class="visible-xs hidden-sm visible-lg"><a href="../lists/types.html">Derived Types</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/programs.html">Programs</a></li>
-          </ul>
-        <form action="../search.html" class="navbar-form navbar-right" role="search">
-        <div class="form-group">
-          <input type="text" class="form-control" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
-        </div>
-<!--
-        <button type="submit" class="btn btn-default">Submit</button>
--->
-        </form>
-        </div><!--/.nav-collapse -->
-      </div>
-    </nav>
-
-    <div class="container">
-  <div class="row">
-    <h1>get_args
-      <small>Interface</small>
-      
-    </h1>
-      <div class="row" id="info-bar">
-    <div class="col-lg-12">
-      <div class="well well-sm">
-        <ul class="list-inline" style="margin-bottom:0px;display:inline">
-
-          <li id="statements"><i class="fa fa-list-ol"></i>
-            <a data-toggle="tooltip"
-               data-placement="bottom" data-html="true"
-               title="<p> 0.8% of total for procedures.</p>Including implementation: 34 statements,  8.9% of total for procedures.">3 statements</a>
-          </li>
-
-            <li id="source-file">
-              <i class="fa fa-code"></i>
-              <a href="../src/M_CLI2.F90"> Source File</a>
-            </li>
-        </ul>
-        <ol class="breadcrumb in-well text-right">
-              <li><a href='../sourcefile/m_cli2.f90.html'>M_CLI2.F90</a></li>
-              <li><a href='../module/m_cli2.html'>M_CLI2</a></li>
-          <li class="active">get_args</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-  <script>
-    $(function () {
-    $('[data-toggle="tooltip"]').tooltip()
-    })
-  </script>
-
-  </div>
-  
-  <div class="row">
-    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
-        <div id="sidebar">
-      <h3>Contents</h3>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-      <div class="panel panel-primary">
-      <div class="panel-heading text-left">
-        <h3 class="panel-title">
-          <a data-toggle="collapse" href="#modprocs-0">Module Procedures</a>
-        </h3>
-      </div>
-      <div id="modprocs-0" class="panel-collapse collapse">
-        <div class="list-group">
-            <a class="list-group-item" href="../interface/get_args.html#moduleprocedure-get_anyarray_d">get_anyarray_d</a>
-        </div>
-      </div>
-    </div>
-
-
-
-  </div>
-
-    </div>
-    
-    <div class="col-md-9" id='text'>
-      <h2>public interface get_args</h2>
-   
-
-     <section class="visible-xs visible-sm hidden-md">
-         <h3>Contents</h3>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-      <div class="panel panel-primary">
-      <div class="panel-heading text-left">
-        <h3 class="panel-title">
-          <a data-toggle="collapse" href="#modprocs-1">Module Procedures</a>
-        </h3>
-      </div>
-      <div id="modprocs-1" class="panel-collapse collapse">
-        <div class="list-group">
-            <a class="list-group-item" href="../interface/get_args.html#moduleprocedure-get_anyarray_d">get_anyarray_d</a>
-        </div>
-      </div>
-    </div>
-
-
-
-     </section>
-     <br class="visible-xs visible-sm hidden-md">
-     
-
-
-   <h2>Module Procedures</h2>
-      <div class="panel panel-default">
-    <div class="panel-heading codesum"><span class="anchor" id="proc-get_anyarray_d"></span><h3>private  subroutine get_anyarray_d(keyword, darray, delimiters)  
-</h3></div>
-    <div class="panel-body">
-        
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th>Type</th>
-<th>Intent</th><th>Optional</th>        <th>Attributes</th>
-        <th></th>
-        <th>Name</th>
-        <th></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" ></span>
-              character(len=*),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>keyword</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" ></span>
-              real(kind=dp),
-            </td>
-<td>intent(out),</td>
-              <td></td>            <td>
-              allocatable
-            </td>
-            <td>::</td>
-            <td><strong>darray</strong>(:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" ></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>delimiters</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-
- </div>
 </div>
-
-    <hr>    
-    </div> <!-- /container -->
-    <footer>
-      <div class="container">
-      <div class="row">
-        <div class="col-xs-6 col-md-6"><p>M_CLI2 was developed by John S. Urban<br>&copy; 2023 
-</p>
-        </div>
-        <div class="col-xs-6 col-md-6">
-          <p class="text-right">
-            Documentation generated by 
-            <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2023-02-10 18:53            </p>
-        </div>
-      </div>
-      <br>
-      </div> <!-- /container -->    
-    </footer>
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-<!--
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
--->
-    <script src="../js/bootstrap.min.js"></script>
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <script src="../js/ie10-viewport-bug-workaround.js"></script>
-
-    <!-- MathJax JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script type="text/x-mathjax-config">
-      MathJax.Hub.Config({
-        TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'AMS' } },
-        jax: ['input/TeX','input/MathML','output/HTML-CSS'],
-        extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']
-      });
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    
-    <script src="../tipuesearch/tipuesearch_content.js"></script>
-    <script src="../tipuesearch/tipuesearch_set.js"></script>
-    <script src="../tipuesearch/tipuesearch.js"></script>
-    
-  </body>
+<h2 id="graphs">Graphs</h2>
+<h3>Called by</h3>
+<div class="graph"><svg width="406pt" height="944pt"
+ viewBox="0 0 406 944" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 939.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../interface/get_args.html" fill="white" stroke="none"><rect fill="#6a4fb3" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-559.6" width="65" height="21.6"/><text x="32.5" y="-544.1">get_args</text></a><a href="../proc/parse.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="126" y="-935.6" width="54" height="21.6"/><text x="153" y="-920.1">parse</text></a><path d="M125.6,-919.9C116.5,-917 107.2,-912.3 101,-904.8 57.8,-852.7 39.5,-636.3 34.8,-568.9"/><polygon fill="#8a93a5" points="37.2,-568.8 34.3,-561.9 32.3,-569.1"/><a href="../program/demo3.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="125.9" y="-895.6" width="54.1" height="21.6"/><text x="153" y="-880.1">demo3</text></a><path d="M125.6,-879.8C116.6,-876.9 107.3,-872.2 101,-864.8 62.3,-819.2 41.3,-630.7 35.3,-568.7"/><polygon fill="#8a93a5" points="37.8,-568.7 34.7,-562 32.9,-569.2"/><a href="../program/demo4.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="125.9" y="-855.6" width="54.1" height="21.6"/><text x="153" y="-840.1">demo4</text></a><path d="M125.5,-839.6C116.6,-836.7 107.3,-832 101,-824.8 66.9,-785.8 43.4,-625.4 36,-568.7"/><polygon fill="#8a93a5" points="38.4,-568.7 35.1,-562.1 33.6,-569.3"/><a href="../program/demo5.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="292.7" y="-718.6" width="54.1" height="21.6"/><text x="319.7" y="-703.1">demo5</text></a><path d="M301,-719C261.2,-742.6 163.5,-791.5 101,-746.8 42.8,-705.1 34.2,-610.3 33.3,-568.8"/><polygon fill="#8a93a5" points="35.8,-568.9 33.3,-561.9 30.9,-568.9"/><a href="../proc/sget.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="126" y="-341.6" width="54" height="21.6"/><text x="153" y="-326.1">sget</text></a><path d="M302.2,-696.7C283.9,-683.3 255.1,-659.2 241,-630.8 185.4,-518.3 282.2,-449.7 205,-350.8 200.7,-345.2 194.6,-341.2 188.1,-338.3"/><polygon fill="#8a93a5" points="189.2,-336.1 181.8,-336 187.5,-340.7"/><a href="../program/demo6.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="292.7" y="-541.6" width="54.1" height="21.6"/><text x="319.7" y="-526.1">demo6</text></a><path d="M292.5,-533.8C276.7,-536.5 256.7,-541.5 241,-550.8 221,-562.6 226.4,-579.6 205,-588.8 162.5,-607.1 145.6,-601 101,-588.8 84.1,-584.2 67.2,-574.2 54.6,-565.3"/><polygon fill="#8a93a5" points="56.3,-563.5 49.2,-561.4 53.4,-567.5"/><a href="../proc/rget.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="126" y="-579.6" width="54" height="21.6"/><text x="153" y="-564.1">rget</text></a><path d="M292.3,-536.9C264.1,-543.4 219.3,-553.7 188.3,-560.9"/><polygon fill="#8a93a5" points="188.1,-558.4 181.9,-562.4 189.2,-563.2"/><path d="M292.2,-530.7C275.3,-529.2 254.2,-524.4 241,-510.8 190.3,-458.5 252.5,-406.1 205,-350.8 200.5,-345.5 194.3,-341.6 187.9,-338.7"/><polygon fill="#8a93a5" points="189.1,-336.6 181.7,-336.4 187.4,-341.2"/><a href="../proc/lget.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="126" y="-261.6" width="54" height="21.6"/><text x="153" y="-246.1">lget</text></a><path d="M292.3,-531C275.2,-529.7 253.8,-525 241,-510.8 168.8,-430.7 272.2,-355.1 205,-270.8 200.6,-265.3 194.5,-261.3 188,-258.4"/><polygon fill="#8a93a5" points="189.2,-256.2 181.7,-256 187.4,-260.8"/><a href="../program/demo7.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="125.9" y="-737.6" width="54.1" height="21.6"/><text x="153" y="-722.1">demo7</text></a><path d="M125.6,-720.9C116.9,-717.8 107.7,-713.4 101,-706.8 60.9,-667.9 43.3,-601.4 36.8,-568.4"/><polygon fill="#8a93a5" points="39.3,-568.4 35.6,-562 34.5,-569.3"/><a href="../program/demo8.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="125.9" y="-697.6" width="54.1" height="21.6"/><text x="153" y="-682.1">demo8</text></a><path d="M125.5,-680.2C117,-677.2 108,-672.8 101,-666.8 69.7,-639.8 49.6,-594.5 40.1,-568.6"/><polygon fill="#8a93a5" points="42.4,-567.8 37.7,-562 37.8,-569.4"/><a href="../program/demo_m_cli2.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="103.2" y="-657.6" width="99.7" height="21.6"/><text x="153" y="-642.1">demo_M_CLI2</text></a><path d="M124.4,-635.6C116.5,-631.8 108.1,-627.1 101,-621.8 79.7,-605.9 59.6,-582.7 46.9,-566.8"/><polygon fill="#8a93a5" points="49.2,-565.6 42.9,-561.6 45.3,-568.6"/><a href="../program/demo_get_args.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="267.4" y="-501.6" width="104.7" height="21.6"/><text x="319.7" y="-486.1">demo_get_args</text></a><path d="M267.1,-482.3C258,-479.5 248.9,-475.7 241,-470.8 220.1,-457.8 227.3,-439.1 205,-428.8 163,-409.5 140.9,-405.5 101,-428.8 63.8,-450.6 45.5,-501.2 37.9,-529.3"/><polygon fill="#8a93a5" points="35.7,-528.3 36.3,-535.7 40.4,-529.5"/><path d="M266.9,-499.8C257.9,-502.5 248.9,-506.1 241,-510.8 221,-522.6 224.3,-535.8 205,-548.8 199.7,-552.4 193.7,-555.4 187.8,-558"/><polygon fill="#8a93a5" points="187.2,-555.6 181.7,-560.4 189.1,-560.1"/><path d="M267.2,-485.4C257.6,-482.4 248.2,-477.8 241,-470.8 200.9,-432.2 242.7,-391.8 205,-350.8 200.3,-345.7 194.2,-341.9 187.8,-339.1"/><polygon fill="#8a93a5" points="189.1,-336.9 181.7,-336.7 187.3,-341.5"/><path d="M267,-486.2C257.2,-483.1 247.9,-478.3 241,-470.8 179.5,-404.6 262.3,-340.6 205,-270.8 200.6,-265.4 194.5,-261.5 188.1,-258.6"/><polygon fill="#8a93a5" points="189.3,-256.4 181.9,-256.2 187.5,-261"/><a href="../proc/parse~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="126" y="-815.6" width="54" height="21.6"/><text x="153" y="-800.1">parse</text></a><path d="M125.6,-796.8C116.7,-792.9 107.4,-787.4 101,-779.8 47.5,-716.2 36.4,-612 34.1,-568.7"/><polygon fill="#8a93a5" points="36.5,-568.8 33.8,-561.9 31.6,-569"/><a href="../program/demo_set_args.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="101" y="-539.6" width="104" height="21.6"/><text x="153" y="-524.1">demo_set_args</text></a><path d="M100.7,-537.5C91.8,-539 82.6,-540.5 74.1,-542"/><polygon fill="#8a93a5" points="73.7,-539.5 67.2,-543.1 74.5,-544.4"/><a href="../program/demo18~2.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="122.3" y="-499.6" width="61.4" height="21.6"/><text x="153" y="-484.1">demo18</text></a><path d="M122,-499.6C115,-502.4 107.7,-505.5 101,-508.8 86.5,-515.9 70.9,-525 58.4,-532.7"/><polygon fill="#8a93a5" points="57.3,-530.5 52.7,-536.3 59.9,-534.7"/><a href="../proc/iget.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="126" y="-459.6" width="54" height="21.6"/><text x="153" y="-444.1">iget</text></a><path d="M125.6,-456.3C117.3,-459.4 108.3,-463.5 101,-468.8 77.6,-485.6 57.3,-512.2 45.3,-530.1"/><polygon fill="#8a93a5" points="43.2,-528.7 41.4,-535.9 47.3,-531.4"/><path d="M125.7,-564.4C110.5,-561.8 91,-558.5 73.8,-555.6"/><polygon fill="#8a93a5" points="74.4,-553.2 67.1,-554.5 73.6,-558.1"/><a href="../proc/dget.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="126" y="-381.6" width="54" height="21.6"/><text x="153" y="-366.1">dget</text></a><path d="M125.6,-379.5C116.9,-383.4 107.8,-388.8 101,-395.8 63.7,-434.7 45,-497.6 37.5,-529.2"/><polygon fill="#8a93a5" points="35.2,-528.5 36.1,-535.8 40,-529.5"/><path d="M125.6,-336.4C116.8,-339.4 107.6,-343.9 101,-350.8 52.2,-401.8 38.6,-489.6 34.9,-528.8"/><polygon fill="#8a93a5" points="32.4,-528.6 34.3,-535.8 37.3,-529"/><a href="../proc/cget.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="126" y="-301.6" width="54" height="21.6"/><text x="153" y="-286.1">cget</text></a><path d="M125.6,-296.1C116.7,-299.1 107.4,-303.7 101,-310.8 43.2,-374.5 34.5,-484.1 33.5,-528.9"/><polygon fill="#8a93a5" points="31,-528.6 33.4,-535.7 35.9,-528.7"/><path d="M125.8,-255.9C116.8,-258.8 107.4,-263.5 101,-270.8 66.7,-310.1 43.2,-472.4 35.9,-529.1"/><polygon fill="#8a93a5" points="33.5,-528.5 35.1,-535.8 38.4,-529.1"/><a href="../program/demo3~2.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="125.9" y="-221.6" width="54.1" height="21.6"/><text x="153" y="-206.1">demo3</text></a><path d="M125.6,-215.8C116.6,-218.7 107.3,-223.4 101,-230.8 62.1,-276.7 41.2,-466.4 35.3,-528.8"/><polygon fill="#8a93a5" points="32.9,-528.3 34.7,-535.5 37.7,-528.8"/><a href="../proc/readcli.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="126" y="-101.6" width="54" height="21.6"/><text x="153" y="-86.1">readcli</text></a><path d="M144.9,-102C133.9,-120.1 112.6,-156.9 101,-190.8 58.5,-315.3 40.5,-473.7 35.2,-528.8"/><polygon fill="#8a93a5" points="32.8,-528.4 34.6,-535.5 37.7,-528.8"/><a href="../program/demo2.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="292.7" y="-935.6" width="54.1" height="21.6"/><text x="319.7" y="-920.1">demo2</text></a><path d="M292.3,-924.8C264.2,-924.8 219.6,-924.8 188.7,-924.8"/><polygon fill="#8a93a5" points="188.9,-922.4 181.9,-924.8 188.9,-927.3"/><a href="../program/demo_get_subcommand.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="241" y="-815.6" width="157.5" height="21.6"/><text x="319.7" y="-800.1">demo_get_subcommand</text></a><path d="M240.7,-804.8C222.3,-804.8 203.7,-804.8 188.4,-804.8"/><polygon fill="#8a93a5" points="188.8,-802.4 181.8,-804.8 188.8,-807.3"/><a href="../program/demo1.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="292.7" y="-341.6" width="54.1" height="21.6"/><text x="319.7" y="-326.1">demo1</text></a><path d="M292.4,-330.7C275.4,-332.1 254,-336.8 241,-350.8 180.1,-416.3 261.8,-479.7 205,-548.8 200.6,-554.2 194.5,-558.1 188.1,-561"/><polygon fill="#8a93a5" points="187.5,-558.6 181.9,-563.4 189.3,-563.2"/><path d="M292.3,-330.8C264.2,-330.8 219.6,-330.8 188.7,-330.8"/><polygon fill="#8a93a5" points="188.9,-328.4 181.9,-330.8 188.9,-333.3"/><path d="M292.4,-327.9C276.6,-325.3 256.6,-320.3 241,-310.8 220.5,-298.4 224.7,-284.4 205,-270.8 199.8,-267.2 193.8,-264.1 187.8,-261.5"/><polygon fill="#8a93a5" points="189.1,-259.4 181.7,-259 187.3,-263.9"/><a href="../program/demo12.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="289.1" y="-621.6" width="61.4" height="21.6"/><text x="319.7" y="-606.1">demo12</text></a><path d="M288.9,-603.2C260.6,-596 218.1,-585.1 188.4,-577.6"/><polygon fill="#8a93a5" points="189.2,-575.2 181.8,-575.9 188,-580"/><a href="../program/demo18.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="289.1" y="-581.6" width="61.4" height="21.6"/><text x="319.7" y="-566.1">demo18</text></a><path d="M288.9,-570.4C260.7,-570.1 218.4,-569.6 188.7,-569.2"/><polygon fill="#8a93a5" points="188.9,-566.8 181.9,-569.1 188.8,-571.7"/><path d="M288.6,-570.6C272.3,-568.8 253,-563.8 241,-550.8 179.5,-484.6 262.3,-420.6 205,-350.8 200.6,-345.4 194.5,-341.5 188.1,-338.6"/><polygon fill="#8a93a5" points="189.3,-336.4 181.9,-336.2 187.5,-341"/><a href="../program/demo9.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="292.7" y="-461.6" width="54.1" height="21.6"/><text x="319.7" y="-446.1">demo9</text></a><path d="M292.4,-451.9C276,-453.9 255.3,-458.8 241,-470.8 211.7,-495.3 232.8,-522.6 205,-548.8 200.2,-553.3 194.2,-556.9 188.1,-559.7"/><polygon fill="#8a93a5" points="187.3,-557.3 181.7,-562.2 189.1,-561.9"/><path d="M292.3,-449.7C275.9,-447.7 255.3,-442.8 241,-430.8 211.2,-405.7 233.2,-377.7 205,-350.8 200.2,-346.2 194.2,-342.7 188.1,-339.9"/><polygon fill="#8a93a5" points="189.1,-337.7 181.7,-337.4 187.3,-342.2"/><path d="M292.2,-450.7C275.3,-449.2 254.2,-444.4 241,-430.8 190.3,-378.5 252.5,-326.1 205,-270.8 200.5,-265.5 194.3,-261.6 187.9,-258.7"/><polygon fill="#8a93a5" points="189.1,-256.6 181.7,-256.4 187.4,-261.2"/><a href="../program/demo16.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="289.1" y="-421.6" width="61.4" height="21.6"/><text x="319.7" y="-406.1">demo16</text></a><path d="M288.7,-407.3C273.6,-404.5 255.4,-399.5 241,-390.8 220.5,-378.4 224.7,-364.4 205,-350.8 199.8,-347.2 193.8,-344.1 187.8,-341.5"/><polygon fill="#8a93a5" points="189.1,-339.4 181.7,-339 187.3,-343.9"/><a href="../program/demo_specified.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="267" y="-301.6" width="105.5" height="21.6"/><text x="319.7" y="-286.1">demo_specified</text></a><path d="M272.4,-302C245.9,-308.5 213.1,-316.5 188.7,-322.4"/><polygon fill="#8a93a5" points="188.2,-320 182,-324 189.3,-324.7"/><path d="M272.4,-279.6C245.9,-273.1 213.1,-265.1 188.7,-259.2"/><polygon fill="#8a93a5" points="189.3,-256.9 182,-257.6 188.2,-261.6"/><a href="../program/test_ignorecase.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="266.7" y="-381.6" width="106.2" height="21.6"/><text x="319.7" y="-366.1">test_ignorecase</text></a><path d="M272.4,-359.6C245.9,-353.1 213.1,-345.1 188.7,-339.2"/><polygon fill="#8a93a5" points="189.3,-336.9 182,-337.6 188.2,-341.6"/><a href="../program/test_lastonly.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="276.4" y="-261.6" width="86.7" height="21.6"/><text x="319.7" y="-246.1">test_lastonly</text></a><path d="M276.2,-257C264.2,-260 251.6,-264.4 241,-270.8 220.5,-283.2 224.7,-297.2 205,-310.8 199.8,-314.4 193.8,-317.5 187.8,-320.1"/><polygon fill="#8a93a5" points="187.3,-317.7 181.7,-322.6 189.1,-322.2"/><path d="M276.3,-250.8C249.1,-250.8 214.2,-250.8 188.6,-250.8"/><polygon fill="#8a93a5" points="188.8,-248.4 181.8,-250.8 188.8,-253.3"/><a href="../program/test_strict.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="284.7" y="-221.6" width="70" height="21.6"/><text x="319.7" y="-206.1">test_strict</text></a><path d="M284.3,-213.1C269.6,-215.6 253,-220.7 241,-230.8 211.2,-255.9 233.2,-283.9 205,-310.8 200.2,-315.4 194.2,-318.9 188.1,-321.7"/><polygon fill="#8a93a5" points="187.3,-319.4 181.7,-324.2 189.1,-323.9"/><path d="M284.6,-219.1C256.4,-225.9 216.5,-235.6 188.2,-242.5"/><polygon fill="#8a93a5" points="187.9,-240 181.7,-244.1 189.1,-244.8"/><a href="../program/demo13.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="289.1" y="-141.6" width="61.4" height="21.6"/><text x="319.7" y="-126.1">demo13</text></a><path d="M288.6,-132.4C272.9,-134.6 254.2,-139.7 241,-150.8 211.2,-175.9 233.2,-203.9 205,-230.8 200.2,-235.4 194.2,-238.9 188.1,-241.7"/><polygon fill="#8a93a5" points="187.3,-239.4 181.7,-244.2 189.1,-243.9"/><a href="../program/demo14.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="289.1" y="-101.6" width="61.4" height="21.6"/><text x="319.7" y="-86.1">demo14</text></a><path d="M288.8,-91.6C272.7,-93.6 253.7,-98.6 241,-110.8 200.9,-149.4 242.7,-189.8 205,-230.8 200.3,-235.9 194.2,-239.7 187.8,-242.5"/><polygon fill="#8a93a5" points="187.3,-240.1 181.7,-244.9 189.1,-244.7"/><a href="../program/demo15.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="289.1" y="-61.6" width="61.4" height="21.6"/><text x="319.7" y="-46.1">demo15</text></a><path d="M288.8,-51.2C272.6,-53.1 253.3,-58.1 241,-70.8 190.3,-123.1 252.5,-175.5 205,-230.8 200.5,-236.1 194.3,-240 187.9,-242.9"/><polygon fill="#8a93a5" points="187.4,-240.4 181.7,-245.2 189.1,-245"/><a href="../program/demo_set_mode.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="264.1" y="-181.6" width="111.2" height="21.6"/><text x="319.7" y="-166.1">demo_set_mode</text></a><path d="M264,-180.5C256,-183.2 248,-186.5 241,-190.8 220.5,-203.2 224.7,-217.2 205,-230.8 199.8,-234.4 193.8,-237.5 187.8,-240.1"/><polygon fill="#8a93a5" points="187.3,-237.7 181.7,-242.6 189.1,-242.2"/><a href="../program/basic.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="292.7" y="-21.6" width="54" height="21.6"/><text x="319.7" y="-6.1">basic</text></a><path d="M292.4,-15.2C277,-18.3 257.4,-23.3 241,-30.8 215.8,-42.3 190.1,-61.1 173.2,-74.6"/><polygon fill="#8a93a5" points="172,-72.4 168.1,-78.7 175.1,-76.2"/></g>
+</svg>
+</div>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
 </html>

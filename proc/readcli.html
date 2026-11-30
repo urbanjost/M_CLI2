@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>readcli &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4>On this page</h4><ul><li><a href="#calls">Calls</a></li><li><a href="#source">Source</a></li></ul>
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul><li><a href="../proc/cget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>cget</a></li><li><a href="../interface/cgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>cgets</a></li><li><a href="../proc/dget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>dget</a></li><li><a href="../interface/dgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>dgets</a></li><li><a href="../interface/get_args.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args</a></li><li><a href="../interface/get_args_fixed_length.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_length</a></li><li><a href="../interface/get_args_fixed_size.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_size</a></li><li><a href="../proc/get_env.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_env</a></li><li><a href="../proc/get_subcommand.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_subcommand</a></li><li><a href="../proc/iget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>iget</a></li><li><a class="more" href="../lists/procedures.html">All 37&hellip;</a></li></ul>
+<h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/test_suite_m_cli2.f90.html">test_suite_M_CLI2.f90</a> <span class="sep">&rsaquo;</span> <a href="../program/basic.html">basic</a></div>
+<h1><span class="kind">subroutine</span>readcli</h1>
+<div class="sig"><span class="k">subroutine</span> readcli()</div>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/set_args.html">set_args</a></li><li><a href="../interface/get_args.html">get_args</a></li><li><a href="../interface/get_args_fixed_size.html">get_args_fixed_size</a></li><li><a href="../interface/get_args_fixed_length.html">get_args_fixed_length</a></li></ul>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> readcli()
+   <span class="k">flush</span>(unit=<span class="n">6</span>)
+   <span class="k">call</span> set_args(command)
+   <span class="c">! integer</span>
+   <span class="k">call</span> get_args(<span class="s">'x'</span>,x)
+   <span class="k">call</span> get_args(<span class="s">'y'</span>,y)
+   <span class="k">call</span> get_args(<span class="s">'z'</span>,z)
+   <span class="k">call</span> get_args(<span class="s">'ints'</span>,ints)
+   <span class="k">call</span> get_args_fixed_size(<span class="s">'ithree'</span>,ithree)
+   <span class="c">! logical</span>
+   <span class="k">call</span> get_args(<span class="s">'l_x'</span>,l_x)
+   <span class="k">call</span> get_args(<span class="s">'l_y'</span>,l_y)
+   <span class="k">call</span> get_args(<span class="s">'logicals'</span>,logicals)
+   <span class="k">call</span> get_args_fixed_size(<span class="s">'lfive'</span>,lfive)
+   <span class="c">! real</span>
+   <span class="k">call</span> get_args(<span class="s">'r_x'</span>,r_x)
+   <span class="k">call</span> get_args(<span class="s">'r_y'</span>,r_y)
+   <span class="k">call</span> get_args(<span class="s">'r_z'</span>,r_z)
+   <span class="k">call</span> get_args(<span class="s">'reals'</span>,reals)
+   <span class="k">call</span> get_args_fixed_size(<span class="s">'rfour'</span>,rfour)
+   <span class="c">! character</span>
+   <span class="k">call</span> get_args_fixed_length(<span class="s">'string'</span>,string)
+   <span class="c">! complex</span>
+   <span class="k">call</span> get_args(<span class="s">'c_x'</span>,c_x)
+   <span class="k">call</span> get_args(<span class="s">'c_y'</span>,c_y)
+   <span class="k">call</span> get_args(<span class="s">'c_z'</span>,c_z)
+   <span class="k">call</span> get_args(<span class="s">'c_aarr'</span>,c_aarr)
+   <span class="k">call</span> get_args_fixed_size(<span class="s">'c_three'</span>,c_three)
+   <span class="c">!</span>
+   <span class="k">call</span> get_args(<span class="s">'casen'</span>,casen)
+<span class="k">end</span> <span class="k">subroutine</span> readcli</code></pre></details>
+<h2 id="graphs">Graphs</h2>
+<h3>Calls</h3>
+<div class="graph"><svg width="379pt" height="150pt"
+ viewBox="0 0 379 150" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 145.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/readcli.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-81.6" width="54" height="21.6"/><text x="27" y="-66.1">readcli</text></a><a href="../proc/set_args.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="129" y="-141.6" width="64.3" height="21.6"/><text x="161.2" y="-126.1">set_args</text></a><path d="M43.1,-82.3C55.2,-91.2 73,-103.1 90,-110.8 99.7,-115.2 110.5,-118.8 120.7,-121.8"/><polygon fill="#8a93a5" points="119.9,-124.1 127.3,-123.6 121.2,-119.3"/><a href="../interface/get_args.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="128.7" y="-101.6" width="65" height="21.6"/><text x="161.2" y="-86.1">get_args</text></a><path d="M54.7,-74.8C73.5,-77.7 99,-81.5 120.1,-84.7"/><polygon fill="#8a93a5" points="119.6,-87.1 126.8,-85.8 120.3,-82.3"/><a href="../interface/get_args_fixed_size.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="96.2" y="-61.6" width="130" height="21.6"/><text x="161.2" y="-46.1">get_args_fixed_size</text></a><path d="M54.7,-66.8C64.4,-65.3 75.9,-63.6 87.6,-61.8"/><polygon fill="#8a93a5" points="87.7,-64.2 94.3,-60.8 87,-59.4"/><a href="../interface/get_args_fixed_length.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="90" y="-21.6" width="142.3" height="21.6"/><text x="161.2" y="-6.1">get_args_fixed_length</text></a><path d="M43.1,-59.3C55.2,-50.4 73,-38.5 90,-30.8 95,-28.6 100.2,-26.5 105.6,-24.6"/><polygon fill="#8a93a5" points="106.1,-27 112,-22.5 104.6,-22.4"/><a href="../proc/print_dictionary.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="268.3" y="-141.6" width="102.6" height="21.6"/><text x="319.6" y="-126.1">print_dictionary</text></a><path d="M193.4,-130.8C212.3,-130.8 237,-130.8 259.5,-130.8"/><polygon fill="#8a93a5" points="259.5,-133.3 266.5,-130.8 259.5,-128.4"/></g>
+</svg>
+</div>
+<h3>Called by</h3>
+<div class="graph"><svg width="152pt" height="30pt"
+ viewBox="0 0 152 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/readcli.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="54" height="21.6"/><text x="27" y="-6.1">readcli</text></a><a href="../program/basic.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="90" y="-21.6" width="54" height="21.6"/><text x="117" y="-6.1">basic</text></a><path d="M89.6,-10.8C81.4,-10.8 72.2,-10.8 63.5,-10.8"/><polygon fill="#8a93a5" points="63.5,-8.4 56.5,-10.8 63.5,-13.3"/></g>
+</svg>
+</div>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,410 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <meta name="description" content="command line parsing">
-    <meta name="author" content="John S. Urban" >
-    <link rel="icon" href="../favicon.png">
-
-    <title>set_mode &ndash; M_CLI2</title>
-
-    <link href="../css/bootstrap.min.css" rel="stylesheet">
-    <link href="../css/pygments.css" rel="stylesheet">
-    <link href="../css/font-awesome.min.css" rel="stylesheet">
-    <link href="../css/local.css" rel="stylesheet">
-    <link  href="../tipuesearch/tipuesearch.css" rel="stylesheet">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    
-    <script src="../js/jquery-2.1.3.min.js"></script>
-    <script src="../js/svg-pan-zoom.min.js"></script>
-
-  </head>
-
-  <body>
-
-    <!-- Fixed navbar -->
-    <nav class="navbar navbar-inverse navbar-fixed-top">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="../index.html">M_CLI2 </a>
-        </div>
-        <div id="navbar" class="navbar-collapse collapse">
-          <ul class="nav navbar-nav">
-            <li class="dropdown hidden-xs visible-sm visible-md hidden-lg">
-              <a href="#" class="dropdown-toggle"
-              data-toggle="dropdown" role="button"
-              aria-haspopup="true"
-     aria-expanded="false">Contents <span class="caret"></span></a>
-        <ul class="dropdown-menu">
-            <li><a href="../lists/files.html">Source Files</a></li>
-            <li><a href="../lists/modules.html">Modules</a></li>
-            <li><a href="../lists/procedures.html">Procedures</a></li>
-                   <li><a href="../lists/types.html">Derived Types</a></li>
-            <li><a href="../lists/programs.html">Programs</a></li>
-       
-            </ul>
-        
-            </li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/files.html">Source Files</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/modules.html">Modules</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/procedures.html">Procedures</a></li>
-                             <li class="visible-xs hidden-sm visible-lg"><a href="../lists/types.html">Derived Types</a></li>
-<li class="visible-xs hidden-sm visible-lg"><a href="../lists/programs.html">Programs</a></li>
-          </ul>
-        <form action="../search.html" class="navbar-form navbar-right" role="search">
-        <div class="form-group">
-          <input type="text" class="form-control" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
-        </div>
-<!--
-        <button type="submit" class="btn btn-default">Submit</button>
--->
-        </form>
-        </div><!--/.nav-collapse -->
-      </div>
-    </nav>
-
-    <div class="container">
-  <div class="row">
-    <h1>set_mode
-      <small>Subroutine</small>
-      
-    </h1>
-      <div class="row" id="info-bar">
-    <div class="col-lg-12">
-      <div class="well well-sm">
-        <ul class="list-inline" style="margin-bottom:0px;display:inline">
-
-          <li id="statements"><i class="fa fa-list-ol"></i>
-            <a data-toggle="tooltip"
-               data-placement="bottom" data-html="true"
-               title=" 7.6% of total for procedures.">29 statements</a>
-          </li>
-
-            <li id="source-file">
-              <i class="fa fa-code"></i>
-              <a href="../src/M_CLI2.F90"> Source File</a>
-            </li>
-        </ul>
-        <ol class="breadcrumb in-well text-right">
-              <li><a href='../sourcefile/m_cli2.f90.html'>M_CLI2.F90</a></li>
-              <li><a href='../module/m_cli2.html'>M_CLI2</a></li>
-          <li class="active">set_mode</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-  <script>
-    $(function () {
-    $('[data-toggle="tooltip"]').tooltip()
-    })
-  </script>
-
-  </div>
-  
-  <div class="row">
-    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
-      <div id="sidebar">
-      <h3>Contents</h3>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-    <div class="panel panel-primary">
-      <div class="panel-heading text-left"><h3 class="panel-title">Source Code</h3></div>
-      <div class="list-group">
-        <a class="list-group-item" href="../proc/set_mode.html#src">set_mode</a>
-      </div>
-    </div>
-
-
-  </div>
-
-    </div>
-    
-    <div class="col-md-9" id='text'>
-    <h2>public impure elemental subroutine set_mode(key, mode)  
-</h2>
-    
-
-    <h2 id="name">NAME</h2>
-<div class="codehilite"><pre><span></span><code>set_mode(3f) - [ARGUMENTS:M_CLI2] turn on optional modes
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_mode &ndash; M_CLI2</title>
+<meta name="author" content="John S. Urban">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">M_CLI2</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
+</header>
+<div class="layout">
+<aside class="side">
+<h4>On this page</h4><ul><li><a href="#arguments">Arguments</a></li><li><a href="#calls">Calls</a></li><li><a href="#source">Source</a></li></ul>
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul><li><a href="../proc/cget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>cget</a></li><li><a href="../interface/cgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>cgets</a></li><li><a href="../proc/dget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>dget</a></li><li><a href="../interface/dgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>dgets</a></li><li><a href="../interface/get_args.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args</a></li><li><a href="../interface/get_args_fixed_length.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_length</a></li><li><a href="../interface/get_args_fixed_size.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_size</a></li><li><a href="../proc/get_env.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_env</a></li><li><a href="../proc/get_subcommand.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_subcommand</a></li><li><a href="../proc/iget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>iget</a></li><li><a class="more" href="../lists/procedures.html">All 37&hellip;</a></li></ul>
+<h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/m_cli2.f90.html">M_CLI2.F90</a> <span class="sep">&rsaquo;</span> <a href="../module/m_cli2.html">M_CLI2</a></div>
+<h1><span class="kind">subroutine</span>set_mode<span class="attr attr-impure" title="May have side effects">impure</span><span class="attr attr-elemental" title="Works on each element of arrays of any rank">elemental</span></h1>
+<div class="sig"><span class="k">impure</span> <span class="k">elemental</span> <span class="k">subroutine</span> set_mode(<span class="intent attr-in" title="intent(in)">key</span>, <span class="intent attr-in" title="intent(in)">mode</span>, <span class="intent attr-in" title="intent(in)">env_prefix</span>)</div>
+<div class="doc">
+<h3 id="name">NAME</h3>
+<div class="codehilite"><pre><code>set_mode(3) - [ARGUMENTS:M_CLI2] turn on optional modes+
 (LICENSE:PD)
 </code></pre></div>
-
-<h2 id="synopsis">SYNOPSIS</h2>
-<div class="codehilite"><pre><span></span><code>subroutine set_mode(key,mode)
+<h3 id="synopsis">SYNOPSIS</h3>
+<div class="codehilite"><pre><code>subroutine set_mode(key,mode[,env_prefix])
 
  character(len=*),intent(in) :: key
  logical,intent(in),optional :: mode
+ character(len=*),intent(in),optional :: env_prefix
 </code></pre></div>
-
-<h2 id="description">DESCRIPTION</h2>
-<div class="codehilite"><pre><span></span><code> Allow optional behaviors.
+<h3 id="description">DESCRIPTION</h3>
+<div class="codehilite"><pre><code> Allow optional behaviors.
 </code></pre></div>
+<h3 id="options">OPTIONS</h3>
+<div class="codehilite"><pre><code>KEY    name of option
 
-<h2 id="options">OPTIONS</h2>
-<div class="codehilite"><pre><span></span><code><span class="nv">KEY</span>    <span class="nv">name</span> <span class="nv">of</span> <span class="nv">option</span>
+The following KEY values are allowed:
 
-<span class="nv">The</span> <span class="nv">following</span> <span class="nv">values</span> <span class="nv">are</span> <span class="nv">allowed</span>:
+o  response_file - enable use of response file
 
-<span class="nv">o</span>  <span class="nv">response_file</span> <span class="o">-</span> <span class="nv">enable</span> <span class="nv">use</span> <span class="nv">of</span> <span class="nv">response</span> <span class="nv">file</span>
+o  auto_response_file - enable use of response file
+   but also act as if @$0 was entered on the command line
+   where $0 is the basename of the file being executed
 
-<span class="nv">o</span>  <span class="nv">ignorecase</span> <span class="o">-</span> <span class="nv">ignore</span> <span class="nv">case</span> <span class="nv">in</span> <span class="nv">long</span> <span class="nv">key</span> <span class="nv">names</span>. <span class="nv">So</span> <span class="nv">the</span> <span class="nv">user</span>
-   <span class="nv">does</span> <span class="nv">not</span> <span class="nv">have</span> <span class="nv">to</span> <span class="nv">remember</span> <span class="k">if</span> <span class="nv">the</span> <span class="nv">option</span> <span class="nv">is</span> <span class="o">--</span><span class="nv">IgnoreCase</span>
-   <span class="nv">or</span> <span class="o">--</span><span class="nv">ignorecase</span> <span class="nv">or</span> <span class="o">--</span><span class="nv">ignoreCase</span>
+o  ignorelongcase - ignore case in long key names. So the user
+   does not have to remember if the option is --CurtMode or --curtmode
+   or --curtMode .
 
-<span class="nv">o</span>  <span class="nv">underdash</span>  <span class="o">-</span> <span class="nv">treat</span> <span class="nv">dash</span> <span class="nv">in</span> <span class="nv">keyword</span> <span class="nv">as</span> <span class="nv">an</span> <span class="nv">underscore</span>.
-   <span class="nv">So</span> <span class="nv">the</span> <span class="nv">user</span> <span class="nv">should</span> <span class="nv">not</span> <span class="nv">have</span> <span class="nv">to</span> <span class="nv">remember</span> <span class="k">if</span> <span class="nv">the</span> <span class="nv">option</span> <span class="nv">is</span>
-   <span class="o">--</span><span class="nv">ignore_case</span> <span class="nv">or</span> <span class="o">--</span><span class="nv">ignore</span><span class="o">-</span><span class="nv">case</span>.
+o  ignoreallcase - ignore case in long and short key names.
+   This is similar to Powershell, which is case-insensitive.
 
-<span class="nv">o</span>  <span class="nv">strict</span> <span class="o">-</span> <span class="nv">allow</span> <span class="nv">Boolean</span> <span class="nv">keys</span> <span class="nv">to</span> <span class="nv">be</span> <span class="nv">bundled</span>, <span class="nv">but</span> <span class="nv">requires</span>
-   <span class="nv">a</span> <span class="nv">single</span> <span class="nv">dash</span> <span class="nv">prefix</span> <span class="nv">be</span> <span class="nv">used</span> <span class="k">for</span> <span class="nv">short</span> <span class="nv">key</span> <span class="nv">names</span> <span class="nv">and</span>
-   <span class="nv">long</span> <span class="nv">names</span> <span class="nv">must</span> <span class="nv">be</span> <span class="nv">prefixed</span> <span class="nv">with</span> <span class="nv">two</span> <span class="nv">dashes</span>.
+o  dashunder  - treat dash in keyword as an underscore.
+   So the user should not have to remember if the option is
+   --ignore_case or --ignore-case.
 
-<span class="nv">o</span>  <span class="nv">lastonly</span>  <span class="o">-</span> <span class="nv">when</span> <span class="nv">multiple</span> <span class="nv">keywords</span> <span class="nv">occur</span> <span class="nv">keep</span> <span class="nv">the</span> <span class="nv">rightmost</span>
-   <span class="nv">value</span> <span class="nv">specified</span> <span class="nv">instead</span> <span class="nv">of</span> <span class="nv">appending</span> <span class="nv">the</span> <span class="nv">values</span> <span class="nv">together</span>.
+o  nodashunder  - ignore dash and underscore in keywords.
 
-<span class="nv">MODE</span>   <span class="nv">set</span> <span class="nv">to</span> .<span class="nv">true</span>. <span class="nv">to</span> <span class="nv">activate</span> <span class="nv">the</span> <span class="nv">optional</span> <span class="nv">mode</span>.
-       <span class="nv">Set</span> <span class="nv">to</span> .<span class="nv">false</span>. <span class="nv">to</span> <span class="nv">deactivate</span> <span class="nv">the</span> <span class="nv">mode</span>.
-       <span class="nv">It</span> <span class="nv">is</span> .<span class="nv">true</span>. <span class="nv">by</span> <span class="nv">default</span>.
+o  strict - allow Boolean keys to be bundled, but requires
+   a single dash prefix be used for short key names and long names
+   must be prefixed with two dashes.
+
+o  lastonly  - when multiple keywords occur keep the rightmost
+   value specified instead of appending the values together.
+
+o  env_fallback  - if a parameter is not specified check a
+   corresponding environment variable for each option. The case
+   of the options is ignored so all options should have long
+   names, as there will be no way to distinguish between two
+   short names composed of the same letter but different case.
+
+MODE   set to .true. to activate the optional mode.
+       Set to .false. to deactivate the mode.
+       It is .true. by default.
+
+ENV_PREFIX  The ENV_FALLBACK mode prefixes every option name
+            with ENV_PREFIX and an underscore. The default prefix
+            is the leaf name of the executing program. The derived
+            names are always the long names and are always converted
+            to uppercase.
 </code></pre></div>
-
-<h2 id="example">EXAMPLE</h2>
+<h3 id="examples">EXAMPLES</h3>
 <p>Sample program:</p>
-<div class="codehilite"><pre><span></span><code><span class="nv">program</span> <span class="nv">demo_set_mode</span>
-<span class="nv">use</span> <span class="nv">M_CLI2</span>,  <span class="nv">only</span> : <span class="nv">set_args</span>, <span class="nv">lget</span>, <span class="nv">set_mode</span>
-<span class="nv">implicit</span> <span class="nv">none</span>
-<span class="nv">character</span><span class="ss">(</span><span class="nv">len</span><span class="o">=*</span><span class="ss">)</span>,<span class="nv">parameter</span> :: <span class="nv">all</span><span class="o">=</span><span class="s1">&#39;</span><span class="s">(*(g0))</span><span class="s1">&#39;</span>
-   <span class="o">!</span>
-   <span class="o">!</span> <span class="nv">enable</span> <span class="nv">use</span> <span class="nv">of</span> <span class="nv">response</span> <span class="nv">files</span>
-   <span class="k">call</span> <span class="nl">set_mode</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">response_file</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="o">!</span>
-   <span class="o">!</span> <span class="nv">Any</span> <span class="nv">dash</span> <span class="nv">in</span> <span class="nv">a</span> <span class="nv">keyword</span> <span class="nv">is</span> <span class="nv">treated</span> <span class="nv">as</span> <span class="nv">an</span> <span class="nv">underscore</span>
-   <span class="k">call</span> <span class="nl">set_mode</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">underdash</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="o">!</span>
-   <span class="o">!</span> <span class="nv">The</span> <span class="nv">case</span> <span class="nv">of</span> <span class="nv">long</span> <span class="nv">keywords</span> <span class="nv">are</span> <span class="nv">ignored</span>.
-   <span class="o">!</span> <span class="nv">Values</span> <span class="nv">and</span> <span class="nv">short</span> <span class="nv">names</span> <span class="nv">remain</span> <span class="nv">case</span><span class="o">-</span><span class="nv">sensitive</span>
-   <span class="k">call</span> <span class="nl">set_mode</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">ignorecase</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="o">!</span>
-   <span class="o">!</span> <span class="nv">short</span> <span class="nv">single</span><span class="o">-</span><span class="nv">character</span> <span class="nv">boolean</span> <span class="nv">keys</span> <span class="nv">may</span> <span class="nv">be</span> <span class="nv">bundled</span>
-   <span class="o">!</span> <span class="nv">but</span> <span class="nv">it</span> <span class="nv">is</span> <span class="nv">required</span> <span class="nv">that</span> <span class="nv">a</span> <span class="nv">single</span> <span class="nv">dash</span> <span class="nv">is</span> <span class="nv">used</span> <span class="k">for</span>
-   <span class="o">!</span> <span class="nv">short</span> <span class="nv">keys</span> <span class="nv">and</span> <span class="nv">a</span> <span class="nv">double</span> <span class="nv">dash</span> <span class="k">for</span> <span class="nv">long</span> <span class="nv">keywords</span>.
-   <span class="k">call</span> <span class="nl">set_mode</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">strict</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="o">!</span>
-   <span class="k">call</span> <span class="nl">set_args</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s"> --switch_X:X F --switch-Y:Y F --ox:O F -t F -x F -o F</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="o">!</span>
-   <span class="nv">print</span> <span class="nv">all</span>,<span class="s1">&#39;</span><span class="s">--switch_X or -X ... </span><span class="s1">&#39;</span>,<span class="nv">lget</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">switch_X</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="nv">print</span> <span class="nv">all</span>,<span class="s1">&#39;</span><span class="s">--switch_Y or -Y ... </span><span class="s1">&#39;</span>,<span class="nv">lget</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">switch_Y</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="nv">print</span> <span class="nv">all</span>,<span class="s1">&#39;</span><span class="s">--ox or -O       ... </span><span class="s1">&#39;</span>,<span class="nv">lget</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">ox</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="nv">print</span> <span class="nv">all</span>,<span class="s1">&#39;</span><span class="s">-o               ... </span><span class="s1">&#39;</span>,<span class="nv">lget</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">o</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="nv">print</span> <span class="nv">all</span>,<span class="s1">&#39;</span><span class="s">-x               ... </span><span class="s1">&#39;</span>,<span class="nv">lget</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">x</span><span class="s1">&#39;</span><span class="ss">)</span>
-   <span class="nv">print</span> <span class="nv">all</span>,<span class="s1">&#39;</span><span class="s">-t               ... </span><span class="s1">&#39;</span>,<span class="nv">lget</span><span class="ss">(</span><span class="s1">&#39;</span><span class="s">t</span><span class="s1">&#39;</span><span class="ss">)</span>
-<span class="k">end</span> <span class="nv">program</span> <span class="nv">demo_set_mode</span>
+<div class="codehilite"><pre><code>program demo_set_mode
+use M_CLI2,  only : set_args, lget, set_mode
+implicit none
+character(len=*),parameter :: all='(*(g0))'
+   !
+   ! enable use of response files
+   call set_mode('response_file')
+   !
+   ! Any dash in a keyword is treated as an underscore
+   call set_mode('underdash')
+   !
+   ! The case of long keywords are ignored.
+   ! Values and short names remain case-sensitive
+   call set_mode('ignorelongcase')
+   ! The case of short and long keywords are ignored
+   call set_mode('ignoreallcase')
+   !
+   ! short single-character boolean keys may be bundled
+   ! but it is required that a single dash is used for
+   ! short keys and a double dash for long keywords.
+   call set_mode('strict')
+   !
+   ! every option will be able to have a default set via
+   ! an environment variable of the name NAME_OPTION all
+   ! in caps where name is the leaf name of the executable
+   ! by default with any .suffix removed from the name
+   ! and OPTION is the long name of the option. Because case is
+   ! always ignored all options should have a unique longname.
+   call set_mode('env_fallback')
+   !
+   ! if env_prefix is supplied it is used as then prefix for
+   ! the environment variables
+   call set_mode('env_fallback',env_prefix='MYNAME')
+   !
+   call set_args(' --switch_X:X F --switch-Y:Y F --ox:O F -t F -x F -o F')
+   !
+   ! show the results
+   print all,'--switch_X or -X ... ',lget('switch_X')
+   print all,'--switch_Y or -Y ... ',lget('switch_Y')
+   print all,'--ox or -O       ... ',lget('ox')
+   print all,'-o               ... ',lget('o')
+   print all,'-x               ... ',lget('x')
+   print all,'-t               ... ',lget('t')
+end program demo_set_mode
 </code></pre></div>
-
-<h2 id="author">AUTHOR</h2>
-<div class="codehilite"><pre><span></span><code>  John S. Urban, 2019
+<h3 id="author">AUTHOR</h3>
+<div class="codehilite"><pre><code>  John S. Urban, 2019
 </code></pre></div>
-
-<h2 id="license">LICENSE</h2>
-<div class="codehilite"><pre><span></span><code>  Public Domain
+<h3 id="license">LICENSE</h3>
+<div class="codehilite"><pre><code>  Public Domain
 </code></pre></div>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-key"><td class="name">key</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td></td></tr>
+<tr id="variable-mode"><td class="name">mode</td><td class="type">logical</td><td><span class="attr attr-in">in</span></td><td class="attributes"><span class="attr attr-optional">optional</span></td><td></td></tr>
+<tr id="variable-env_prefix"><td class="name">env_prefix</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"><span class="attr attr-optional">optional</span></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li>upper</li><li>get_env</li><li>lower</li><li>journal</li></ul>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">elemental</span> impure <span class="k">subroutine</span> set_mode(key,mode,env_prefix)
+<span class="k">character</span>(<span class="k">len</span>=*),<span class="k">intent</span>(in)          :: key
+<span class="k">logical</span>,<span class="k">intent</span>(in),<span class="k">optional</span>          :: mode
+<span class="k">character</span>(<span class="k">len</span>=*),<span class="k">intent</span>(in),<span class="k">optional</span> :: env_prefix
+<span class="k">logical</span>                              :: local_mode
+<span class="k">character</span>(<span class="k">len</span>=:),<span class="k">allocatable</span>         :: debug_mode
 
-    <h3>Arguments</h3>
-        <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th>Type</th>
-<th>Intent</th><th>Optional</th>        <th>Attributes</th>
-        <th></th>
-        <th>Name</th>
-        <th></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-key~2"></span>
-              character(len=*),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>key</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-mode"></span>
-              logical,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>mode</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
+   debug_mode= upper(get_env(<span class="s">'CLI_DEBUG_MODE'</span>,<span class="s">'FALSE'</span>))//<span class="s">' '</span>
+   <span class="k">select</span> <span class="k">case</span>(debug_mode(<span class="n">1</span>:<span class="n">1</span>))
+   <span class="k">case</span>(<span class="s">'Y'</span>,<span class="s">'T'</span>)
+      G_DEBUG=<span class="k">.true.</span>
+   <span class="k">end</span> <span class="k">select</span>
 
-    <br>
+   <span class="k">if</span>(<span class="k">present</span>(mode))<span class="k">then</span>
+      local_mode=mode
+   <span class="k">else</span>
+      local_mode=<span class="k">.true.</span>
+   <span class="k">endif</span>
 
-    <section class="visible-xs visible-sm hidden-md">
-        <h3>Contents</h3>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-    <div class="panel panel-primary">
-      <div class="panel-heading text-left"><h3 class="panel-title">Source Code</h3></div>
-      <div class="list-group">
-        <a class="list-group-item" href="../proc/set_mode.html#src">set_mode</a>
-      </div>
-    </div>
+   <span class="k">select</span> <span class="k">case</span>(lower(key))
+   <span class="k">case</span>(<span class="s">'response_file'</span>,<span class="s">'response file'</span>); CLI_RESPONSE_FILE=local_mode
+   <span class="k">case</span>(<span class="s">'auto_response_file'</span>,<span class="s">'auto response file'</span>); CLI_AUTO_RESPONSE_FILE=local_mode
+   <span class="k">case</span>(<span class="s">'debug'</span>);                         G_DEBUG=local_mode
+   <span class="k">case</span>(<span class="s">'ignorecase'</span>,<span class="s">'ignorelongcase'</span>);   G_IGNORELONGCASE=local_mode
+   <span class="k">case</span>(<span class="s">'ignoreallcase'</span>);   G_IGNOREALLCASE=local_mode
+   <span class="k">case</span>(<span class="s">'underdash'</span>,<span class="s">'dashunder'</span>);         G_UNDERDASH=local_mode
+   <span class="k">case</span>(<span class="s">'nodashunder'</span>,<span class="s">'nounderdash'</span>);     G_NODASHUNDER=local_mode
+   <span class="k">case</span>(<span class="s">'strict'</span>);                        G_STRICT=local_mode
+   <span class="k">case</span>(<span class="s">'lastonly'</span>);                      G_APPEND=<span class="k">.not.</span>local_mode
+   <span class="k">case</span>(<span class="s">'env_fallback'</span>);                  G_ENV_FALLBACK=local_mode
+   <span class="k">case</span> default
+      <span class="k">call</span> journal(<span class="s">'*set_mode* unknown key name '</span>,key)
+   <span class="k">end</span> <span class="k">select</span>
 
+   <span class="k">if</span>(<span class="k">present</span>(env_prefix))<span class="k">then</span>
+      G_ENV_NAME=env_prefix
+   <span class="k">endif</span>
 
-    </section>
-    <br class="visible-xs visible-sm hidden-md">
+   <span class="k">if</span>(G_DEBUG)<span class="k">write</span>(*,gen)<span class="s">'&lt;DEBUG&gt;SET_MODE:END'</span>
 
-
-    
-    
-
-    
-    
-
-
-    
-    <section>
-    <h2><span class="anchor" id="src"></span>Source Code</h2>
-    <div class="highlight"><pre><span></span><span class="k">elemental impure subroutine </span><span class="n">set_mode</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">mode</span><span class="p">)</span><span class="w"></span>
-<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span><span class="w"></span>
-<span class="kt">logical</span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mode</span><span class="w"></span>
-<span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">local_mode</span><span class="w"></span>
-
-<span class="w">   </span><span class="k">if</span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">mode</span><span class="p">))</span><span class="k">then</span>
-<span class="k">      </span><span class="n">local_mode</span><span class="o">=</span><span class="n">mode</span><span class="w"></span>
-<span class="w">   </span><span class="k">else</span>
-<span class="k">      </span><span class="n">local_mode</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
-<span class="w">   </span><span class="k">endif</span>
-
-<span class="k">   select case</span><span class="p">(</span><span class="n">lower</span><span class="p">(</span><span class="n">key</span><span class="p">))</span><span class="w"></span>
-<span class="w">   </span><span class="k">case</span><span class="p">(</span><span class="s1">&#39;response_file&#39;</span><span class="p">,</span><span class="s1">&#39;response file&#39;</span><span class="p">);</span><span class="w"> </span><span class="n">CLI_RESPONSE_FILE</span><span class="o">=</span><span class="n">local_mode</span><span class="w"></span>
-<span class="w">   </span><span class="k">case</span><span class="p">(</span><span class="s1">&#39;debug&#39;</span><span class="p">);</span><span class="w">                         </span><span class="n">G_DEBUG</span><span class="o">=</span><span class="n">local_mode</span><span class="w"></span>
-<span class="w">   </span><span class="k">case</span><span class="p">(</span><span class="s1">&#39;ignorecase&#39;</span><span class="p">);</span><span class="w">                    </span><span class="n">G_IGNORECASE</span><span class="o">=</span><span class="n">local_mode</span><span class="w"></span>
-<span class="w">   </span><span class="k">case</span><span class="p">(</span><span class="s1">&#39;underdash&#39;</span><span class="p">);</span><span class="w">                     </span><span class="n">G_UNDERDASH</span><span class="o">=</span><span class="n">local_mode</span><span class="w"></span>
-<span class="w">   </span><span class="k">case</span><span class="p">(</span><span class="s1">&#39;noseparator&#39;</span><span class="p">);</span><span class="w">                   </span><span class="n">G_NOSEPARATOR</span><span class="o">=</span><span class="n">local_mode</span><span class="w"></span>
-<span class="w">   </span><span class="k">case</span><span class="p">(</span><span class="s1">&#39;strict&#39;</span><span class="p">);</span><span class="w">                        </span><span class="n">G_STRICT</span><span class="o">=</span><span class="n">local_mode</span><span class="w"></span>
-<span class="w">   </span><span class="k">case</span><span class="p">(</span><span class="s1">&#39;lastonly&#39;</span><span class="p">);</span><span class="w">                      </span><span class="n">G_APPEND</span><span class="o">=</span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="n">local_mode</span><span class="w"></span>
-<span class="w">   </span><span class="k">case </span><span class="n">default</span><span class="w"></span>
-<span class="w">      </span><span class="k">call </span><span class="n">journal</span><span class="p">(</span><span class="s1">&#39;*set_mode* unknown key name &#39;</span><span class="p">,</span><span class="n">key</span><span class="p">)</span><span class="w"></span>
-<span class="w">   </span><span class="k">end select</span>
-
-<span class="k">   if</span><span class="p">(</span><span class="n">G_DEBUG</span><span class="p">)</span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">gen</span><span class="p">)</span><span class="s1">&#39;&lt;DEBUG&gt;EXPAND_RESPONSE:END&#39;</span><span class="w"></span>
-
-<span class="k">end subroutine </span><span class="n">set_mode</span><span class="w"></span>
-</pre></div>
-
-    </section>
-    <br>
-    
-    </div>
-  </div>
-
-    <hr>    
-    </div> <!-- /container -->
-    <footer>
-      <div class="container">
-      <div class="row">
-        <div class="col-xs-6 col-md-6"><p>M_CLI2 was developed by John S. Urban<br>&copy; 2023 
-</p>
-        </div>
-        <div class="col-xs-6 col-md-6">
-          <p class="text-right">
-            Documentation generated by 
-            <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2023-02-10 18:53            </p>
-        </div>
-      </div>
-      <br>
-      </div> <!-- /container -->    
-    </footer>
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-<!--
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
--->
-    <script src="../js/bootstrap.min.js"></script>
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <script src="../js/ie10-viewport-bug-workaround.js"></script>
-
-    <!-- MathJax JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script type="text/x-mathjax-config">
-      MathJax.Hub.Config({
-        TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'AMS' } },
-        jax: ['input/TeX','input/MathML','output/HTML-CSS'],
-        extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']
-      });
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    
-    <script src="../tipuesearch/tipuesearch_content.js"></script>
-    <script src="../tipuesearch/tipuesearch_set.js"></script>
-    <script src="../tipuesearch/tipuesearch.js"></script>
-    
-  </body>
+<span class="k">end</span> <span class="k">subroutine</span> set_mode</code></pre></details>
+<h2 id="graphs">Graphs</h2>
+<h3>Called by</h3>
+<div class="graph"><svg width="420pt" height="430pt"
+ viewBox="0 0 420 430" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 425.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/set_mode.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-221.6" width="71.5" height="21.6"/><text x="35.7" y="-206.1">set_mode</text></a><a href="../program/demo1.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="136" y="-421.6" width="54.1" height="21.6"/><text x="163.1" y="-406.1">demo1</text></a><path d="M135.7,-406C125.8,-403 115.1,-398.3 107.5,-390.8 61.4,-345.8 44.7,-267.2 39.2,-230.6"/><polygon fill="#8a93a5" points="41.6,-230.4 38.2,-223.8 36.8,-231"/><a href="../program/demo12.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="132.4" y="-381.6" width="61.4" height="21.6"/><text x="163.1" y="-366.1">demo12</text></a><path d="M132.1,-364.3C123.4,-361.3 114.4,-357 107.5,-350.8 70.3,-317.7 50.1,-260.4 41.6,-230.4"/><polygon fill="#8a93a5" points="44.1,-230 39.9,-223.8 39.3,-231.2"/><a href="../program/demo13.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="132.4" y="-341.6" width="61.4" height="21.6"/><text x="163.1" y="-326.1">demo13</text></a><path d="M132.1,-323.4C123.6,-320.4 114.7,-316.3 107.5,-310.8 78.9,-288.9 57.2,-252.3 45.8,-229.9"/><polygon fill="#8a93a5" points="48,-229 42.7,-223.8 43.6,-231.1"/><a href="../program/demo15.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="132.4" y="-301.6" width="61.4" height="21.6"/><text x="163.1" y="-286.1">demo15</text></a><path d="M132.1,-281.9C123.8,-278.9 115.1,-275.2 107.5,-270.8 87.2,-259 67.1,-241.2 53.5,-228"/><polygon fill="#8a93a5" points="55.6,-226.6 48.9,-223.4 52.1,-230.1"/><a href="../program/demo18.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="132.4" y="-261.6" width="61.4" height="21.6"/><text x="163.1" y="-246.1">demo18</text></a><path d="M132.1,-241.2C116.5,-236.2 97.2,-230.1 80,-224.6"/><polygon fill="#8a93a5" points="81.2,-222.4 73.8,-222.6 79.7,-227.1"/><a href="../proc/parse~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="136.1" y="-221.6" width="54" height="21.6"/><text x="163.1" y="-206.1">parse</text></a><path d="M135.8,-210.8C119.8,-210.8 98.8,-210.8 80.3,-210.8"/><polygon fill="#8a93a5" points="80.5,-208.4 73.5,-210.8 80.5,-213.3"/><a href="../program/demo_set_mode.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="107.5" y="-181.6" width="111.2" height="21.6"/><text x="163.1" y="-166.1">demo_set_mode</text></a><path d="M126.9,-182C112.3,-186.7 95.3,-192.1 80,-197"/><polygon fill="#8a93a5" points="79.5,-194.6 73.6,-199 81,-199.2"/><a href="../program/demo18~2.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="132.4" y="-141.6" width="61.4" height="21.6"/><text x="163.1" y="-126.1">demo18</text></a><path d="M132.1,-139.7C123.8,-142.7 115.1,-146.4 107.5,-150.8 87.2,-162.6 67.1,-180.4 53.5,-193.6"/><polygon fill="#8a93a5" points="52.1,-191.5 48.9,-198.2 55.6,-195"/><a href="../program/test_ignorecase.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="110" y="-101.6" width="106.2" height="21.6"/><text x="163.1" y="-86.1">test_ignorecase</text></a><path d="M122.4,-102.1C117.1,-104.5 112,-107.4 107.5,-110.8 78.9,-132.7 57.2,-169.3 45.8,-191.7"/><polygon fill="#8a93a5" points="43.6,-190.5 42.7,-197.8 48,-192.6"/><a href="../program/test_lastonly.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="119.8" y="-61.6" width="86.7" height="21.6"/><text x="163.1" y="-46.1">test_lastonly</text></a><path d="M120.8,-62C116,-64.4 111.4,-67.3 107.5,-70.8 70.3,-103.9 50.1,-161.2 41.6,-191.2"/><polygon fill="#8a93a5" points="39.3,-190.4 39.9,-197.8 44.1,-191.6"/><a href="../program/test_strict.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="128.1" y="-21.6" width="70" height="21.6"/><text x="163.1" y="-6.1">test_strict</text></a><path d="M127.8,-18.4C120.4,-21.3 113.1,-25.3 107.5,-30.8 61.4,-75.8 44.7,-154.4 39.2,-191"/><polygon fill="#8a93a5" points="36.8,-190.6 38.2,-197.8 41.6,-191.2"/><a href="../program/demo_get_subcommand.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="254.7" y="-221.6" width="157.5" height="21.6"/><text x="333.5" y="-206.1">demo_get_subcommand</text></a><path d="M254.7,-210.8C235,-210.8 214.9,-210.8 198.6,-210.8"/><polygon fill="#8a93a5" points="199,-208.4 192,-210.8 199,-213.3"/></g>
+</svg>
+</div>
+<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
 </html>

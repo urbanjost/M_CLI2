@@ -13,6 +13,7 @@ logical                        :: l,  lupper
    print *,'demo1: using the convenience functions'
 
    call set_mode('response_file')
+   call set_mode('env_fallback')
 !! SET ALL ARGUMENTS TO DEFAULTS WITH SHORT NAMES FOR LONG NAMES AND THEN ADD COMMAND LINE VALUES
    call set_args('-x 1.1 -y 2e3 -z -3.9 --point:p -1,-2,-3 --title:T "my title" --anytitle:a "my title" -l F -L F')
 
