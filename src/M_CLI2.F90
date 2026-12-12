@@ -4,6 +4,7 @@
 !VERSION 3.1 2020-11-15  LONG:SHORT:: syntax
 !VERSION 3.2 2023-02-05  set_mode()
 !VERSION 3.3 2024-08-18  autoresponse
+!VERSION 3.4 2026-11-29  env_fallback
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
@@ -232,6 +233,8 @@ public                              :: print_dictionary
 
 public                              :: dget, iget, lget, rget, sget, cget
 public                              :: dgets, igets, lgets, rgets, sgets, cgets
+
+public                              :: set_menu, menu_interface ! so user programs can register their TUI callback.
 
 type option
    character(:),allocatable :: shortname
@@ -549,8 +552,8 @@ end subroutine edit_dictionary
 !!      implicit none
 !!      integer                      :: i
 !!      character(len=:),allocatable :: version_text(:), help_text(:)
-!!      real               :: x, y, z
-!!      character(len=*),parameter :: cmd='-x 1 -y 2 -z 3'
+!!      real                         :: x, y, z
+!!      character(len=*),parameter   :: cmd='-x 1 -y 2 -z 3'
 !!         version_text=[character(len=80) :: "version: 1.0","author: me"]
 !!         help_text=[character(len=80) :: &
 !!                 & "wish I put instructions","here","I suppose?"]
@@ -786,7 +789,7 @@ end subroutine check_commandline
 !!      (which often differ between various command-line parsers and are
 !!      subject to change):
 !!
-!!      o By defaul tvalues for duplicate keywords are appended together
+!!      o By defaul values for duplicate keywords are appended together
 !!        with a space separator.
 !!
 !!      o shuffling is not supported. Values immediately follow their
@@ -1026,9 +1029,9 @@ end subroutine check_commandline
 !!    program testit
 !!    use M_CLI2, only : set_args, rget, sget, lget, set_mode
 !!    implicit none
-!!       real :: x,y                           ; namelist/args/ x,y
+!!       real                         :: x,y   ; namelist/args/ x,y
 !!       character(len=:),allocatable :: title ; namelist/args/ title
-!!       logical :: big                        ; namelist/args/ big
+!!       logical                      :: big   ; namelist/args/ big
 !!       call set_mode('response_file')
 !!       call set_args('-x 10.0 -y 20.0 --title "my title" --big F')
 !!       x=rget('x')
@@ -1149,14 +1152,14 @@ end subroutine check_commandline
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
-subroutine set_args(prototype,help_text,version_text,string,prefix,ierr,errmsg)
+subroutine set_args(prototype,help_text,version_text,cmd,prefix,ierr,errmsg)
 
 ! ident_1="@(#) M_CLI2 set_args(3) parse prototype string"
 
 character(len=*),intent(in)                       :: prototype
 character(len=*),intent(in),optional              :: help_text(:)
 character(len=*),intent(in),optional              :: version_text(:)
-character(len=*),intent(in),optional              :: string
+character(len=*),intent(in),optional              :: cmd
 character(len=*),intent(in),optional              :: prefix
 integer,intent(out),optional                      :: ierr
 character(len=:),intent(out),allocatable,optional :: errmsg
@@ -1203,7 +1206,7 @@ character(len=:),allocatable                      :: debug_mode
 
    call wipe_dictionary()
    hold='--version F --usage F --edit F --help F --version F '//adjustl(prototype)
-   call prototype_and_cmd_args_to_nlist(hold,string)
+   call prototype_and_cmd_args_to_nlist(hold,cmd)
    if(allocated(G_RESPONSE_IGNORED))then
       if(G_DEBUG)write(*,gen)'<DEBUG>SET_ARGS:G_RESPONSE_IGNORED:',G_RESPONSE_IGNORED
       !if(size(unnamed) /= 0)write(*,*)'LOGIC ERROR'
@@ -1432,7 +1435,7 @@ end subroutine move_from_end
 !===================================================================================================================================
 function change_leading_underscore_to_prefix(string) result(newstring)
 ! CAUSES FILENAMES STaRTING WITH _ TO bE TREATED AS REQUESTS FOR RESPONSE FILES. TURN IT OFF; maybe make optional
-character(len=*) :: string
+character(len=*)             :: string
 character(len=:),allocatable :: newstring
 ! @ is treated as a special character in powershell so allow the underscore to be a prefix
 !x!   if(string == '')then
@@ -1456,8 +1459,8 @@ end function change_leading_underscore_to_prefix
 !!
 !!     subroutine set_usage(keyword,description)
 !!
-!!      character(len=*),intent(in)     ::  keyword
-!!      character(len=*),intent(in)     ::  description
+!!      character(len=*),intent(in) ::  keyword
+!!      character(len=*),intent(in) ::  description
 !!
 !!### DESCRIPTION
 !!
@@ -1515,8 +1518,8 @@ end subroutine set_usage
 !!
 !!     recursive subroutine prototype_to_dictionary(string,pass)
 !!
-!!      character(len=*),intent(in)     ::  string
-!!      integer,intent(in)              ::  pass
+!!      character(len=*),intent(in) ::  string
+!!      integer,intent(in)          ::  pass
 !!
 !!### DESCRIPTION
 !!      given a string of form
@@ -1686,6 +1689,7 @@ integer                       :: longest
 
       else       ! currnt is not one of the special characters
          ! the space after a keyword before the value
+         if(currnt == "=" .and. itype  ==  KEYW)currnt=' ' ! allow for -keyword=value not just -keyword value
          if(currnt == " " .and. itype  ==  KEYW)then
             ! switch from building a keyword string to building a value string
             itype=VAL
@@ -1747,7 +1751,7 @@ end subroutine prototype_to_dictionary
 !!    elemental impure function specified(name)
 !!
 !!     character(len=*),intent(in) :: name
-!!     logical :: specified
+!!     logical                     :: specified
 !!
 !!### DESCRIPTION
 !!
@@ -1784,12 +1788,12 @@ end subroutine prototype_to_dictionary
 !!    implicit none
 !!
 !!    ! Define args
-!!    integer,allocatable  :: ints(:)
-!!    real,allocatable     :: floats(:)
-!!    logical              :: flag
+!!    integer,allocatable          :: ints(:)
+!!    real,allocatable             :: floats(:)
+!!    logical                      :: flag
 !!    character(len=:),allocatable :: color
 !!    character(len=:),allocatable :: list(:)
-!!    integer :: i
+!!    integer                      :: i
 !!
 !!     call set_args('&
 !!        & --color:c "red"       &
@@ -2255,7 +2259,7 @@ logical                      :: hold
 end subroutine expand_response
 !===================================================================================================================================
 subroutine get_prototype(name,prototype) ! process @name abbreviations
-character(len=*),intent(in) :: name
+character(len=*),intent(in)              :: name
 character(len=:),allocatable,intent(out) :: prototype
 character(len=:),allocatable             :: filename
 character(len=:),allocatable             :: os
@@ -2911,11 +2915,11 @@ function get_next_argument()
 !
 ! get next argument from command line into allocated variable current_argument
 !
-logical,save :: hadequal=.false.
+logical,save                      :: hadequal=.false.
 character(len=:),allocatable,save :: right_hand_side
-logical :: get_next_argument
-integer :: iright
-integer :: iequal
+logical                           :: get_next_argument
+integer                           :: iright
+integer                           :: iequal
 
    if(hadequal)then  ! use left-over value from previous -NAME=VALUE syntax
       current_argument=right_hand_side
@@ -3044,7 +3048,7 @@ end subroutine cmd_args_to_dictionary
 subroutine print_dictionary(header,stop)
 character(len=*),intent(in),optional :: header
 logical,intent(in),optional          :: stop
-integer          :: i
+integer                              :: i
    if(G_QUIET)return
    if(present(header))then
       if(header /= '')then
@@ -3127,13 +3131,13 @@ end subroutine specify_by_env
 !!
 !!     subroutine get_args(name,value,delimiters)
 !!
-!!      character(len=*),intent(in) :: name
+!!      character(len=*),intent(in)           :: name
 !!
 !!      type(${TYPE}),allocatable,intent(out) :: value(:)
 !!      ! or
 !!      type(${TYPE}),allocatable,intent(out) :: value
 !!
-!!      character(len=*),intent(in),optional :: delimiters
+!!      character(len=*),intent(in),optional  :: delimiters
 !!
 !!      where ${TYPE} may be from the set
 !!              {real,doubleprecision,integer,logical,complex,character(len=:)}
@@ -3241,8 +3245,8 @@ end subroutine specify_by_env
 !!
 !!    subroutine get_args_fixed_length(name,value)
 !!
-!!     character(len=*),intent(in)  :: name
-!!     character(len=:),allocatable :: value
+!!     character(len=*),intent(in)          :: name
+!!     character(len=:),allocatable         :: value
 !!     character(len=*),intent(in),optional :: delimiters
 !!
 !!### DESCRIPTION
@@ -3296,12 +3300,12 @@ end subroutine specify_by_env
 !!
 !!    subroutine get_args_fixed_size(name,value)
 !!
-!!     character(len=*),intent(in) :: name
+!!     character(len=*),intent(in)                    :: name
 !!     [real|doubleprecision|integer|logical|complex] :: value(NNN)
 !!        or
-!!     character(len=MMM) :: value(NNN)
+!!     character(len=MMM)                             :: value(NNN)
 !!
-!!     character(len=*),intent(in),optional :: delimiters
+!!     character(len=*),intent(in),optional           :: delimiters
 !!
 !!### DESCRIPTION
 !!
@@ -3392,14 +3396,14 @@ subroutine get_anyarray_l(keyword,larray,delimiters)
 
 ! ident_5="@(#) M_CLI2 get_anyarray_l(3) given keyword fetch logical array from string in dictionary(F on err)"
 
-character(len=*),intent(in)  :: keyword                    ! the dictionary keyword (in form VERB_KEYWORD) to retrieve
-logical,allocatable          :: larray(:)                  ! convert value to an array
-character(len=*),intent(in),optional   :: delimiters
-character(len=:),allocatable :: carray(:)                  ! convert value to an array
-character(len=:),allocatable :: val
-integer                      :: i
-integer                      :: place
-integer                      :: iichar                     ! point to first character of word unless first character is "."
+character(len=*),intent(in)          :: keyword            ! the dictionary keyword (in form VERB_KEYWORD) to retrieve
+logical,allocatable                  :: larray(:)          ! convert value to an array
+character(len=*),intent(in),optional :: delimiters
+character(len=:),allocatable         :: carray(:)          ! convert value to an array
+character(len=:),allocatable         :: val
+integer                              :: i
+integer                              :: place
+integer                              :: iichar             ! point to first character of word unless first character is "."
    call locate_key(keyword,place)                          ! find where string is or should be
    if(place > 0)then                                       ! if string was found
       val=trim(values(place))
@@ -3535,7 +3539,7 @@ character(len=:),allocatable         :: val
       call journal('*get_anyarray_c* unknown keyword '//keyword)
       call mystop(12,'*get_anyarray_c* unknown keyword '//keyword)
       if(allocated(strings))deallocate(strings)
-      allocate(character(len=0)::strings(0))
+      allocate(character(len=0) :: strings(0))
    endif
 end subroutine get_anyarray_c
 !===================================================================================================================================
@@ -3757,9 +3761,9 @@ subroutine get_scalar_anylength_c(keyword,string)
 ! ident_10="@(#) M_CLI2 get_scalar_anylength_c(3) Fetch string value for specified KEYWORD from the lang. dictionary"
 
 ! This routine trusts that the desired keyword exists. A blank is returned if the keyword is not in the dictionary
-character(len=*),intent(in)   :: keyword              ! name to look up in dictionary
-character(len=:),allocatable,intent(out)  :: string
-integer                       :: place
+character(len=*),intent(in)              :: keyword    ! name to look up in dictionary
+character(len=:),allocatable,intent(out) :: string
+integer                                  :: place
    call locate_key(keyword, place)                     ! find where string is or should be
    if (place > 0) then                                 ! if index is valid return string
       string = unquote(trim(values(place)) )
