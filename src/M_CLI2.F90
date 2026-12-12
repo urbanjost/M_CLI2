@@ -530,6 +530,11 @@ end subroutine edit_dictionary
 !!                   not supplied, the command line initialized string will be
 !!                   shown when --help is used on the commandline.
 !!
+!!                   To support special processing of the help text by external
+!!                   routines if the first line in the help text begins with
+!!                   ".help" all lines beginning with ".help" will be ignored
+!!                   when outputting the help text.
+!!
 !!     VERSION_TEXT  if present, will be displayed if program is called with
 !!                   --version switch, and then the program will terminate.
 !!
@@ -576,6 +581,7 @@ character(len=:),allocatable         :: line
 integer                              :: i
 integer                              :: istart
 integer                              :: iback
+logical                              :: help_directives
    if(get('edit') == 'T')then
       call edit_dictionary(keywords,values,help_text)
    endif
@@ -586,7 +592,13 @@ integer                              :: iback
    endif
    if(present(help_text))then
       if(get('help') == 'T')then
+         ! check if first line starts with ".help"
+         help_directives=.false.
+         do i=1,min(1,size(help_text))
+            if(index(help_text(i),'.help').eq.1)help_directives=.true.
+         enddo
          do i=1,size(help_text)
+            if(help_directives .and. index(help_text(i),'.help').eq.1)cycle
             call journal(help_text(i))
          enddo
          call mystop(1,'displayed help text')
