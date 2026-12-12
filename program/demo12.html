@@ -1,66 +1,423 @@
+<!-- -*- mode: jinja2 -*- -->
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>demo12 &ndash; M_CLI2</title>
-<meta name="author" content="John S. Urban">
-<link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../css/fdoc.css">
-<script src="../js/fdoc.js"></script>
-</head>
-<body>
-<header class="top">
-<a class="brand" href="../index.html">M_CLI2</a>
-<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a class="here" href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
-<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
-<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
-</header>
-<div class="layout">
-<aside class="side">
-<h4>Variables</h4><ul><li><a href="#variable-help_text"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>help_text</a></li><li><a href="#variable-x"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>x</a></li><li><a href="#variable-y"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>y</a></li><li><a href="#variable-z"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>z</a></li></ul>
-<h4>Subroutines</h4><ul><li><a href="../proc/setup.html"><span class="ico ico-s" title="subroutine" aria-hidden="true">S</span>setup</a></li></ul>
-<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><ul><li><a href="../program/basic.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>basic</a></li><li><a href="../program/demo1.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo1</a></li><li><a href="../program/demo11.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo11</a></li><li><a href="../program/demo12.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo12</a></li><li><a href="../program/demo13.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo13</a></li><li><a href="../program/demo14.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo14</a></li><li><a href="../program/demo15.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo15</a></li><li><a href="../program/demo16.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo16</a></li><li><a href="../program/demo18.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo18</a></li><li><a href="../program/demo18~2.html"><span class="ico ico-p" title="program" aria-hidden="true">P</span>demo18</a></li><li><a class="more" href="../lists/programs.html">All 31&hellip;</a></li></ul>
-<h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
-<main><div class="inner">
-<div class="crumbs"><a href="../sourcefile/demo12.f90.html">demo12.f90</a></div>
-<h1><span class="kind">program</span>demo12</h1>
-<div class="doc">
-<p>(#): using the convenience functions</p>
-</div>
-<h2 id="uses">Uses</h2>
-<ul class="chips"><li><a href="../module/m_cli2.html">m_cli2</a></li></ul>
-<h2 id="calls">Calls</h2>
-<ul class="chips"><li><a href="../proc/setup.html">setup</a></li><li><a href="../proc/set_mode.html">set_mode</a></li><li><a href="../proc/set_args.html">set_args</a></li><li><a href="../proc/rget.html">rget</a></li></ul>
-<h2 id="graphs">Graphs</h2>
-<h3>Calls</h3>
-<div class="graph"><svg width="315pt" height="150pt"
- viewBox="0 0 315 150" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 145.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../program/demo12.html" fill="white" stroke="none"><rect fill="#a61e69" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-81.6" width="61.4" height="21.6"/><text x="30.7" y="-66.1">demo12</text></a><a href="../proc/setup.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="106.1" y="-141.6" width="54" height="21.6"/><text x="133.1" y="-126.1">setup</text></a><path d="M50.6,-82.5C63.7,-90.5 81.5,-101.4 97.4,-110.8 100,-112.3 102.7,-113.9 105.4,-115.5"/><polygon fill="#8a93a5" points="104,-117.5 111.3,-118.9 106.5,-113.3"/><a href="../proc/set_mode.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="97.4" y="-101.6" width="71.5" height="21.6"/><text x="133.1" y="-86.1">set_mode</text></a><path d="M62.4,-76.9C70.8,-78.6 80,-80.4 89,-82.2"/><polygon fill="#8a93a5" points="88.2,-84.6 95.6,-83.5 89.2,-79.8"/><a href="../proc/set_args.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="101" y="-61.6" width="64.3" height="21.6"/><text x="133.1" y="-46.1">set_args</text></a><path d="M62.4,-64.7C71.8,-62.8 82.4,-60.7 92.4,-58.7"/><polygon fill="#8a93a5" points="92.7,-61.1 99.1,-57.4 91.8,-56.3"/><a href="../proc/rget.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="106.1" y="-21.6" width="54" height="21.6"/><text x="133.1" y="-6.1">rget</text></a><path d="M50.6,-59.1C63.7,-51.1 81.5,-40.2 97.4,-30.8 100,-29.3 102.7,-27.7 105.4,-26.1"/><polygon fill="#8a93a5" points="106.5,-28.3 111.3,-22.7 104,-24.1"/><a href="../proc/print_dictionary.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="204.9" y="-61.6" width="102.6" height="21.6"/><text x="256.1" y="-46.1">print_dictionary</text></a><path d="M165.6,-50.8C175,-50.8 185.6,-50.8 196.2,-50.8"/><polygon fill="#8a93a5" points="196.1,-53.3 203.1,-50.8 196.1,-48.4"/><a href="../interface/get_args.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="223.7" y="-21.6" width="65" height="21.6"/><text x="256.1" y="-6.1">get_args</text></a><path d="M160.4,-10.8C176.4,-10.8 197.2,-10.8 215.3,-10.8"/><polygon fill="#8a93a5" points="214.8,-13.3 221.8,-10.8 214.8,-8.4"/></g>
-</svg>
-</div>
-<h3>Uses</h3>
-<div class="graph"><svg width="305pt" height="30pt"
- viewBox="0 0 305 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../program/demo12.html" fill="white" stroke="none"><rect fill="#a61e69" stroke="#f0a868" stroke-width="2" rx="7.2" x="235.9" y="-21.6" width="61.4" height="21.6"/><text x="266.6" y="-6.1">demo12</text></a><a href="../module/m_cli2.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="140" y="-21.6" width="59.9" height="21.6"/><text x="170" y="-6.1">M_CLI2</text></a><path d="M235.1,-10.8C226.7,-10.8 217.5,-10.8 208.7,-10.8"/><polygon fill="#8a93a5" points="208.9,-8.4 201.9,-10.8 208.9,-13.3"/><a href="http://fortranwiki.org/fortran/show/iso_fortran_env" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="0" y="-21.6" width="104" height="21.6"/><text x="52" y="-6.1">iso_fortran_env</text></a><path d="M139.7,-10.8C131.4,-10.8 122,-10.8 112.6,-10.8"/><polygon fill="#8a93a5" points="112.9,-8.4 105.9,-10.8 112.9,-13.3"/></g>
-</svg>
-</div>
-<h2 id="variables">Variables</h2>
-<table class="arguments">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Description</th></tr></thead>
-<tbody>
-<tr id="variable-help_text"><td class="name">help_text</td><td class="type">character(len=:)</td><td class="attributes"><span class="attr attr-allocatable">allocatable</span><span class="attr attr-dimension">dimension(:)</span></td><td></td></tr>
-<tr id="variable-x"><td class="name">x</td><td class="type">real</td><td class="attributes"></td><td></td></tr>
-<tr id="variable-y"><td class="name">y</td><td class="type">real</td><td class="attributes"></td><td></td></tr>
-<tr id="variable-z"><td class="name">z</td><td class="type">real</td><td class="attributes"></td><td></td></tr>
-</tbody>
-</table>
-<h2 id="subroutines">Subroutines</h2>
-<div class="item" id="proc-setup"><h3><a href="../proc/setup.html">setup</a></h3>
-<div class="sig"><span class="k">subroutine</span> setup()</div>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="command line parsing">
+    <meta name="author" content="John S. Urban" >
+    <link rel="icon" href="../favicon.png">
 
-</div>
-<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
-</div>
-</main>
-</div>
-</body>
+    <title>demo12 &ndash; M_CLI2</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">M_CLI2 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/namelists.html">Namelists</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>demo12      <small>Program</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 2.0% of total for programs.">18 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/demo12.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/demo12.f90.html'>demo12.f90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">demo12</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../program/demo12.html#variable-help_text~3">help_text</a>
+            <a class="list-group-item" href="../program/demo12.html#variable-x~6">x</a>
+            <a class="list-group-item" href="../program/demo12.html#variable-y~6">y</a>
+            <a class="list-group-item" href="../program/demo12.html#variable-z~3">z</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#subs-0"
+         aria-expanded="false" aria-controls="subs-0">
+         <h4 class="card-header bg-primary text-white">Subroutines</h4>
+      </a>
+      <div id="subs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../program/demo12.html#proc-setup">setup</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../program/demo12.html#src">demo12</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/m_cli2.html'>M_CLI2</a></li>
+              </ul>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+    <p>@(#) using the convenience functions
+ENABLE USING RESPONSE FILES
+USE THE VALUES IN YOUR PROGRAM.</p>
+<br>
+
+    <section>
+    <h2>Variables</h2>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-help_text~3"></span>
+              character(len=:),
+            </td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>help_text</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~6"></span>
+              real
+            </td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-y~6"></span>
+              real
+            </td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>y</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-z~3"></span>
+              real
+            </td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>z</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    </section>
+    <br>
+    
+    
+    
+
+    
+
+
+    <section>
+    <h2>Subroutines</h2>
+      <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-setup"></span> <h3> subroutine <a href='../proc/setup.html'>setup</a>()  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+    <em>None</em>
+
+    </div>
+  </div>
+
+    </section>    
+    
+
+    <section>
+    <h2 id="src">Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">program </span><span class="n">demo12</span>
+<span class="c">!!  @(#) using the convenience functions</span>
+<span class="k">use </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">set_args</span><span class="p">,</span><span class="w"> </span><span class="n">set_mode</span><span class="p">,</span><span class="w"> </span><span class="n">rget</span>
+<span class="k">implicit none</span>
+<span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w">  </span><span class="n">y</span><span class="p">,</span><span class="w">  </span><span class="n">z</span>
+<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">help_text</span><span class="p">(:)</span>
+
+<span class="w">   </span><span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="s1">'demo12: using the convenience functions'</span>
+
+<span class="c">!! ENABLE USING RESPONSE FILES</span>
+<span class="w">   </span><span class="k">call </span><span class="n">setup</span><span class="p">()</span><span class="w"> </span><span class="c">! define help_text</span>
+<span class="w">   </span><span class="k">call </span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'response file'</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">call </span><span class="n">set_args</span><span class="p">(</span><span class="s1">'-x 1.1 -y 2e3 -z -3.9 '</span><span class="p">,</span><span class="n">help_text</span><span class="p">)</span>
+<span class="w">   </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rget</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="w">   </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rget</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="w">   </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rget</span><span class="p">(</span><span class="s1">'z'</span><span class="p">)</span>
+<span class="c">!! USE THE VALUES IN YOUR PROGRAM.</span>
+<span class="w">   </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="s1">'(*(g0:,1x))'</span><span class="p">)</span><span class="s1">'x='</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s1">'y='</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="s1">'z='</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="s1">'SUM='</span><span class="p">,</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="o">+</span><span class="n">z</span>
+
+<span class="k">contains</span>
+
+<span class="k">subroutine </span><span class="n">setup</span><span class="p">()</span>
+<span class="n">help_text</span><span class="o">=</span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   Four score and seven years ago our fathers brought forth on this      "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   continent,                                                            "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   a new nation,                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   conceived in Liberty,                                                 "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   and dedicated to the proposition that all men are created equal.      "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   Now we are engaged in a great civil war,                              "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   testing whether that nation,                                          "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   or any nation so conceived and so dedicated,                          "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   can long endure.                                                      "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   We are met on a great battle-field of that war.                       "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   We have come to dedicate a portion of that field,                     "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   as a final resting place for those who here gave their lives that     "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   that nation might live.                                               "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   It is altogether fitting and proper that we should do this.           "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   But, in a larger sense,                                               "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"     - we can not dedicate                                               "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"     - we can not consecrate                                             "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"     - we can not hallow                                                 "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   this ground.                                                          "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   The brave men,                                                        "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   living and dead,                                                      "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   who struggled here,                                                   "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   have consecrated it,                                                  "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   far above our poor power to add or detract.                           "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   The world will little note,                                           "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   nor long remember what we say here,                                   "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   but it can never forget what they did here.                           "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   It is for us the living,                                              "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   rather,                                                               "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   to be dedicated here to the unfinished work which they who fought     "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   here have thus far so nobly advanced.                                 "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   It is rather for us to be here dedicated to the great task remaining  "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"   before us                                                             "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"                                                                         "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"     - that from these honored dead we take increased devotion to that   "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"       cause for which they gave the last full measure of devotion       "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"     - that we here highly resolve that these dead shall not have died   "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"       in vain                                                           "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"     - that this nation, under God, shall have a new birth of freedom    "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"     - and that government of the people, by the people, for the people, "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">"       shall not perish from the earth.                                  "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="s2">""</span><span class="p">]</span><span class="w"> </span>
+<span class="k">end subroutine </span><span class="n">setup</span>
+
+<span class="k">end program </span><span class="n">demo12</span>
+</pre></div>
+
+    </section>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              M_CLI2
+ was developed by John S. Urban<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-12-12 02:43 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
 </html>

@@ -1,127 +1,386 @@
+<!-- -*- mode: jinja2 -*- -->
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>parse &ndash; M_CLI2</title>
-<meta name="author" content="John S. Urban">
-<link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../css/fdoc.css">
-<script src="../js/fdoc.js"></script>
-</head>
-<body>
-<header class="top">
-<a class="brand" href="../index.html">M_CLI2</a>
-<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/types.html">Derived Types</a><a href="../lists/programs.html">Programs</a><a href="../lists/namelists.html">Namelists</a></nav>
-<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
-<button class="theme" title="Change theme" aria-label="Change theme">&#9680;</button>
-</header>
-<div class="layout">
-<aside class="side">
-<h4>Variables</h4><ul><li><a href="#variable-cmd"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>cmd</a></li><li><a href="#variable-help_text"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>help_text</a></li><li><a href="#variable-version_text"><span class="ico ico-v" title="variable" aria-hidden="true">V</span>version_text</a></li></ul>
-<h4>On this page</h4><ul><li><a href="#uses">Uses</a></li><li><a href="#calls">Calls</a></li><li><a href="#source">Source</a></li></ul>
-<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul><li><a href="../proc/cget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>cget</a></li><li><a href="../interface/cgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>cgets</a></li><li><a href="../proc/dget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>dget</a></li><li><a href="../interface/dgets.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>dgets</a></li><li><a href="../interface/get_args.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args</a></li><li><a href="../interface/get_args_fixed_length.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_length</a></li><li><a href="../interface/get_args_fixed_size.html"><span class="ico ico-i" title="interface" aria-hidden="true">I</span>get_args_fixed_size</a></li><li><a href="../proc/get_env.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_env</a></li><li><a href="../proc/get_subcommand.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>get_subcommand</a></li><li><a href="../proc/iget.html"><span class="ico ico-f" title="function" aria-hidden="true">F</span>iget</a></li><li><a class="more" href="../lists/procedures.html">All 37&hellip;</a></li></ul>
-<h4><a href="../lists/types.html">Derived Types</a></h4><h4><a href="../lists/programs.html">Programs</a></h4><h4><a href="../lists/namelists.html">Namelists</a></h4></aside>
-<main><div class="inner">
-<div class="crumbs"><a href="../sourcefile/demo2.f90.html">demo2.f90</a> <span class="sep">&rsaquo;</span> <a href="../program/demo2.html">demo2</a></div>
-<h1><span class="kind">subroutine</span>parse</h1>
-<div class="sig"><span class="k">subroutine</span> parse()</div>
-<div class="doc">
-<p>PUT EVERYTHING TO DO WITH COMMAND PARSING HERE FOR CLARITY</p>
-</div>
-<h2 id="uses">Uses</h2>
-<ul class="chips"><li><a href="../module/m_cli2.html">m_cli2</a></li><li><a href="../module/m_cli2.html">m_cli2</a></li></ul>
-<h2 id="calls">Calls</h2>
-<ul class="chips"><li><a href="../proc/set_args.html">set_args</a></li><li><a href="../interface/get_args.html">get_args</a></li><li><a href="../interface/get_args_fixed_size.html">get_args_fixed_size</a></li><li><a href="../interface/get_args_fixed_length.html">get_args_fixed_length</a></li></ul>
-<h2 id="source">Source</h2>
-<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> parse()
-<span class="d">!! PUT EVERYTHING TO DO WITH COMMAND PARSING HERE FOR CLARITY</span>
-<span class="k">use</span> M_CLI2,  <span class="k">only</span> : set_args, get_args
-<span class="k">use</span> M_CLI2,  <span class="k">only</span> : get_args_fixed_size,get_args_fixed_length
-<span class="k">character</span>(<span class="k">len</span>=:),<span class="k">allocatable</span>  :: help_text(:), version_text(:)
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="command line parsing">
+    <meta name="author" content="John S. Urban" >
+    <link rel="icon" href="../favicon.png">
 
-<span class="d">!! DEFINE COMMAND PROTOTYPE</span>
-<span class="d">!!  o All parameters   must be listed with a default value</span>
-<span class="d">!!  o string values    must be double-quoted</span>
-<span class="d">!!  o numeric lists    must be comma-delimited. No spaces are allowed</span>
-<span class="d">!!  o long keynames    must be all lowercase</span>
+    <title>parse &ndash; M_CLI2</title>
 
-<span class="k">character</span>(<span class="k">len</span>=*),<span class="k">parameter</span> :: cmd=<span class="s">'&amp;
-   &amp; -x 1 -y 2 -z 3     &amp;
-   &amp; --point -1,-2,-3   &amp;
-   &amp; --title "my title" &amp;
-   &amp; -l F -L F          &amp;
-   &amp; '</span>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
 
-   help_text=[<span class="k">character</span>(<span class="k">len</span>=<span class="n">80</span>) :: &amp;
-      <span class="s">'NAME                                                    '</span>, &amp;
-      <span class="s">'   myprocedure(1) - make all things possible            '</span>, &amp;
-      <span class="s">'SYNOPSIS                                                '</span>, &amp;
-      <span class="s">'   function myprocedure(stuff)                          '</span>, &amp;
-      <span class="s">'   class(*) :: stuff                                    '</span>, &amp;
-      <span class="s">'DESCRIPTION                                             '</span>, &amp;
-      <span class="s">'   myprocedure(1) makes all things possible given STUFF '</span>, &amp;
-      <span class="s">'OPTIONS                                                 '</span>, &amp;
-      <span class="s">'   STUFF  things to do things to                        '</span>, &amp;
-      <span class="s">'RETURNS                                                 '</span>, &amp;
-      <span class="s">'   MYPROCEDURE  the answers you want                    '</span>, &amp;
-      <span class="s">'EXAMPLE                                                 '</span>, &amp;
-      <span class="s">''</span> ]
+  <body>
 
-   version_text=[<span class="k">character</span>(<span class="k">len</span>=<span class="n">80</span>) :: &amp;
-      <span class="s">'@(#)PROGRAM:     demo2            &gt;'</span>, &amp;
-      <span class="s">'@(#)DESCRIPTION: My demo program  &gt;'</span>, &amp;
-      <span class="s">'@(#)VERSION:     1.0 20200115     &gt;'</span>, &amp;
-      <span class="s">'@(#)AUTHOR:      me, myself, and I&gt;'</span>, &amp;
-      <span class="s">'@(#)LICENSE:     Public Domain    &gt;'</span>, &amp;
-      <span class="s">''</span> ]
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">M_CLI2 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
 
-   <span class="k">call</span> set_args(cmd, help_text, version_text)
-   <span class="k">call</span> get_args(<span class="s">'x'</span>,x)
-   <span class="k">call</span> get_args(<span class="s">'y'</span>,y)
-   <span class="k">call</span> get_args(<span class="s">'z'</span>,z)
-   <span class="k">call</span> get_args_fixed_size(<span class="s">'point'</span>,point)
-   <span class="k">call</span> get_args_fixed_length(<span class="s">'title'</span>,title)
-   <span class="k">call</span> get_args(<span class="s">'l'</span>,l)
-   <span class="k">call</span> get_args(<span class="s">'L'</span>,l_)
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/namelists.html">Namelists</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
 
-<span class="k">end</span> <span class="k">subroutine</span> parse</code></pre></details>
-<h2 id="graphs">Graphs</h2>
-<h3>Calls</h3>
-<div class="graph"><svg width="379pt" height="150pt"
- viewBox="0 0 379 150" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 145.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/parse.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-81.6" width="54" height="21.6"/><text x="27" y="-66.1">parse</text></a><a href="../proc/set_args.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="129" y="-141.6" width="64.3" height="21.6"/><text x="161.2" y="-126.1">set_args</text></a><path d="M43.1,-82.3C55.2,-91.2 73,-103.1 90,-110.8 99.7,-115.2 110.5,-118.8 120.7,-121.8"/><polygon fill="#8a93a5" points="119.9,-124.1 127.3,-123.6 121.2,-119.3"/><a href="../interface/get_args.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="128.7" y="-101.6" width="65" height="21.6"/><text x="161.2" y="-86.1">get_args</text></a><path d="M54.7,-74.8C73.5,-77.7 99,-81.5 120.1,-84.7"/><polygon fill="#8a93a5" points="119.6,-87.1 126.8,-85.8 120.3,-82.3"/><a href="../interface/get_args_fixed_size.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="96.2" y="-61.6" width="130" height="21.6"/><text x="161.2" y="-46.1">get_args_fixed_size</text></a><path d="M54.7,-66.8C64.4,-65.3 75.9,-63.6 87.6,-61.8"/><polygon fill="#8a93a5" points="87.7,-64.2 94.3,-60.8 87,-59.4"/><a href="../interface/get_args_fixed_length.html" fill="white" stroke="none"><rect fill="#6a4fb3" rx="7.2" x="90" y="-21.6" width="142.3" height="21.6"/><text x="161.2" y="-6.1">get_args_fixed_length</text></a><path d="M43.1,-59.3C55.2,-50.4 73,-38.5 90,-30.8 95,-28.6 100.2,-26.5 105.6,-24.6"/><polygon fill="#8a93a5" points="106.1,-27 112,-22.5 104.6,-22.4"/><a href="../proc/print_dictionary.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="268.3" y="-141.6" width="102.6" height="21.6"/><text x="319.6" y="-126.1">print_dictionary</text></a><path d="M193.4,-130.8C212.3,-130.8 237,-130.8 259.5,-130.8"/><polygon fill="#8a93a5" points="259.5,-133.3 266.5,-130.8 259.5,-128.4"/></g>
-</svg>
-</div>
-<h3>Called by</h3>
-<div class="graph"><svg width="152pt" height="30pt"
- viewBox="0 0 152 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/parse.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="54" height="21.6"/><text x="27" y="-6.1">parse</text></a><a href="../program/demo2.html" fill="white" stroke="none"><rect fill="#a61e69" rx="7.2" x="90" y="-21.6" width="54.1" height="21.6"/><text x="117.1" y="-6.1">demo2</text></a><path d="M89.6,-10.8C81.3,-10.8 71.9,-10.8 63,-10.8"/><polygon fill="#8a93a5" points="63.2,-8.4 56.2,-10.8 63.2,-13.3"/></g>
-</svg>
-</div>
-<h2 id="variables">Variables</h2>
-<table class="arguments">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr id="variable-cmd"><td class="name">cmd</td><td class="type">character(len=*)</td><td class="attributes"><span class="attr attr-parameter">parameter</span></td><td class="default">'&amp;
-&amp;-x1-y2-z3&amp;
-&amp;--point-1,-2,-3&amp;
-&amp;--title"mytitle"&amp;
-&amp;-lF-LF&amp;
-&amp;'</td><td></td></tr>
-<tr id="variable-help_text"><td class="name">help_text</td><td class="type">character(len=:)</td><td class="attributes"><span class="attr attr-allocatable">allocatable</span><span class="attr attr-dimension">dimension(:)</span></td><td class="default"></td><td><p>DEFINE COMMAND PROTOTYPE
- o All parameters   must be listed with a default value
- o string values    must be double-quoted
- o numeric lists    must be comma-delimited. No spaces are allowed
- o long keynames    must be all lowercase</p></td></tr>
-<tr id="variable-version_text"><td class="name">version_text</td><td class="type">character(len=:)</td><td class="attributes"><span class="attr attr-allocatable">allocatable</span><span class="attr attr-dimension">dimension(:)</span></td><td class="default"></td><td><p>DEFINE COMMAND PROTOTYPE
- o All parameters   must be listed with a default value
- o string values    must be double-quoted
- o numeric lists    must be comma-delimited. No spaces are allowed
- o long keynames    must be all lowercase</p></td></tr>
-</tbody>
-</table>
-<footer>M_CLI2 was developed by John S. Urban. Generated on 2026-11-30 00:52 -0500. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
-</div>
-</main>
-</div>
-</body>
+    <div class="container">
+  <div class="row">
+    <h1>parse
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 6.3% of total for procedures.">33 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/demo_get_subcommand.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/demo_get_subcommand.f90.html'>demo_get_subcommand.f90</a></li>
+                <li class="breadcrumb-item"><a href='../program/demo_get_subcommand.html'>demo_get_subcommand</a></li>
+            <li class="breadcrumb-item active" aria-current="page">parse</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../proc/parse.html#variable-help_text~2">help_text</a>
+            <a class="list-group-item" href="../proc/parse.html#variable-version_text~2">version_text</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/parse.html#src">parse</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2> subroutine parse(name)  
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/m_cli2.html'>M_CLI2</a></li>
+              </ul>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-name~4"></span>
+              character(len=*)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>name</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+
+
+    <section>    
+      <h2>Variables</h2>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-help_text~2"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>help_text</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-version_text~2"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>version_text</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    </section>
+    <br>
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">     </span><span class="k">subroutine </span><span class="n">parse</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="w">     </span><span class="c">!x! PUT EVERYTHING TO DO WITH COMMAND PARSING HERE FOR CLARITY</span>
+<span class="w">     </span><span class="k">use </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">set_args</span><span class="p">,</span><span class="w"> </span><span class="n">get_args</span><span class="p">,</span><span class="w"> </span><span class="n">get_args_fixed_length</span>
+<span class="w">     </span><span class="k">use </span><span class="n">M_CLI2</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">get_subcommand</span><span class="p">,</span><span class="w"> </span><span class="n">set_mode</span>
+<span class="w">     </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">)</span><span class="w">              </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span><span class="w">    </span><span class="c">! the subcommand name</span>
+<span class="w">     </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="k">allocatable</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">help_text</span><span class="p">(:),</span><span class="w"> </span><span class="n">version_text</span><span class="p">(:)</span>
+<span class="w">        </span><span class="k">call </span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'response_file'</span><span class="p">)</span>
+<span class="w">     </span><span class="c">! define version text</span>
+<span class="w">        </span><span class="n">version_text</span><span class="o">=</span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">           </span><span class="s1">'@(#)PROGRAM:     demo_get_subcommand            &gt;'</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">           </span><span class="s1">'@(#)DESCRIPTION: My demo program  &gt;'</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">           </span><span class="s1">'@(#)VERSION:     1.0 20200715     &gt;'</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">           </span><span class="s1">'@(#)AUTHOR:      me, myself, and I&gt;'</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">           </span><span class="s1">'@(#)LICENSE:     Public Domain    &gt;'</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">           </span><span class="s1">''</span><span class="w"> </span><span class="p">]</span>
+<span class="w">         </span><span class="c">! general help for "demo_get_subcommand --help"</span>
+<span class="w">         </span><span class="n">help_text</span><span class="o">=</span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">' allowed subcommands are          '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">'   * run  -l -L --title -x -y -z  '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">'   * test -l -L --title           '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">''</span><span class="w"> </span><span class="p">]</span>
+<span class="w">        </span><span class="c">! find the subcommand name by looking for first word on command</span>
+<span class="w">        </span><span class="c">! not starting with dash</span>
+<span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_subcommand</span><span class="p">()</span>
+<span class="w">        </span><span class="k">select case</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="w">        </span><span class="k">case</span><span class="p">(</span><span class="s1">'run'</span><span class="p">)</span>
+<span class="w">         </span><span class="n">help_text</span><span class="o">=</span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">'                                  '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">' Help for subcommand "run"        '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">'                                  '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">''</span><span class="w"> </span><span class="p">]</span>
+<span class="w">         </span><span class="k">call </span><span class="n">set_args</span><span class="p">(</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="p">&amp;</span><span class="w"> </span><span class="s1">'-x 1 -y 2 -z 3 --title "my title" -l F -L F'</span><span class="p">,&amp;</span>
+<span class="w">         </span><span class="p">&amp;</span><span class="w"> </span><span class="n">help_text</span><span class="p">,</span><span class="n">version_text</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span><span class="n">x</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'z'</span><span class="p">,</span><span class="n">z</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args_fixed_length</span><span class="p">(</span><span class="s1">'title'</span><span class="p">,</span><span class="n">title</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'l'</span><span class="p">,</span><span class="n">l</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'L'</span><span class="p">,</span><span class="n">l_</span><span class="p">)</span>
+<span class="w">        </span><span class="k">case</span><span class="p">(</span><span class="s1">'test'</span><span class="p">)</span>
+<span class="w">         </span><span class="n">help_text</span><span class="o">=</span><span class="p">[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">'                                  '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">' Help for subcommand "test"       '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">'                                  '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">          </span><span class="s1">''</span><span class="w"> </span><span class="p">]</span>
+<span class="w">         </span><span class="k">call </span><span class="n">set_args</span><span class="p">(&amp;</span>
+<span class="w">         </span><span class="p">&amp;</span><span class="w"> </span><span class="s1">'--title "my title" -l F -L F --testname "Test"'</span><span class="p">,&amp;</span>
+<span class="w">         </span><span class="p">&amp;</span><span class="w"> </span><span class="n">help_text</span><span class="p">,</span><span class="n">version_text</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args_fixed_length</span><span class="p">(</span><span class="s1">'title'</span><span class="p">,</span><span class="n">title</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'l'</span><span class="p">,</span><span class="n">l</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args</span><span class="p">(</span><span class="s1">'L'</span><span class="p">,</span><span class="n">l_</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">get_args_fixed_length</span><span class="p">(</span><span class="s1">'testname'</span><span class="p">,</span><span class="n">testname</span><span class="p">)</span>
+<span class="w">        </span><span class="k">case </span><span class="n">default</span>
+<span class="w">         </span><span class="c">! process help and version</span>
+<span class="w">         </span><span class="k">call </span><span class="n">set_args</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span><span class="n">help_text</span><span class="p">,</span><span class="n">version_text</span><span class="p">)</span>
+<span class="w">         </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="s1">'(*(a))'</span><span class="p">)</span><span class="s1">'unknown or missing subcommand ['</span><span class="p">,</span><span class="nb">trim</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="s1">']'</span>
+<span class="w">         </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="s1">'(a)'</span><span class="p">)[</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w">  </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s1">' allowed subcommands are          '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s1">'   * run  -l -L -title -x -y -z   '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s1">'   * test -l -L -title            '</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s1">''</span><span class="w"> </span><span class="p">]</span>
+<span class="w">         </span><span class="k">stop</span>
+<span class="k">        end select</span>
+<span class="k">     end subroutine </span><span class="n">parse</span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              M_CLI2
+ was developed by John S. Urban<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-12-12 02:43 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
 </html>
