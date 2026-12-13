@@ -246,8 +246,10 @@ type :: cli_arg_t
 end type cli_arg_t
 
 type :: cli_spec_t
-   type(cli_arg_t), allocatable  :: args(:)
-   character(len=:), allocatable :: help(:)
+       character(len=:), allocatable :: cmd
+       type(cli_arg_t), allocatable  :: args(:)
+       character(len=:), allocatable :: unnamed(:)
+       character(len=:), allocatable :: help(:)
 end type cli_spec_t
 
 type option
