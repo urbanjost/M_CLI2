@@ -234,7 +234,21 @@ public                              :: print_dictionary
 public                              :: dget, iget, lget, rget, sget, cget
 public                              :: dgets, igets, lgets, rgets, sgets, cgets
 
-public                              :: set_menu, menu_interface ! so user programs can register their TUI callback.
+! so user programs can register their TUI callback.
+public :: set_menu, menu_interface, cli_arg_t, cli_spec_t
+
+type :: cli_arg_t
+   character(len=:), allocatable :: name
+   character(len=:), allocatable :: short
+   character(len=:), allocatable :: val
+   character(len=1)              :: kind = 'S' ! 'L', 'I', 'R', 'D', 'S'
+   logical                       :: is_array = .false.
+end type cli_arg_t
+
+type :: cli_spec_t
+   type(cli_arg_t), allocatable  :: args(:)
+   character(len=:), allocatable :: help(:)
+end type cli_spec_t
 
 type option
    character(:),allocatable :: shortname
@@ -337,14 +351,13 @@ interface sgets;module procedure sgs, sg;end interface
 private :: menu_placeholder
 
 abstract interface
-   subroutine menu_interface(labels,values,help)
-      character(len=*),intent(in)                :: labels(*)
-      character(len=:),intent(inout),allocatable :: values(:)
-      character(len=*),intent(in),optional       :: help(:)
+   subroutine menu_interface(spec)
+      import :: cli_spec_t
+      type(cli_spec_t), intent(inout) :: spec
    end subroutine menu_interface
 end interface
 
-procedure(menu_interface),pointer :: my_menu => menu_placeholder
+procedure(menu_interface), pointer :: my_menu => menu_placeholder
 
 contains
 !-----------------------------------------------------------------------------------------------------------------------------------
@@ -358,15 +371,13 @@ end subroutine set_menu
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
-subroutine menu_placeholder(labels,values,help)
+subroutine menu_placeholder(spec)
 ! a placeholder for editing the options table when -? is provided
-character(len=*),intent(in)                :: labels(*)
-character(len=:),intent(inout),allocatable :: values(:)
-character(len=*),intent(in),optional       :: help(:)
-character(len=255)                         :: reply
-integer                                    :: i
-character(len=1)                           :: first
-character(len=*),parameter                 :: hlp(*)=[character(len=80) :: &
+type(cli_spec_t), intent(inout) :: spec
+character(len=255)              :: reply
+integer                         :: i, place
+character(len=1)                :: first
+character(len=*), parameter     :: hlp(*) = [character(len=80) :: &
 '--------------------------------------------------------------------------------',&
 '| You may respecify your command-line arguments using the same syntax as used  |',&
 '| for the prototype command in set_args():                                     |',&
@@ -398,14 +409,14 @@ character(len=*),parameter                 :: hlp(*)=[character(len=80) :: &
    do
       write(*,'(a)',advance='no')'"." to exit, "?" for help:'
       read(*,'(a)')reply
-      reply=adjustl(reply)
-      first=reply(1:1)
+      reply = adjustl(reply)
+      first = reply(1:1)
       select case(first)
       case('.','q')
          exit
       case('h','?')
-         if(reply.eq.'help')then
-            call pager(help)
+         if (reply == 'help') then
+            if (size(spec%help) > 0) call pager(spec%help)
          else
             call pager(hlp)
          endif
@@ -416,11 +427,16 @@ character(len=*),parameter                 :: hlp(*)=[character(len=80) :: &
             integer            :: exitstat
             integer            :: cmdstat
             character(len=255) :: cmdmsg
-            call execute_command_line(trim(reply(2:)), exitstat=exitstat,cmdstat=cmdstat,cmdmsg=cmdmsg)
+            call execute_command_line(trim(reply(2:)), exitstat=exitstat, cmdstat=cmdstat, cmdmsg=cmdmsg)
          end block COMMAND
          cycle
       case default
-         call prototype_to_dictionary(reply,3)
+         call prototype_to_dictionary(reply, 3)
+         ! Sync dictionary changes back into spec%args so edit_dictionary writes them out
+         do i = 1, size(spec%args)
+            call locate_key(spec%args(i)%name, place)
+            if (place > 0) spec%args(i)%val = trim(values(place))
+         end do
       end select
       call print_dictionary_usage()
    enddo
@@ -470,36 +486,67 @@ integer,parameter           :: page_size=24
    enddo INFINITE
 end subroutine pager
 !===================================================================================================================================
-subroutine edit_dictionary(my_labels,my_values,my_help)
-character(len=*),intent(in)          :: my_labels(*)
-character(len=:),allocatable         :: my_values(:)
-character(len=*),intent(in),optional :: my_help(:)
-integer                              :: i
-logical                              :: hold
+subroutine edit_dictionary(my_labels, my_values, my_help)
+character(len=*), intent(in)          :: my_labels(:)
+character(len=:), allocatable         :: my_values(:)
+character(len=*), intent(in), optional :: my_help(:)
+type(cli_spec_t)                      :: spec
+integer, allocatable                  :: map(:)
+integer                               :: i, n_vis
+logical                               :: hold
+character(len=:), allocatable         :: vstr
 
-hold=G_APPEND
-G_APPEND=.false.           ! whether to append or replace when duplicate keywords found
+   hold = G_APPEND
+   G_APPEND = .false.
 
-   call my_menu(my_labels,my_values,my_help)
+   ! Build map of user-visible options (skip built-in meta-flags & reverse descending order)
+   allocate(map(size(my_labels)))
+   n_vis = 0
+   do i = size(my_labels), 1, -1
+      select case (trim(my_labels(i)))
+      case ('help', 'version', 'usage', 'post')
+         cycle
+      case default
+         n_vis = n_vis + 1
+         map(n_vis) = i
+      end select
+   end do
 
-G_APPEND=hold
+   allocate(spec%args(n_vis))
+   do i = 1, n_vis
+      spec%args(i)%name  = trim(my_labels(map(i)))
+      spec%args(i)%short = trim(shorts(map(i)))
+      spec%args(i)%val   = trim(my_values(map(i)))
+      vstr = adjustl(spec%args(i)%val)
 
-!   if(allocated(unnamed))then
-!      if(size(unnamed) > 0)then
-!         write(warn,'(a)')'UNNAMED'
-!         write(warn,'(i6.6,3a)')(i,'[',unnamed(i),']',i=1,size(unnamed))
-!      endif
-!   endif
-!   if(allocated(args))then
-!      if(size(args) > 0)then
-!         write(warn,'(a)')'ARGS'
-!         write(warn,'(i6.6,3a)')(i,'[',args(i),']',i=1,size(args))
-!      endif
-!   endif
-!   if(G_remaining /= '')then
-!      write(warn,'(a)')'REMAINING'
-!      write(warn,'(a)')G_remaining
-!   endif
+      ! Infer basic type & array status from prototype/current value string
+      if (len(vstr) >= 2 .and. vstr(1:1) == '"' .and. vstr(len(vstr):len(vstr)) == '"') then
+         spec%args(i)%kind = 'S'
+      else if (vstr == 'T' .or. vstr == 'F' .or. vstr == 't' .or. vstr == 'f') then
+         spec%args(i)%kind = 'L'
+      else
+         spec%args(i)%kind = 'R'
+      end if
+      spec%args(i)%is_array = (index(vstr, ',') > 0 .or. index(vstr, ':') > 0)
+   end do
+
+   if (present(my_help)) then
+      allocate(character(len=len(my_help)) :: spec%help(size(my_help)))
+      spec%help = my_help
+   else
+      allocate(character(len=0) :: spec%help(0))
+   end if
+
+   call my_menu(spec)
+
+   ! Write updated values back into M_CLI2's internal dictionary
+   do i = 1, size(spec%args)
+      if (i <= n_vis) then
+         call replace_(my_values, trim(spec%args(i)%val), map(i))
+      end if
+   end do
+
+   G_APPEND = hold
 end subroutine edit_dictionary
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
@@ -518,7 +565,7 @@ end subroutine edit_dictionary
 !!
 !!### DESCRIPTION
 !!     Checks the commandline  and processes the implicit --help|-h,
-!!     --version|-v, --verbose|-V, --edit|-? and --usage|-u parameters.
+!!     --version|-v, --verbose|-V, --post|-? and --usage|-u parameters.
 !!
 !!     If the optional text values are supplied they will be displayed by
 !!     --help and --version command-line options, respectively.
@@ -581,8 +628,7 @@ character(len=:),allocatable         :: line
 integer                              :: i
 integer                              :: istart
 integer                              :: iback
-logical                              :: help_directives
-   if(get('edit') == 'T')then
+   if(get('post') == 'T')then
       call edit_dictionary(keywords,values,help_text)
    endif
    if(get('usage') == 'T')then
@@ -592,13 +638,8 @@ logical                              :: help_directives
    endif
    if(present(help_text))then
       if(get('help') == 'T')then
-         ! check if first line starts with ".help"
-         help_directives=.false.
-         do i=1,min(1,size(help_text))
-            if(index(help_text(i),'.help').eq.1)help_directives=.true.
-         enddo
          do i=1,size(help_text)
-            if(help_directives .and. index(help_text(i),'.help').eq.1)cycle
+            if(index(adjustl(help_text(i)),'.help') == 1) cycle
             call journal(help_text(i))
          enddo
          call mystop(1,'displayed help text')
@@ -696,7 +737,7 @@ end subroutine check_commandline
 !!                Note that the following options are predefined for all
 !!                commands:
 !!
-!!                    --verbose F --usage F --help F --version F --edit F
+!!                    --verbose F --usage F --help F --version F --post F
 !!
 !!                see "DEFINING THE PROTOTYPE" in the next section for
 !!                further details.
@@ -1019,7 +1060,7 @@ end subroutine check_commandline
 !!                o give a blank string value as " ".
 !!                o use F|T for lists of logicals,
 !!                o lists of numbers should be comma-delimited.
-!!                o --usage, --help, --version, --edit, --verbose, and
+!!                o --usage, --help, --version, --post, --verbose, and
 !!                  "unknown" options are ignored.
 !!
 !!    comment|#  Line is a comment line
@@ -1217,7 +1258,7 @@ character(len=:),allocatable                      :: debug_mode
    allocate(character(len=ibig) :: args(0))
 
    call wipe_dictionary()
-   hold='--version F --usage F --edit F --help F --version F '//adjustl(prototype)
+   hold='--version F --usage F --post F --help F --version F '//adjustl(prototype)
    call prototype_and_cmd_args_to_nlist(hold,cmd)
    if(allocated(G_RESPONSE_IGNORED))then
       if(G_DEBUG)write(*,gen)'<DEBUG>SET_ARGS:G_RESPONSE_IGNORED:',G_RESPONSE_IGNORED
@@ -1232,7 +1273,7 @@ character(len=:),allocatable                      :: debug_mode
        allocate(character(len=0) :: args(0))
    endif
    call specify_by_env()
-   call check_commandline(help_text,version_text) ! process --help, --version, --usage, --edit
+   call check_commandline(help_text,version_text) ! process --help, --version, --usage, --post
    if(present(ierr))then
       ierr=G_STOP
    endif
@@ -1480,7 +1521,6 @@ end function change_leading_underscore_to_prefix
 !!     KEYWORD      the name of a command keyword
 !!     DESCRIPTION  a brief one-line description of the keyword
 !!
-!!
 !!### EXAMPLES
 !!
 !! sample program:
@@ -1553,7 +1593,6 @@ end subroutine set_usage
 !!          o logical values must have a value. Use F.
 !!
 !!      o  leading and trailing blanks are removed from unquoted values
-!!
 !!
 !!### OPTIONS
 !!      STRING   string is character input string to define command
@@ -2210,8 +2249,8 @@ integer                               :: iused
 
       call locate_key('?',iused)
       if(iused <= 0)then
-         call update('edit')
-         call update('edit:?','F')
+         call update('post')
+         call update('post:?','F')
       endif
 
       call locate_key('V',iused)
@@ -3022,7 +3061,6 @@ end subroutine cmd_args_to_dictionary
 !!     STOP    logical value that if true stops the program after displaying
 !!             the dictionary.
 !!### EXAMPLES
-!!
 !!
 !!
 !! Typical usage:
@@ -4640,8 +4678,8 @@ integer  :: range_local(2)
    ic=left_margin                                      ! place looking at in input string
    loop: do
       ind=index(targetline(ic:),old(:len_old))+ic-1 ! try finding start of OLD in remaining part of input in change window
-      if(ind == ic-1.or.ind > right_margin)then           ! did not find old string or found old string past edit window
-         exit loop                                        ! no more changes left to make
+      if(ind == ic-1.or.ind > right_margin)then        ! did not find old string or found old string past edit window
+         exit loop                                     ! no more changes left to make
       endif
       icount=icount+1                                  ! found an old string to change, so increment count of change candidates
       if(ind > ic)then                                 ! if found old string past at current position in input string copy unchanged
