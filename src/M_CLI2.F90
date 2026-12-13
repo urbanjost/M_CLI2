@@ -532,6 +532,18 @@ character(len=:), allocatable         :: vstr
       spec%args(i)%is_array = (index(vstr, ',') > 0 .or. index(vstr, ':') > 0)
    end do
 
+   spec%cmd = basename(get_name(), keep_suffix=.false.)
+   if (allocated(G_subcommand)) then
+      if (len_trim(G_subcommand) > 0) spec%cmd = spec%cmd // ' ' // trim(G_subcommand)
+   end if
+
+   if (allocated(unnamed)) then
+      allocate(character(len=len(unnamed)) :: spec%unnamed(size(unnamed)))
+      spec%unnamed = unnamed
+   else
+      allocate(character(len=0) :: spec%unnamed(0))
+   end if
+
    if (present(my_help)) then
       allocate(character(len=len(my_help)) :: spec%help(size(my_help)))
       spec%help = my_help
@@ -547,6 +559,12 @@ character(len=:), allocatable         :: vstr
          call replace_(my_values, trim(spec%args(i)%val), map(i))
       end if
    end do
+
+   if (allocated(spec%unnamed)) then
+      if (allocated(unnamed)) deallocate(unnamed)
+      allocate(character(len=max(1, len(spec%unnamed))) :: unnamed(size(spec%unnamed)))
+      unnamed = spec%unnamed
+   end if
 
    G_APPEND = hold
 end subroutine edit_dictionary
