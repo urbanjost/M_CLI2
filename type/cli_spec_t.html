@@ -10,8 +10,7 @@
     <meta name="author" content="John S. Urban" >
     <link rel="icon" href="../favicon.png">
 
-    <title>  nml_dot &ndash; M_CLI2
-</title>
+    <title>cli_spec_t &ndash; M_CLI2 </title>
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -87,25 +86,32 @@
 
     <div class="container">
   <div class="row">
-    <h1>nml_dot</h1>
+    <h1>cli_spec_t
+      <small>Derived Type</small>
+      
+    </h1>
       <div class="container p-2 mb-4 bg-light border rounded-3">
     <div class="row align-items-center justify-content-between" id="info-bar">
       <div class="col">
         <ul class="list-inline" style="margin-bottom:0px;display:inline">
 
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title="<p>25.0% of total for derived types.</p>Including implementation: 4 statements, 25.0% of total for derived types.">4 statements</a>
+            </li>
 
             <li class="list-inline-item" id="source-file">
               <i class="fa fa-code"></i>
-              <a href="../src/demo11.f90"> Source File</a>
+              <a href="../src/M_CLI2.F90"> Source File</a>
             </li>
         </ul>
       </div>
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/demo11.f90.html'>demo11.f90</a></li>
-                <li class="breadcrumb-item"><a href='../program/demo11.html'>demo11</a></li>
-            <li class="breadcrumb-item active" aria-current="page">nml_dot</li>
+                <li class="breadcrumb-item"><a href='../sourcefile/m_cli2.f90.html'>M_CLI2.F90</a></li>
+                <li class="breadcrumb-item"><a href='../module/m_cli2.html'>M_CLI2</a></li>
+            <li class="breadcrumb-item active" aria-current="page">cli_spec_t</li>
           </ol>
         </nav>
       </div>
@@ -120,10 +126,10 @@
   </script>
 
   </div>
-
+  
   <div class="row">
     <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
-        <div id="sidebar">
+      <div id="sidebar">
       <h3>Contents</h3>
   
       <div class="card mb-4">
@@ -133,7 +139,8 @@
       </a>
       <div id="vars-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../namelist/nml_dot.html#variable-dot">dot</a>
+            <a class="list-group-item" href="../type/cli_spec_t.html#variable-args~2">args</a>
+            <a class="list-group-item" href="../type/cli_spec_t.html#variable-help">help</a>
         </div>
       </div>
     </div>
@@ -156,39 +163,92 @@
   
   
   
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../type/cli_spec_t.html#src">cli_spec_t</a>
+      </div>
+    </div>
 
 
   </div>
 
     </div>
-
+    
     <div class="col-md-9" id='text'>
-        
-  <br class="visible-xs visible-sm hidden-md">
-  <section>
-    <h2>Variables</h2>
-    <table class="table table-striped" id="namelist-nml_dot">
-      <thead><tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Default</th>
-          <th>Description</th>
-      </tr></thead>
-      <tbody>
-              <tr id="variable-dot">
-      <td><a href="#variable-dot">dot</a></td>
-      <td>type(<a href='../type/point.html'>point</a>)</td>
-      <td>None</td>
-      <td></td>
-    </tr>
+      <h2 id="type-def-statement">
+        type, public :: cli_spec_t</h2>
+    
+    <br>
 
-      </tbody>
-    </table>
-  </section>
+    <section>
+    <h2>Components</h2>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-args~2"></span>
+              type(<a href='cli_arg_t.html'>cli_arg_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>args</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-help"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>help</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
 
-      <br>
+    </section>
+    <br>
+    
+
+
+
+    <section>
+    <h3><span class="anchor" id="src"></span>Source Code</h3>
+    <div class="hl codehilite"><pre><span></span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cli_spec_t</span>
+<span class="w">   </span><span class="k">type</span><span class="p">(</span><span class="n">cli_arg_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">args</span><span class="p">(:)</span>
+<span class="w">   </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">help</span><span class="p">(:)</span>
+<span class="k">end type </span><span class="n">cli_spec_t</span>
+</pre></div>
+
+    </section>
+    
     </div>
   </div>
+
       <hr>
     </div> <!-- /container -->
     <footer>
@@ -204,7 +264,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-12 06:59 +0000             </p>
+ on 2026-12-13 04:37 +0000             </p>
           </div>
         </div>
         <br>
