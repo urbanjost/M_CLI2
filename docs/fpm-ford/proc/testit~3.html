@@ -97,20 +97,20 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 2.5% of total for procedures.">13 statements</a>
+                 title=" 2.1% of total for procedures.">11 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
               <i class="fa fa-code"></i>
-              <a href="../src/test_ignorecase.f90"> Source File</a>
+              <a href="../src/test_strict.f90"> Source File</a>
             </li>
         </ul>
       </div>
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/test_ignorecase.f90.html'>test_ignorecase.f90</a></li>
-                <li class="breadcrumb-item"><a href='../program/test_ignorecase.html'>test_ignorecase</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/test_strict.f90.html'>test_strict.f90</a></li>
+                <li class="breadcrumb-item"><a href='../program/test_strict.html'>test_strict</a></li>
             <li class="breadcrumb-item active" aria-current="page">testit</li>
           </ol>
         </nav>
@@ -132,18 +132,7 @@
       <div id="sidebar">
       <h3>Contents</h3>
   
-      <div class="card mb-4">
-      <a data-bs-toggle="collapse" href="#vars-0"
-         aria-expanded="false" aria-controls="vars-0">
-         <h4 class="card-header bg-primary text-white">Variables</h4>
-      </a>
-      <div id="vars-0" class="collapse">
-        <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../proc/testit~3.html#variable-i~29">i</a>
-        </div>
-      </div>
-    </div>
-
+  
   
   
   
@@ -194,7 +183,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-string~17"></span>
+              <span class="anchor" id="variable-string~18"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -228,40 +217,6 @@
     <br>
 
 
-    <section>    
-      <h2>Variables</h2>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-<th></th><th scope="col">Initial</th>        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-i~29"></span>
-              integer,
-            </td>
-              <td>public</td>
-            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>i</strong></td>
-                <td></td>
-                <td></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    </section>
-    <br>
     
     
 
@@ -276,14 +231,12 @@
     <div class="hl codehilite"><pre><span></span><span class="k">subroutine </span><span class="n">testit</span><span class="p">(</span><span class="n">string</span><span class="p">,</span><span class="n">test</span><span class="p">)</span>
 <span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">string</span>
 <span class="kt">logical</span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">test</span>
-<span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
 
+<span class="w">   </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">it</span><span class="p">,</span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="n">arr</span>
 <span class="w">   </span><span class="k">if</span><span class="p">(</span><span class="n">test</span><span class="p">)</span><span class="k">then</span>
-<span class="k">      write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">it</span><span class="p">,</span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="s1">':ignorecase:'</span><span class="p">,</span><span class="n">string</span><span class="p">,</span><span class="s1">'passed'</span>
-<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">it</span><span class="p">)(</span><span class="nb">trim</span><span class="p">(</span><span class="n">arr</span><span class="p">(</span><span class="n">i</span><span class="p">)),</span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">size</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
+<span class="k">      print </span><span class="n">it</span><span class="p">,</span><span class="s1">':strict:'</span><span class="p">,</span><span class="n">string</span><span class="p">,</span><span class="s1">'passed'</span>
 <span class="w">   </span><span class="k">else</span>
-<span class="k">      write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">it</span><span class="p">,</span><span class="n">advance</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span><span class="s1">':ignorecase:'</span><span class="p">,</span><span class="n">string</span><span class="p">,</span><span class="s1">'failed'</span>
-<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="n">it</span><span class="p">)(</span><span class="nb">trim</span><span class="p">(</span><span class="n">arr</span><span class="p">(</span><span class="n">i</span><span class="p">)),</span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">size</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
+<span class="k">      print </span><span class="n">it</span><span class="p">,</span><span class="s1">':strict:'</span><span class="p">,</span><span class="n">string</span><span class="p">,</span><span class="s1">'failed'</span>
 <span class="w">      </span><span class="k">stop </span><span class="mi">1</span>
 <span class="w">   </span><span class="k">endif</span>
 
@@ -311,7 +264,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-13 04:37 +0000             </p>
+ on 2026-12-13 15:11 +0000             </p>
           </div>
         </div>
         <br>
