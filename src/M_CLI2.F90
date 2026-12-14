@@ -1278,7 +1278,7 @@ character(len=:),allocatable                      :: debug_mode
    allocate(character(len=ibig) :: args(0))
 
    call wipe_dictionary()
-   hold='--version F --usage F --post F --help F --version F '//adjustl(prototype)
+   hold='--usage F --post F --help F --version F '//adjustl(prototype)
    call prototype_and_cmd_args_to_nlist(hold,cmd)
    if(allocated(G_RESPONSE_IGNORED))then
       if(G_DEBUG)write(*,gen)'<DEBUG>SET_ARGS:G_RESPONSE_IGNORED:',G_RESPONSE_IGNORED
@@ -4172,8 +4172,6 @@ integer,parameter           :: ihuge=huge(0)
    valu8 = 0.0d0
    call a2d(chars, valu8, ierr, onerr=0.0d0)
 
-   if (valu8 <= huge(valu)) then
-
       if (valu8 <= huge(valu)) then
          valu = int(valu8)
       else
@@ -4181,8 +4179,6 @@ integer,parameter           :: ihuge=huge(0)
          valu = huge(valu)
          ierr = -1
       endif
-
-   endif
 
 end subroutine a2i
 !----------------------------------------------------------------------------------------------------------------------------------
