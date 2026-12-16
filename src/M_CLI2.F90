@@ -648,9 +648,6 @@ character(len=:),allocatable         :: line
 integer                              :: i
 integer                              :: istart
 integer                              :: iback
-   if(get('post') == 'T')then
-      call edit_dictionary(keywords,values,help_text)
-   endif
    if(get('usage') == 'T')then
       call print_dictionary_usage()
       call mystop(32)
@@ -700,6 +697,9 @@ integer                              :: iback
       endif
       call mystop(4,'displayed default version text')
       return
+   endif
+   if(get('post') == 'T')then
+      call edit_dictionary(keywords,values,help_text)
    endif
 contains
 
