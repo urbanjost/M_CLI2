@@ -648,6 +648,7 @@ character(len=:),allocatable         :: line
 integer                              :: i
 integer                              :: istart
 integer                              :: iback
+
    if(get('usage') == 'T')then
       call print_dictionary_usage()
       call mystop(32)
@@ -659,7 +660,7 @@ integer                              :: iback
             if(index(adjustl(help_text(i)),'.help') == 1) cycle
             call journal(help_text(i))
          enddo
-         call mystop(1,'displayed help text')
+         call mystop(2,'displayed help text')
          return
       endif
    elseif(get('help') == 'T')then
@@ -678,7 +679,6 @@ integer                              :: iback
             endif
          endif
          do i=1,size(version_text)
-            !xINTEL BUG*!call journal(version_text(i)(istart:len_trim(version_text(i))-iback))
             line=version_text(i)(istart:len_trim(version_text(i))-iback)
             call journal(line)
          enddo
@@ -688,7 +688,6 @@ integer                              :: iback
          return
       endif
    elseif(get('version') == 'T')then
-
       if(G_QUIET)then
          G_STOP_MESSAGE = 'no version text'
       else
@@ -5971,7 +5970,12 @@ character(len=*),intent(in),optional :: msg
       if(present(msg))call journal(msg)
       stop 1
    elseif(.not.G_QUIET)then
-      stop
+      select case(sig)
+      case(2,3,4,32)
+         stop 2
+      case default
+         stop 1
+      end select
    else
       if(present(msg)) then
          G_STOP_MESSAGE=msg
