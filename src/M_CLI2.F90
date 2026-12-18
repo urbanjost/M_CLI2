@@ -649,15 +649,21 @@ integer                              :: i
 integer                              :: istart
 integer                              :: iback
 character(len=:),allocatable         :: malleable_help_text(:)
+   write(stderr,*)'GOT HERE 1:check_commandline'
    if(get('usage') == 'T')then
       call print_dictionary_usage()
       call mystop(32)
+   write(stderr,*)'GOT HERE 9:'
       return
    endif
    if(present(help_text))then
+      write(stderr,*)'GOT HERE 1:a:',size(help_text)
       malleable_help_text=process_continued_lines(help_text)
+      write(stderr,*)'GOT HERE 2:b:'
    else
+   write(stderr,*)'GOT HERE 3:'
       malleable_help_text=[character(len=0) :: ]
+   write(stderr,*)'GOT HERE 4:'
    endif
    if(present(help_text))then
       if(get('help') == 'T')then
@@ -666,11 +672,13 @@ character(len=:),allocatable         :: malleable_help_text(:)
             call journal(malleable_help_text(i))
          enddo
          call mystop(1,'displayed help text')
+   write(stderr,*)'GOT HERE 8:'
          return
       endif
    elseif(get('help') == 'T')then
       call default_help()
       call mystop(2,'displayed default help text')
+   write(stderr,*)'GOT HERE 7:'
       return
    endif
    if(present(version_text))then
@@ -691,6 +699,7 @@ character(len=:),allocatable         :: malleable_help_text(:)
          call journal('')
          call journal('executable path : '//get_name() )
          call mystop(3,'displayed version text')
+         write(stderr,*)'GOT HERE 5:'
          return
       endif
    elseif(get('version') == 'T')then
@@ -702,11 +711,13 @@ character(len=:),allocatable         :: malleable_help_text(:)
          call journal('*check_commandline* executable path = '//get_name() )
       endif
       call mystop(4,'displayed default version text')
+      write(stderr,*)'GOT HERE 6:'
       return
    endif
    if(get('post') == 'T')then
       call edit_dictionary(keywords,values,malleable_help_text)
    endif
+   write(stderr,*)'GOT HERE 2:hcheck_commandline:end:'
 contains
 
 subroutine default_help()
@@ -6253,11 +6264,11 @@ function process_continued_lines(help_text) result(help_text_out)
    integer                         :: sofar
    logical                         :: append
    if(allocated(help_text_out))deallocate(help_text_out)
-   help_text_out(:)=' '
    len_long_line=0
    longest=0
    append=.false.
    j=0
+   write(stderr,*)'GOT HERE a:',size(help_text)
    do i=1,size(help_text)
       len_line=len_trim(help_text(i))
       if(index(adjustl(help_text(i)),'.help').eq.1)then
@@ -6283,7 +6294,9 @@ function process_continued_lines(help_text) result(help_text_out)
       endif
       longest=max(longest,len_long_line)
    enddo
+   write(stderr,*)'GOT HERE A:',longest,j
    allocate(character(len=longest) :: help_text_out(j) )
+   help_text_out(:)=' '
    j=0
    do i=1,size(help_text)
       len_line=len_trim(help_text(i))
@@ -6294,6 +6307,10 @@ function process_continued_lines(help_text) result(help_text_out)
             append=.true.
          endif
          j=j+1
+         if(j.gt.size(help_text_out))then
+           write(stderr,*)'<ERROR>*process_continued_lines* not enough space in append mode'
+           exit
+         endif
          help_text_out(j)=help_text(i)
       else
          if(append)then
@@ -6304,11 +6321,17 @@ function process_continued_lines(help_text) result(help_text_out)
             endif
          else
             j=j+1
+            if(j.gt.size(help_text_out))then
+              write(stderr,*)'<ERROR>*process_continued_lines* not enough space'
+              exit
+            endif
             help_text_out(j)=help_text(i)
          endif
       endif
    enddo
+   write(stderr,*)'GOT HERE B:',j,size(help_text_out)
    help_text_out=help_text_out(:j)
+   write(stderr,*)'GOT HERE C:',j,size(help_text_out)
 end function process_continued_lines
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
