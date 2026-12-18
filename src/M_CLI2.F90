@@ -619,7 +619,7 @@ end subroutine edit_dictionary
 !!
 !! Typical usage:
 !!
-!!      program check_commandline
+!!      program demo_check_commandline
 !!      use M_CLI2,  only : unnamed, set_args, get_args
 !!      implicit none
 !!      integer                      :: i
@@ -639,7 +639,7 @@ end subroutine edit_dictionary
 !!            write (*,'(a)')'files:'
 !!            write (*,'(i6.6,3a)') (i,'[',unnamed(i),']',i=1,size(unnamed))
 !!         endif
-!!      end program check_commandline
+!!      end program demo_check_commandline
 !===================================================================================================================================
 subroutine check_commandline(help_text,version_text)
 character(len=*),intent(in),optional :: help_text(:)
@@ -648,19 +648,24 @@ character(len=:),allocatable         :: line
 integer                              :: i
 integer                              :: istart
 integer                              :: iback
-
+character(len=:),allocatable         :: malleable_help_text(:)
    if(get('usage') == 'T')then
       call print_dictionary_usage()
       call mystop(32)
       return
    endif
    if(present(help_text))then
+      malleable_help_text=process_continued_lines(help_text)
+   else
+      malleable_help_text=[character(len=0) :: ]
+   endif
+   if(present(help_text))then
       if(get('help') == 'T')then
-         do i=1,size(help_text)
-            if(index(adjustl(help_text(i)),'.help') == 1) cycle
-            call journal(help_text(i))
+         do i=1,size(malleable_help_text)
+            if(index(adjustl(malleable_help_text(i)),'.help') == 1) cycle
+            call journal(malleable_help_text(i))
          enddo
-         call mystop(2,'displayed help text')
+         call mystop(1,'displayed help text')
          return
       endif
    elseif(get('help') == 'T')then
@@ -679,6 +684,7 @@ integer                              :: iback
             endif
          endif
          do i=1,size(version_text)
+            !xINTEL BUG*!call journal(version_text(i)(istart:len_trim(version_text(i))-iback))
             line=version_text(i)(istart:len_trim(version_text(i))-iback)
             call journal(line)
          enddo
@@ -688,6 +694,7 @@ integer                              :: iback
          return
       endif
    elseif(get('version') == 'T')then
+
       if(G_QUIET)then
          G_STOP_MESSAGE = 'no version text'
       else
@@ -698,7 +705,7 @@ integer                              :: iback
       return
    endif
    if(get('post') == 'T')then
-      call edit_dictionary(keywords,values,help_text)
+      call edit_dictionary(keywords,values,malleable_help_text)
    endif
 contains
 
@@ -5970,12 +5977,7 @@ character(len=*),intent(in),optional :: msg
       if(present(msg))call journal(msg)
       stop 1
    elseif(.not.G_QUIET)then
-      select case(sig)
-      case(2,3,4,32)
-         stop 2
-      case default
-         stop 1
-      end select
+      stop
    else
       if(present(msg)) then
          G_STOP_MESSAGE=msg
@@ -6236,6 +6238,74 @@ subroutine print_dictionary_usage()
       call print_dictionary('USAGE:')
    endif
 end subroutine print_dictionary_usage
+!===================================================================================================================================
+!()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
+!===================================================================================================================================
+!> concatenate continued ".help" lines
+function process_continued_lines(help_text) result(help_text_out)
+   character(len=*),intent(in)     :: help_text(:)
+   character(len=:),allocatable    :: help_text_out(:)
+   integer                         :: i
+   integer                         :: j
+   integer                         :: len_line
+   integer                         :: len_long_line
+   integer                         :: longest
+   logical                         :: append
+   if(allocated(help_text_out))deallocate(help_text_out)
+   len_long_line=0
+   longest=0
+   append=.false.
+   j=0
+   do i=1,size(help_text)
+      len_line=len_trim(help_text(i))
+      if(index(adjustl(help_text(i)),'.help').eq.1)then
+         j=j+1
+         if(help_text(i)(len_line:len_line).ne.'&')then
+            append=.false.
+         else
+            append=.true.
+         endif
+      endif
+      if(append)then
+         if(len_line.gt.0)then
+            len_long_line=len_long_line+len_line-1
+            if(help_text(i)(len_line:len_line).ne.'&')then
+               append=.false.
+            endif
+         else
+            append=.false.
+         endif
+      else
+         j=j+1
+         len_long_line=len_line
+      endif
+      longest=max(longest,len_long_line)
+   enddo
+   allocate(character(len=longest) :: help_text_out(j) )
+   j=0
+   do i=1,size(help_text)
+      len_line=len_trim(help_text(i))
+      if(index(adjustl(help_text(i)),'.help').eq.1)then
+         j=j+1
+         help_text_out(j)=help_text(i)
+         if(help_text(i)(len_line:len_line).ne.'&')then
+            append=.false.
+         else
+            append=.true.
+         endif
+      endif
+      if(append)then
+         help_text_out(j)=help_text_out(j)(:len_trim(help_text_out(j))-1)//help_text(i)
+         if(help_text(i)(len_line:len_line).ne.'&')then
+            append=.false.
+         endif
+      else
+         append=.false.
+         j=j+1
+         help_text_out(j)=help_text(i)
+      endif
+   enddo
+end function process_continued_lines
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
