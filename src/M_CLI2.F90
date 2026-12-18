@@ -6253,6 +6253,7 @@ function process_continued_lines(help_text) result(help_text_out)
    integer                         :: sofar
    logical                         :: append
    if(allocated(help_text_out))deallocate(help_text_out)
+   help_text_out(:)=' '
    len_long_line=0
    longest=0
    append=.false.
@@ -6307,6 +6308,7 @@ function process_continued_lines(help_text) result(help_text_out)
          endif
       endif
    enddo
+   help_text_out=help_text_out(:j)
 end function process_continued_lines
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
