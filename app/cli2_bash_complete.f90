@@ -78,15 +78,25 @@ program cli2_bash_complete
       '                      [--subcommand SUB] [--append F] < spec.txt                ', &
       '                                                                                ', &
       'DESCRIPTION                                                                     ', &
-      '   Reads the same stdin format as getargs(1) (line 1: command prototype;        ', &
-      '   remaining lines: .help directives and help text) and writes a bash-completion', &
-      '   script to stdout. Multi-subcommand tools combine into a single file by       ', &
-      '   generating the root dispatcher with --subcommands and appending each         ', &
+      '   Reads the same stdin format as getargs(1):                                   ', &
+      '                                                                                ', &
+      '        line 1: command prototype                                               ', &
+      '        remaining lines: .help directives and help text                         ', &
+      '                                                                                ', &
+      '   and writes a bash-completion script to stdout.                               ', &
+      '                                                                                ', &
+      '   Use of the ".help" directives in the help text to provide lists and          ', &
+      '   identify argument attributes will create a much more useful completion       ', &
+      '   script. See M_tui(3) for the most complete information on the directives     ', &
+      '   as well as a description of their purposes.                                  ', &
+      '                                                                                ', &
+      '   Advanced multi-subcommand tools can combine info into a single completion    ', &
+      '   file by generating the root dispatcher with --subcommands and appending each ', &
       '   subcommand with --subcommand SUB --append.                                   ', &
       '                                                                                ', &
       'OPTIONS                                                                         ', &
       '   --name, -n CMD            Command name for "complete -F" (inferred from NAME ', &
-      '                             section if omitted).                               ', &
+      '                             section in help if present if omitted).            ', &
       '   --subcommands, -S LIST    Space- or comma-separated subcommands for root.    ', &
       '   --subcommand, -s SUB      Generate handler for subcommand SUB.               ', &
       '   --append, -a              Omit top-level "complete -F" line when appending   ', &
