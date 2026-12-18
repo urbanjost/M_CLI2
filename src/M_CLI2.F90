@@ -3855,7 +3855,8 @@ elemental impure subroutine get_args_fixed_length_scalar_c(keyword,string)
 ! ident_11="@(#) M_CLI2 get_args_fixed_length_scalar_c(3) Fetch string value for specified KEYWORD from the lang. dictionary"
 
 ! This routine trusts that the desired keyword exists. A blank is returned if the keyword is not in the dictionary
-character(len=*),intent(in)   :: keyword              ! name to look up in dictionary
+!
+character(len=*),intent(in)   :: keyword                ! name to look up in dictionary
 character(len=*),intent(out)  :: string
 integer                       :: place
 integer                       :: unlen
@@ -3864,20 +3865,18 @@ integer                       :: ibug
 
    if (place > 0) then                                  ! if index is valid return string
       string = unquote(trim(values(place)) )
+      unlen = len_trim(string)
+      if (unlen > len(string)) then
+         ibug = len(string)
+         call journal('*get_args_fixed_length_scalar_c* value too long for', keyword, 'allowed is', ibug,&
+         & 'input string [', values(place), '] is', unlen)
+         call mystop(19, '*get_args_fixed_length_scalar_c* value too long')
+         string = ''
+      endif
    else
       call mystop(18, '*get_args_fixed_length_scalar_c* unknown keyword '//keyword)
       string = ''
    endif
-
-   unlen = len_trim(unquote(trim(values(place)) ))
-   if (unlen > len(string)) then
-      ibug = len(string)
-      call journal('*get_args_fixed_length_scalar_c* value too long for', keyword, 'allowed is', ibug,&
-      & 'input string [', values(place), '] is', unlen)
-      call mystop(19, '*get_args_fixed_length_scalar_c* value too long')
-      string = ''
-   endif
-
 end subroutine get_args_fixed_length_scalar_c
 !===================================================================================================================================
 subroutine get_scalar_complex(keyword,x)
@@ -5937,14 +5936,22 @@ end function lg
 !===================================================================================================================================
 function cg()
 complex,allocatable :: cg(:)
-integer             :: i, ierr
+integer             :: i, ierr, sz, half
 real(kind=dp)       :: rc, ic
    if(allocated(cg))deallocate(cg)
-   allocate(cg(size(unnamed)))
-   do i=1,size(cg),2
+   sz = size(unnamed)
+   half = sz / 2
+   if(sz /= half + half)then
+      call journal('*cg* uneven number of values defining complex unnamed array')
+      call mystop(11, '*cg* uneven number of values defining complex unnamed array')
+      allocate(cg(0))
+      return
+   endif
+   allocate(cg(half))
+   do i=1,sz,2
       call a2d(unnamed(i),rc,ierr)
       call a2d(unnamed(i+1),ic,ierr)
-      cg(i)=cmplx(rc,ic,kind=sp)
+      cg((i+1)/2)=cmplx(rc,ic,kind=sp)
    enddo
 end function cg
 !===================================================================================================================================
@@ -5953,7 +5960,6 @@ end function cg
 !character(len=:),allocatable :: sg(:)
 !   sg=unnamed
 !end function sg
-
 !===================================================================================================================================
 function sg()
 character(len=:),allocatable :: sg(:)
