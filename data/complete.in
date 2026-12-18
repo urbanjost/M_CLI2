@@ -1,0 +1,58 @@
+ --verbose:v F  --count:n 10  --coords:p 1.5,2.5,3.5  --mode:m "balanced"  --title:t "Analysis Run"  --token " "  --build_tag "v1.0-release"  --infile:i "*.f90"  --outdir:o "."  --start_date "2026-12-16"  --timestamp "2026-12-16T12:00:00"  --internal 0
+NAME
+   getargs --demo - Interactive widget showcase for every supported type
+
+DESCRIPTION
+   Select any field and click [ Pad ] (or press Ctrl+K) to launch its
+   specialized modal picker (Calculator, File/Dir Browser, Calendar, or Keyboard).
+
+.help arg="verbose"   label="Verbose Logging (Boolean)" order=10 &
+  description="Toggle T/F with Space, Enter, or mouse click"
+   -v, --verbose       Enable verbose diagnostic output.
+
+.help arg="count"     label="Sample Count (Scalar Number)" order=20 &
+  description="Press [ Pad ] to open the scientific calculator"
+   -n, --count N       Number of samples to process (default: 10).
+
+.help arg="coords"    label="3D Coordinates (Numeric Array)" order=30 &
+  description="Comma-separated numbers; [ Pad ] opens keyboard editor"
+   -p, --coords X,Y,Z  Spatial coordinates (default: 1.5,2.5,3.5).
+
+.help arg="mode"      label="Solver Mode (Dropdown Choices)" order=40 &
+  choices="fast,balanced,accurate" &
+  description="Press Enter/Space or click to open dropdown list"
+   -m, --mode MODE     Selects fast, balanced, or accurate.
+
+.help arg="title"     label="Report Title (String)" order=50 &
+  description="Double-quoted string; [ Pad ] opens full virtual keyboard"
+   -t, --title STR     Banner title for the output report.
+
+.help arg="infile"    label="Input File (type=file)" type="file" order=60 &
+  description="Press [ Pad ] to launch interactive file browser"
+   -i, --infile FILE   Input source file path.
+
+.help arg="outdir"    label="Output Directory (type=dir)" type="dir" order=70 &
+  description="Press [ Pad ] to launch directory-only browser"
+   -o, --outdir DIR    Destination output directory.
+
+.help arg="start_date" label="Start Date (type=date)" type="date" order=80 &
+  description="Press [ Pad ] to open YYYY-MM-DD calendar picker"
+   --start_date DATE   Start date in ISO YYYY-MM-DD format.
+
+.help arg="timestamp" label="Timestamp (type=datetime)" type="datetime" order=90 &
+  description="Press [ Pad ] to open YYYY-MM-DDTHH:MM:SS date-time picker"
+   --timestamp TS      Timestamp in ISO YYYY-MM-DDTHH:MM:SS format.
+
+.help arg="token"     label="API Secret (secret=T)" secret=T order=100 &
+  description="Masked input field; excluded from top command preview"
+   --token SECRET      Optional authentication token.
+
+.help arg="build_tag" label="Build Tag (readonly=T)" readonly=T order=110 &
+  description="Locked informational field (cannot be edited)"
+   --build_tag TAG     Read-only build identifier.
+
+.help arg="internal"  hide=T
+
+.help arg="unnamed"   label="Extra Files (unnamed)" type="file" order=120 &
+  description="Positional arguments collected into bash unnamed=(...) array"
+   FILES...            Optional positional file arguments.
