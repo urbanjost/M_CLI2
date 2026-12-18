@@ -6250,6 +6250,7 @@ function process_continued_lines(help_text) result(help_text_out)
    integer                         :: len_line
    integer                         :: len_long_line
    integer                         :: longest
+   integer                         :: sofar
    logical                         :: append
    if(allocated(help_text_out))deallocate(help_text_out)
    len_long_line=0
@@ -6286,23 +6287,24 @@ function process_continued_lines(help_text) result(help_text_out)
    do i=1,size(help_text)
       len_line=len_trim(help_text(i))
       if(index(adjustl(help_text(i)),'.help').eq.1)then
-         j=j+1
-         help_text_out(j)=help_text(i)
          if(help_text(i)(len_line:len_line).ne.'&')then
             append=.false.
          else
             append=.true.
          endif
-      endif
-      if(append)then
-         help_text_out(j)=help_text_out(j)(:len_trim(help_text_out(j))-1)//help_text(i)
-         if(help_text(i)(len_line:len_line).ne.'&')then
-            append=.false.
-         endif
-      else
-         append=.false.
          j=j+1
          help_text_out(j)=help_text(i)
+      else
+         if(append)then
+            sofar=len_trim(help_text_out(j))-1
+            help_text_out(j)=help_text_out(j)(:sofar)//help_text(i)
+            if(help_text(i)(len_line:len_line).ne.'&')then
+               append=.false.
+            endif
+         else
+            j=j+1
+            help_text_out(j)=help_text(i)
+         endif
       endif
    enddo
 end function process_continued_lines
