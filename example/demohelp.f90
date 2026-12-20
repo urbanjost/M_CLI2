@@ -8,6 +8,9 @@ character(len=:),allocatable :: help_text(:)
    print *,'demohelp: testing .help lines'
 
 help_text=[character(len=80) :: &
+' NAME                                                                    ', &
+'    demohelp                                                             ', &
+' DESCRIPTION                                                             ', &
 ' This text should                                                        ', &
 ' be where it is                                                          ', &
 ' .help label="a" type="file"                                             ', &
@@ -16,6 +19,9 @@ help_text=[character(len=80) :: &
 !   call tryit()
 
 help_text=[character(len=80) :: &
+' NAME                                                                    ', &
+'    demohelp                                                             ', &
+' DESCRIPTION                                                             ', &
 ' This text should                                                        ', &
 ' be where it is                                                          ', &
 ' .help label="a" type="file" &                                           ', &
@@ -25,11 +31,14 @@ help_text=[character(len=80) :: &
 !   call tryit()
 
 help_text=[character(len=80) :: &
-'This text should                                                         ', &
-'be where it is                                                           ', &
-'.help label="a" type="file" &                                            ', &
-'description="and this is the description"&                               ', &
-' "secret"                                                                ', &
+' NAME                                                                    ', &
+'    demohelp                                                             ', &
+' DESCRIPTION                                                             ', &
+'   This text should                                                      ', &
+'   be where it is                                                        ', &
+'   .help label="a" type="file" &                                         ', &
+'   description="and this is the description"&                            ', &
+'   "secret"                                                              ', &
 ' This should be here as well                                             ', &
 ""] 
    call tryit()
