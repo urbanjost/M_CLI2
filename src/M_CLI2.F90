@@ -578,8 +578,9 @@ end subroutine edit_dictionary
 !!
 !!### SYNOPSIS
 !!
-!!      subroutine check_commandline(help_text,version_text,ierr,errmsg)
+!!      subroutine check_commandline(prototype,help_text,version_text,ierr,errmsg)
 !!
+!!       character(len=*),intent(in)          :: prototype
 !!       character(len=*),intent(in),optional :: help_text(:)
 !!       character(len=*),intent(in),optional :: version_text(:)
 !!
@@ -641,7 +642,8 @@ end subroutine edit_dictionary
 !!         endif
 !!      end program demo_check_commandline
 !===================================================================================================================================
-subroutine check_commandline(help_text,version_text)
+subroutine check_commandline(prototype,help_text,version_text)
+character(len=*),intent(in)          :: prototype
 character(len=*),intent(in),optional :: help_text(:)
 character(len=*),intent(in),optional :: version_text(:)
 character(len=:),allocatable         :: line
@@ -649,6 +651,7 @@ integer                              :: i
 integer                              :: istart
 integer                              :: iback
 character(len=:),allocatable         :: malleable_help_text(:)
+character(len=:),allocatable         :: cmdname
    if(get('usage') == 'T')then
       call print_dictionary_usage()
       call mystop(32)
@@ -661,10 +664,17 @@ character(len=:),allocatable         :: malleable_help_text(:)
    endif
    if(present(help_text))then
       if(get('help') == 'T')then
-         do i=1,size(malleable_help_text)
-            if(index(adjustl(malleable_help_text(i)),'.help') == 1) cycle
-            call journal(malleable_help_text(i))
-         enddo
+         if( get('verbose') == 'T' )then
+            call journal( basename(get_name(),keep_suffix=.false.) // ' ' // prototype)
+            do i=1,size(malleable_help_text)
+               call journal(malleable_help_text(i))
+            enddo
+         else
+            do i=1,size(malleable_help_text)
+               if(index(adjustl(malleable_help_text(i)),'.help') == 1) cycle
+               call journal(malleable_help_text(i))
+            enddo
+         endif
          call mystop(1,'displayed help text')
          return
       endif
@@ -689,7 +699,7 @@ character(len=:),allocatable         :: malleable_help_text(:)
             call journal(line)
          enddo
          call journal('')
-         call journal('executable path : '//get_name() )
+         call journal('executable path : '//get_fullname() )
          call mystop(3,'displayed version text')
          return
       endif
@@ -699,7 +709,7 @@ character(len=:),allocatable         :: malleable_help_text(:)
          G_STOP_MESSAGE = 'no version text'
       else
          call journal('*check_commandline* no version text')
-         call journal('*check_commandline* executable path = '//get_name() )
+         call journal('*check_commandline* executable path = '//get_fullname() )
       endif
       call mystop(4,'displayed default version text')
       return
@@ -1299,7 +1309,7 @@ character(len=:),allocatable                      :: debug_mode
        allocate(character(len=0) :: args(0))
    endif
    call specify_by_env()
-   call check_commandline(help_text,version_text) ! process --help, --version, --usage, --post
+   call check_commandline(prototype,help_text,version_text) ! process --help, --version, --usage, --post
    if(present(ierr))then
       ierr=G_STOP
    endif
@@ -2640,7 +2650,7 @@ function join_path(a1,a2,a3,a4,a5) result(path)
    path=trim(path)
 end function join_path
 !===================================================================================================================================
-function get_name() result(name)
+function get_fullname() result(name)
 ! get the pathname of arg0
 character(len=:),allocatable :: arg0
 integer                      :: arg0_length
@@ -2660,6 +2670,23 @@ character(len=:),allocatable :: name
          name=trim(long_name)
       else
          name=arg0
+      endif
+   endif
+end function get_fullname
+!===================================================================================================================================
+function get_name() result(arg0)
+! get the pathname of arg0
+character(len=:),allocatable :: arg0
+integer                      :: arg0_length
+integer                      :: istat
+   arg0_length=0
+   call get_command_argument(0,length=arg0_length,status=istat)
+   if(istat == 0)then
+      if(allocated(arg0))deallocate(arg0)
+      allocate(character(len=arg0_length) :: arg0)
+      call get_command_argument(0,arg0,status=istat)
+      if(istat /= 0)then
+         arg0=''
       endif
    endif
 end function get_name
