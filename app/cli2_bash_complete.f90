@@ -32,12 +32,12 @@
 !OUT="$HOME/.local/share/bash-completion/completions/demo_subcommands"
 !
 !# 1. Generate the root dispatcher with all subcommands:
-!M_TUI_MODE=dump demo_subcommands | \
+!demo_subcommands --help --verbose | \
 !   cli2_bash_complete --name demo_subcommands --subcommands "build run clean" > "$OUT"
 !
 !# 2. Append each subcommand's completion handler into the same file:
 !for sub in build run clean; do
-!   M_TUI_MODE=dump demo_subcommands "$sub" | \
+!   demo_subcommands "$sub" --help --verbose | \
 !      cli2_bash_complete --name demo_subcommands --subcommand "$sub" --append >> "$OUT"
 !done
 !
@@ -253,13 +253,13 @@ contains
    end subroutine apply_dot_help
 
    subroutine emit_bash_script(u, cmd, sub, subs, fn, is_append, opt_arr, pos_opt)
-      integer, intent(in)          :: u
-      character(len=*), intent(in) :: cmd, sub, subs, fn
-      logical, intent(in)          :: is_append
-      type(opt_info_t), intent(in) :: opt_arr(:)
-      type(opt_info_t), intent(in) :: pos_opt
+      integer, intent(in)           :: u
+      character(len=*), intent(in)  :: cmd, sub, subs, fn
+      logical, intent(in)           :: is_append
+      type(opt_info_t), intent(in)  :: opt_arr(:)
+      type(opt_info_t), intent(in)  :: pos_opt
       character(len=:), allocatable :: flag_words, pat, wlist, prefix_id, val_flags
-      integer :: i
+      integer                       :: i
 
       prefix_id  = '_' // sanitize_ident(cmd)
       flag_words = '--help -h --version -v --usage -u --post -?'
@@ -289,8 +289,8 @@ contains
       write(u, '(A)') '        _init_completion -n = || return'
       write(u, '(A)') '    else'
       write(u, '(A)') '        cur="${COMP_WORDS[COMP_CWORD]}"'
-      write(u, '(A)') ' prev="${COMP_WORDS[COMP_CWORD-1]}"'
-      write(u, '(A)') ' fi'
+      write(u, '(A)') '        prev="${COMP_WORDS[COMP_CWORD-1]}"'
+      write(u, '(A)') '    fi'
       write(u, '(A)') ''
 ! If this is the root function of a multi-subcommand tool, dispatch once a subcommand appears:
       if (len_trim(sub) == 0 .and. len_trim(subs) > 0) then
@@ -311,7 +311,7 @@ contains
          write(u, '(A)') ' esac'
          write(u, '(A)') ' done'
          write(u, '(A)') ' if [[ -n "$subcmd" ]]; then'
-         write(u, '(A)') ' sub_fn="' // prefix_id // '/${subcmd//[^a-zA-Z0-9/]/_}_complete"'
+         write(u, '(A)') ' sub_fn="' // prefix_id // '_${subcmd//[^a-zA-Z0-9_]/_}_complete"'
          write(u, '(A)') ' if declare -F "$sub_fn" >/dev/null 2>&1; then'
          write(u, '(A)') ' "$sub_fn"'
          write(u, '(A)') ' return $?'
@@ -372,9 +372,9 @@ contains
    end subroutine emit_bash_script
 
    pure function replace_spaces_with_pipes(s) result(out)
-      character(len=*), intent(in) :: s
+      character(len=*), intent(in)  :: s
       character(len=:), allocatable :: out
-      integer :: i
+      integer                       :: i
       out = ''
       do i = 1, len_trim(s)
          if (s(i:i) == ' ') then
@@ -386,9 +386,9 @@ contains
    end function replace_spaces_with_pipes
 
    pure function csv_to_words(csv) result(out)
-      character(len=*), intent(in) :: csv
+      character(len=*), intent(in)  :: csv
       character(len=:), allocatable :: out
-      integer :: i
+      integer                       :: i
       out = ''
       do i = 1, len_trim(csv)
          if (csv(i:i) == ',') then
@@ -401,25 +401,25 @@ contains
    end function csv_to_words
 
    pure function sanitize_ident(s) result(id)
-      character(len=*), intent(in) :: s
+      character(len=*), intent(in)  :: s
       character(len=:), allocatable :: id
-      integer :: i
+      integer                       :: i
       id = ''
       do i = 1, len_trim(s)
          select case (s(i:i))
-          case ('a':'z', 'A':'Z', '0':'9', '/')
+          case ('a':'z', 'A':'Z', '0':'9', '_')
             id = id // s(i:i)
           case default
-            id = id // '/'
+            id = id // '_'
          end select
       end do
       if (len(id) == 0) id = 'cmd'
    end function sanitize_ident
 
    function infer_cmd_name(lines) result(name)
-      character(len=*), intent(in) :: lines(:)
+      character(len=*), intent(in)  :: lines(:)
       character(len=:), allocatable :: name, line
-      integer :: i, sp
+      integer                       :: i, sp
       name = 'mycommand'
       do i = 1, size(lines) - 1
          if (trim(adjustl(lines(i))) == 'NAME') then
@@ -432,11 +432,11 @@ contains
    end function infer_cmd_name
 
    subroutine tokenize_proto(line, arr)
-      character(len=*), intent(in) :: line
+      character(len=*), intent(in)               :: line
       character(len=:), allocatable, intent(out) :: arr(:)
-      integer :: i, n, cnt, start_p, max_w
-      logical :: in_q
-      character(len=512), allocatable :: tmp(:)
+      integer                                    :: i, n, cnt, start_p, max_w
+      logical                                    :: in_q
+      character(len=512), allocatable            :: tmp(:)
       n = len_trim(line)
       if (n == 0) then
          allocate(character(len=0) :: arr(0)); return
@@ -471,11 +471,12 @@ contains
    end subroutine tokenize_proto
 
    subroutine join_continued_help(lines, out)
-      character(len=*), intent(in) :: lines(:)
+      character(len=*), intent(in)               :: lines(:)
       character(len=:), allocatable, intent(out) :: out(:)
-      character(len=:), allocatable :: acc
-      integer :: i, n, L
-      logical :: cont
+      character(len=:), allocatable              :: acc
+      integer                                    :: i, n, L
+      logical                                    :: cont
+
       allocate(character(len=max(1, len(lines)*4)) :: out(size(lines)))
       n = 0; cont = .false.; acc = ''
       do i = 1, size(lines)
@@ -499,10 +500,10 @@ contains
    end subroutine join_continued_help
 
    subroutine read_all_lines(lun, lines)
-      integer, intent(in) :: lun
+      integer, intent(in)                        :: lun
       character(len=:), allocatable, intent(out) :: lines(:)
-      character(len=:), allocatable :: line, tmp(:)
-      integer :: n, cap, max_w, ios
+      character(len=:), allocatable              :: line, tmp(:)
+      integer                                    :: n, cap, max_w, ios
       cap = 32; n = 0; max_w = 1
       allocate(character(len=max_w) :: lines(cap))
       do
@@ -528,9 +529,9 @@ contains
 
    function getline(line, lun) result(ier)
       character(len=:), allocatable, intent(out) :: line
-      integer, intent(in) :: lun
-      integer :: ier, isize
-      character(len=1024) :: buf
+      integer, intent(in)                        :: lun
+      integer                                    :: ier, isize
+      character(len=1024)                        :: buf
       line = ''
       do
          read(lun, pad='yes', iostat=ier, fmt='(A)', advance='no', size=isize) buf

@@ -665,7 +665,7 @@ character(len=:),allocatable         :: cmdname
    if(present(help_text))then
       if(get('help') == 'T')then
          if( get('verbose') == 'T' )then
-            call journal( basename(get_name(),keep_suffix=.false.) // ' ' // prototype)
+            write(stdout,'(*(a))')basename(get_name(),keep_suffix=.false.) // ' ' // prototype
             do i=1,size(malleable_help_text)
                call journal(malleable_help_text(i))
             enddo
