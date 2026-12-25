@@ -665,7 +665,7 @@ character(len=:),allocatable         :: cmdname
    if(present(help_text))then
       if(get('help') == 'T')then
          if( get('verbose') == 'T' )then
-            write(stdout,'(*(a))')basename(get_name(),keep_suffix=.false.) // ' ' // prototype
+            call journal( basename(get_name(),keep_suffix=.false.) // ' ' // prototype)
             do i=1,size(malleable_help_text)
                call journal(malleable_help_text(i))
             enddo
@@ -6335,7 +6335,7 @@ function process_continued_lines(help_text) result(help_text_out)
       else
          if(append)then
             sofar=len_trim(help_text_out(j))-1
-            help_text_out(j)=help_text_out(j)(:sofar)//help_text(i)
+            help_text_out(j)=help_text_out(j)(:sofar)//' '//adjustl(help_text(i))
             if(help_text(i)(len_line:len_line).ne.'&')then
                append=.false.
             endif
