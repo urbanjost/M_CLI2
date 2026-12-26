@@ -1763,7 +1763,18 @@ integer                       :: longest
                   & trim(keyword)
                endif
             elseif(keyword /= ' ')then
-               call update(keyword,' ')           ! store name and null value (second pass)
+              if(pass_local >= 2)then
+                 oldvalue=clipends(get(keyword))//' '
+                 if(upper(oldvalue(1:1)) == 'F'.or.upper(oldvalue(1:1)) == 'T')then
+                    call update(keyword,'T')
+                 elseif(oldvalue(1:1) == '"')then
+                    call update(keyword,'" "')
+                 else
+                    call update(keyword,' ')
+                 endif
+              else
+                 call update(keyword,' ')
+              endif
             elseif(.not.G_keyword_single_letter.and.ipoint-2 == islen) then ! -- at end of line
                G_remaining_option_allowed=.true.  ! meaning for "--" is that everything on commandline goes into G_remaining
             endif
