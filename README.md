@@ -15,7 +15,7 @@ of the program, which is generally just a few lines:
    program compartmentalized
    use M_CLI2, only : set_args, sget, rget, dget, iget, lget
    implicit none
-      
+
      ! define command and default values and parse command line
      !
      call set_args('-x 1 -y 2.0 -i 11 --title:T "my title" -l F -L F', &
@@ -114,15 +114,15 @@ An arbitrary number of strings such as filenames may be passed in on
 the end of commands; and **get_args**(3)-related routines can be used for
 refining options such as requiring lists of a specified size.
 
-Note that these parameters are defined automatically
-```bash
-    --help
-    --usage
-    --verbose
-    --version
+Note that these parameters are defined automatically:
+```text
+    --help     (-h)
+    --usage    (-u)
+    --verbose  (-V)
+    --version  (-v)
+    --post     (-?)
 ```
-Where you supply text for the optional "--help" and "--version" keywords, as
-described under **SET_ARGS**(3).
+Where you supply text for `--help` and `--version` via `SET_ARGS(3)`.
 
 ## More specifically ...
 
@@ -166,6 +166,7 @@ described under **SET_ARGS**(3).
   the allocatable variables. These require routines that start with
   "GET_ARGS".
 
+
 ## That is usually it
 
   Now when you call the program all the values in the program should
@@ -196,6 +197,21 @@ These demo programs provide templates for the most common usage:
 * [demo7](example/demo7.f90)   Controlling delimiter characters for values that are arrays
 * [demo6](example/demo6.f90)   How to create a command with subcommands
 * [demo5](example/demo5.f90)   extended description of using _CHARACTER_ type values
+
+## Interactive TUI & Bash Tab-Completion (`M_TUI2` and `bashc`)
+
+* **Automatic Bash Tab-Completion (`bashc`)**: The included `bashc(1)`
+  utility reads a command prototype and `.help` metadata (including
+  `--help --verbose` output from any `M_CLI2` program) and generates a
+  ready-to-source `bash-completion` script with flag, choice, file, and
+  directory completion.
+
+* **Interactive TUI (`--post` / `-?`)**: By default, passing `-?` or
+  `--post` opens `M_CLI2`'s built-in line-mode parameter editor. To
+  upgrade any `M_CLI2` program to a full-screen, mouse- and keyboard-driven
+  Terminal User Interface with zero code changes, link [`M_tui`](https://github.com)
+  and replace `use M_CLI2` with `use M_TUI2` (or register your own custom
+  callback via `set_menu(3)`).
 
 ## Response files
 [Response files](response.md) are supported as described in the documentation for
