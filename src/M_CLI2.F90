@@ -48,8 +48,8 @@
 !!     program minimal
 !!     use M_CLI2,  only : set_args, lget, rget, sgets
 !!     implicit none
-!!     real    :: x, y
-!!     integer :: i
+!!     real                         :: x, y
+!!     integer                      :: i
 !!     character(len=:),allocatable :: version_text(:), help_text(:)
 !!     character(len=:),allocatable :: filenames(:)
 !!        ! define and crack command line.
@@ -374,10 +374,11 @@ end subroutine set_menu
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 subroutine menu_placeholder(spec)
-! a placeholder for editing the options table when -? is provided
+use, intrinsic :: iso_c_binding, only : c_int
 type(cli_spec_t), intent(inout) :: spec
 character(len=255)              :: reply
-integer                         :: i, place
+integer                         :: i, place, tty_in, tty_out, ios
+logical                         :: opened_in, opened_out
 character(len=1)                :: first
 character(len=*), parameter     :: hlp(*) = [character(len=80) :: &
 '--------------------------------------------------------------------------------',&
@@ -407,10 +408,31 @@ character(len=*), parameter     :: hlp(*) = [character(len=80) :: &
 '|                                                                              |',&
 '| To display command help text if any, enter "help".                           |',&
 '--------------------------------------------------------------------------------']
-   call print_dictionary_usage()
+
+   opened_in = .false.
+   open(newunit=tty_in, file='/dev/tty', status='old', action='read', iostat=ios)
+   if (ios /= 0) open(newunit=tty_in, file='CONIN$', status='old', action='read', iostat=ios)
+   if (ios == 0) then
+      opened_in = .true.
+   else
+      tty_in = stdin
+   end if
+
+   opened_out = .false.
+   open(newunit=tty_out, file='/dev/tty', status='old', action='write', iostat=ios)
+   if (ios /= 0) open(newunit=tty_out, file='CONOUT$', status='old', action='write', iostat=ios)
+   if (ios == 0) then
+      opened_out = .true.
+   else
+      tty_out = stderr
+   end if
+
+   call print_line_summary(tty_out)
    do
-      write(*,'(a)',advance='no')'"." to exit, "?" for help:'
-      read(*,'(a)')reply
+      write(tty_out,'(a)',advance='no')'"." to exit, "?" for help:'
+      flush(tty_out)
+      read(tty_in,'(a)',iostat=ios) reply
+      if (ios /= 0) exit
       reply = adjustl(reply)
       first = reply(1:1)
       select case(first)
@@ -418,30 +440,79 @@ character(len=*), parameter     :: hlp(*) = [character(len=80) :: &
          exit
       case('h','?')
          if (reply == 'help') then
-            if (size(spec%help) > 0) call pager(spec%help)
+            if (size(spec%help) > 0) call pager_unit(spec%help, tty_in, tty_out)
          else
-            call pager(hlp)
+            call pager_unit(hlp, tty_in, tty_out)
          endif
       case('x')
-         stop
-      case('!')        ! execute system command
+         if (opened_in) close(tty_in)
+         if (opened_out) close(tty_out)
+         stop 1
+      case('!')
          COMMAND: block
             integer            :: exitstat
             integer            :: cmdstat
             character(len=255) :: cmdmsg
-            call execute_command_line(trim(reply(2:)), exitstat=exitstat, cmdstat=cmdstat, cmdmsg=cmdmsg)
+            call execute_command_line(trim(reply(2:))//' </dev/tty >/dev/tty 2>&1', &
+               exitstat=exitstat, cmdstat=cmdstat, cmdmsg=cmdmsg)
          end block COMMAND
          cycle
       case default
          call prototype_to_dictionary(reply, 3)
-         ! Sync dictionary changes back into spec%args so edit_dictionary writes them out
          do i = 1, size(spec%args)
             call locate_key(spec%args(i)%name, place)
             if (place > 0) spec%args(i)%val = trim(values(place))
          end do
       end select
-      call print_dictionary_usage()
+      call print_line_summary(tty_out)
    enddo
+   if (opened_in) close(tty_in)
+   if (opened_out) close(tty_out)
+contains
+   subroutine print_line_summary(u)
+      integer, intent(in) :: u
+      integer :: k
+      if (allocated(keywords)) then
+         write(u,'(a,1x,a,1x,a,1x,a)') atleast('KEYWORD',max(len(keywords),8)),'SHORT','PRESENT','VALUE'
+         do k = size(keywords), 1, -1
+            write(u,'(a,1x,a5,1x,l1,8x,"[",a,"]")') &
+               atleast(keywords(k),max(len(keywords),8)), shorts(k), present_in(k), trim(values(k))
+         end do
+      end if
+   end subroutine print_line_summary
+
+   subroutine pager_unit(text, u_in, u_out)
+      character(len=*),intent(in) :: text(:)
+      integer, intent(in)         :: u_in, u_out
+      integer                     :: where_on_page, iostat, where_in_text
+      character(len=1)            :: paws
+      integer,parameter           :: page_size=24
+      where_in_text = 0
+      where_on_page = 0
+      do
+         if (where_in_text < size(text)) where_in_text = where_in_text + 1
+         write(u_out,'(a)') trim(text(where_in_text))
+         where_on_page = where_on_page + 1
+         if (where_on_page >= page_size-1 .or. where_in_text >= size(text)) then
+            write(u_out,'(a)',advance='no') '"." or "q" to exit help text:'
+            flush(u_out)
+            read(u_in,'(a)',iostat=iostat) paws
+            if (iostat /= 0) exit
+            select case (paws)
+             case ('.','q'); exit
+             case ('t');     where_in_text = 0; where_on_page = 0
+             case ('x');     stop 1
+             case (' ');     if (where_on_page >= page_size-1) where_on_page = 0
+             case default
+               if (where_on_page >= page_size-1) where_on_page = 0
+               write(u_out,'(a)') 'q or .  --- quit displaying help'
+               write(u_out,'(a)') 't       --- return to top of help text'
+               write(u_out,'(a)') 'x       --- stop program'
+               where_on_page = where_on_page + 3
+            end select
+         endif
+      enddo
+   end subroutine pager_unit
 end subroutine menu_placeholder
 !===================================================================================================================================
 subroutine pager(text)
