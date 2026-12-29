@@ -736,7 +736,8 @@ character(len=:),allocatable         :: cmdname
    if(present(help_text))then
       if(get('help') == 'T')then
          if( get('verbose') == 'T' )then
-            call journal( basename(get_name(),keep_suffix=.false.) // ' ' // prototype)
+            !call journal( basename(get_name(),keep_suffix=.false.) // ' ' // prototype)
+            call journal(prototype)
             do i=1,size(malleable_help_text)
                call journal(malleable_help_text(i))
             enddo
@@ -2733,26 +2734,21 @@ function join_path(a1,a2,a3,a4,a5) result(path)
 end function join_path
 !===================================================================================================================================
 function get_fullname() result(name)
-! get the pathname of arg0
+! attempt to get the full pathname of the current executable
+! The Fortran standard does not specify that INQUIRE(3) return full pathname
+! see realpath(3c) and realpath(1)
 character(len=:),allocatable :: arg0
-integer                      :: arg0_length
-integer                      :: istat
-character(len=4096)          :: long_name
 character(len=:),allocatable :: name
-   arg0_length=0
-   name=''
+character(len=4096)          :: long_name
+integer                      :: iostat
    long_name=''
-   call get_command_argument(0,length=arg0_length,status=istat)
-   if(istat == 0)then
-      if(allocated(arg0))deallocate(arg0)
-      allocate(character(len=arg0_length) :: arg0)
-      call get_command_argument(0,arg0,status=istat)
-      if(istat == 0)then
-         inquire(file=arg0,iostat=istat,name=long_name)
-         name=trim(long_name)
-      else
-         name=arg0
-      endif
+   arg0=get_name()
+   name='arg0'
+   if(arg0.ne.'')then
+         inquire(file=arg0,iostat=iostat,name=long_name)
+         if(iostat.eq.0.and.long_name.ne.'')then
+            name=trim(long_name)
+         endif
    endif
 end function get_fullname
 !===================================================================================================================================
@@ -6090,9 +6086,9 @@ integer,intent(in) :: sig
 character(len=*),intent(in),optional :: msg
    if(sig < 0)then
       if(present(msg))call journal(msg)
-      stop 1
+      stop 2
    elseif(.not.G_QUIET)then
-      stop
+      stop 1
    else
       if(present(msg)) then
          G_STOP_MESSAGE=msg
