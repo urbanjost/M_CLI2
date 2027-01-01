@@ -517,7 +517,6 @@ end subroutine menu_placeholder
 !===================================================================================================================================
 subroutine pager(text)
 character(len=*),intent(in) :: text(:)
-integer                     :: i
 integer                     :: where_on_page
 integer                     :: iostat
 integer                     :: where_in_text
@@ -722,7 +721,6 @@ integer                              :: i
 integer                              :: istart
 integer                              :: iback
 character(len=:),allocatable         :: malleable_help_text(:)
-character(len=:),allocatable         :: cmdname
    if(get('usage') == 'T')then
       call print_dictionary_usage()
       call mystop(32)
