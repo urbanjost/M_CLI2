@@ -6374,13 +6374,12 @@ function process_continued_lines(help_text) result(help_text_out)
       len_line=len_trim(help_text(i))
       if(index(adjustl(help_text(i)),'.help').eq.1)then
          j=j+1
-         if(help_text(i)(len_line:len_line).ne.'&')then
-            append=.false.
+         if(len_line > 0)then
+            append = (help_text(i)(len_line:len_line) == '&')
          else
-            append=.true.
+            append = .false.
          endif
-      endif
-      if(append)then
+      elseif(append)then
          if(len_line.gt.0)then
             len_long_line=len_long_line+len_line-1
             if(help_text(i)(len_line:len_line).ne.'&')then
@@ -6401,10 +6400,10 @@ function process_continued_lines(help_text) result(help_text_out)
    do i=1,size(help_text)
       len_line=len_trim(help_text(i))
       if(index(adjustl(help_text(i)),'.help').eq.1)then
-         if(help_text(i)(len_line:len_line).ne.'&')then
-            append=.false.
+         if(len_line > 0)then
+            append = (help_text(i)(len_line:len_line) == '&')
          else
-            append=.true.
+            append = .false.
          endif
          j=j+1
          if(j.gt.size(help_text_out))then
@@ -6416,7 +6415,9 @@ function process_continued_lines(help_text) result(help_text_out)
          if(append)then
             sofar=len_trim(help_text_out(j))-1
             help_text_out(j)=help_text_out(j)(:sofar)//' '//adjustl(help_text(i))
-            if(help_text(i)(len_line:len_line).ne.'&')then
+            if(len_line > 0)then
+               if(help_text(i)(len_line:len_line).ne.'&')append=.false.
+            else
                append=.false.
             endif
          else

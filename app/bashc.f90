@@ -153,7 +153,7 @@ contains
       character(len=*), intent(in)               :: line
       type(opt_info_t), allocatable, intent(out) :: opt_arr(:)
       character(len=:), allocatable              :: toks(:), tok, kname, vstr
-      integer                                    :: i, n, cnt, cpos
+      integer                                    :: i, n, cnt, cpos, klen
 
       call tokenize_proto(line, toks)
       n = size(toks)
@@ -183,8 +183,9 @@ contains
             else
                kname = tok(2:)
             end if
-            if (len(kname) >= 2 .and. kname(len(kname)-1:) == '::') then
-               kname = kname(:len(kname)-2)
+            klen = len(kname)
+            if (klen >= 3) then
+               if (kname(klen-1:klen) == '::') kname = kname(1:klen-2)
             end if
             cpos = index(kname, ':')
             if (cpos > 0) then
@@ -461,7 +462,8 @@ contains
       allocate(tmp(n))
       cnt = 0; i = 1; max_w = 1
       do while (i <= n)
-         do while (i <= n .and. (line(i:i) == ' ' .or. line(i:i) == '='))
+         do while (i <= n)
+            if (line(i:i) /= ' ' .and. line(i:i) /= '=') exit
             i = i + 1
          end do
          if (i > n) exit
@@ -470,8 +472,7 @@ contains
             if (line(i:i) == '"') then
                if (in_q .and. i + 1 <= n) then
                   if (line(i+1:i+1) == '"') then
-                     i = i + 2
-                     cycle
+                     i = i + 2; cycle
                   end if
                end if
                in_q = .not. in_q
@@ -490,34 +491,43 @@ contains
       end do
    end subroutine tokenize_proto
 
-   subroutine join_continued_help(lines, out)
-      character(len=*), intent(in)               :: lines(:)
-      character(len=:), allocatable, intent(out) :: out(:)
-      character(len=:), allocatable              :: acc
-      integer                                    :: i, n, L
-      logical                                    :: cont
+    subroutine join_continued_help(lines, out)
+       character(len=*), intent(in)               :: lines(:)
+       character(len=:), allocatable, intent(out) :: out(:)
+       character(len=:), allocatable              :: acc
+       integer                                    :: i, n, L
+       logical                                    :: cont
 
-      allocate(character(len=max(1, len(lines)*4)) :: out(size(lines)))
-      n = 0; cont = .false.; acc = ''
-      do i = 1, size(lines)
-         L = len_trim(lines(i))
-         if (.not. cont .and. index(adjustl(lines(i)), '.help') == 1) then
-            if (L > 0 .and. lines(i)(L:L) == '&') then
-               acc = lines(i)(1:L-1); cont = .true.
-            else
-               n = n + 1; out(n) = trim(lines(i))
-            end if
-         else if (cont) then
-            if (L > 0 .and. lines(i)(L:L) == '&') then
-               acc = acc // ' ' // trim(adjustl(lines(i)(1:L-1)))
-            else
-               n = n + 1; out(n) = acc // ' ' // trim(adjustl(lines(i)))
-               cont = .false.; acc = ''
-            end if
-         end if
-      end do
-      out = out(1:n)
-   end subroutine join_continued_help
+       allocate(character(len=max(1, len(lines)*4)) :: out(size(lines)))
+       n = 0; cont = .false.; acc = ''
+       do i = 1, size(lines)
+          L = len_trim(lines(i))
+          if (.not. cont .and. index(adjustl(lines(i)), '.help') == 1) then
+             if (L > 0) then
+                if (lines(i)(L:L) == '&') then
+                   acc = lines(i)(1:L-1); cont = .true.
+                else
+                   n = n + 1; out(n) = trim(lines(i))
+                end if
+             else
+                n = n + 1; out(n) = ''
+             end if
+          else if (cont) then
+             if (L > 0) then
+                if (lines(i)(L:L) == '&') then
+                   acc = acc // ' ' // trim(adjustl(lines(i)(1:L-1)))
+                else
+                   n = n + 1; out(n) = acc // ' ' // trim(adjustl(lines(i)))
+                   cont = .false.; acc = ''
+                end if
+             else
+                n = n + 1; out(n) = acc
+                cont = .false.; acc = ''
+             end if
+          end if
+       end do
+       out = out(1:n)
+    end subroutine join_continued_help
 
    subroutine read_all_lines(lun, lines)
       integer, intent(in)                        :: lun
