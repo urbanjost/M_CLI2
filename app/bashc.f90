@@ -7,15 +7,15 @@
 !    delegates |<cmd> <sub> <Tab>| to |_<cmd>_<sub>_complete|.
 !  * |--subcommand <sub> --append|: Emits only the |
 !    _<cmd>_<sub>_complete()| function (omitting the top-level |complete
-!    -F| registration) so you can append all subcommands into one file. 
+!    -F| registration) so you can append all subcommands into one file.
 !
-!### Standalone Program: 
+!### Standalone Program:
 !
 ! Reads the exact same stdin format as getargs(1), and writes a complete
 ! bash(1) completion function to stdout. It automatically uses your
-! prototype and ".help" metadata to complete: 
+! prototype and ".help" metadata to complete:
 !
-!  * All |--long| and |-s| short flags (plus built-in |--help|, 
+!  * All |--long| and |-s| short flags (plus built-in |--help|,
 !    |--version|, |--usage|, |--post|, |-?|), omitting |hide=T| options.
 !
 !  * Dropdown values (|choices="a,b,c"|) right after |--option| or |-o|.
@@ -24,7 +24,7 @@
 !    ISO date (|type="date"| / |"datetime"|).
 !
 !  * Positional (|unnamed|) arguments using |.help arg="unnamed"| (|
-!    choices|, |type="dir"|, or default filename completion). 
+!    choices|, |type="dir"|, or default filename completion).
 !
 !### Generating One Completion File for a Multi-Subcommand App
 !
@@ -41,13 +41,13 @@
 !      bashc --name demo_subcommands --subcommand "$sub" --append >> "$OUT"
 !done
 !
-!Once sourced (or on a new bash shell), typing 
+!Once sourced (or on a new bash shell), typing
 !     demo_subcommands <Tab>
-!completes |build run clean|, and typing 
+!completes |build run clean|, and typing
 !     demo_subcommands build --compiler <Tab>
-!completes 
+!completes
 !    gfortran ifx flang nvfortran
-!-— all from one file. 
+!-— all from one file.
 !
 program bashc
    use, intrinsic :: iso_fortran_env, only : stdin => input_unit, stdout => output_unit, stderr => error_unit
@@ -468,8 +468,11 @@ contains
          in_q = .false.; start_p = i
          do while (i <= n)
             if (line(i:i) == '"') then
-               if (in_q .and. i + 1 <= n .and. line(i+1:i+1) == '"') then
-                  i = i + 2; cycle
+               if (in_q .and. i + 1 <= n) then
+                  if (line(i+1:i+1) == '"') then
+                     i = i + 2
+                     cycle
+                  end if
                end if
                in_q = .not. in_q
             else if (.not. in_q .and. (line(i:i) == ' ' .or. line(i:i) == '=')) then

@@ -9,11 +9,11 @@
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    M_CLI2(3fm) - [ARGUMENTS:M_CLI2::INTRO] command line argument
 !!    parsing using a prototype command
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   Available procedures and variables:
 !!
@@ -29,7 +29,7 @@
 !!      ! special function for creating subcommands
 !!      use M_CLI2, only : get_subcommand(3)
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    The M_CLI2 module cracks a Unix-style command line.
 !!
 !!    Typically one call to SET_ARGS(3) is made to define the command
@@ -40,7 +40,7 @@
 !!    Detailed descriptions of each procedure and example programs are
 !!    included.
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Sample minimal program:
@@ -191,11 +191,11 @@
 !!  >  logicals= F F F F F
 !!  >  logi= F T F
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!     John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!     Public Domain
-!!### SEE ALSO
+!!##SEE ALSO
 !!     + get_args(3)
 !!     + get_args_fixed_size(3)
 !!     + get_args_fixed_length(3)
@@ -643,11 +643,11 @@ end subroutine edit_dictionary
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    check_commandline(3) - [ARGUMENTS:M_CLI2]check command and process
 !!    pre-defined options
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!      subroutine check_commandline(prototype,help_text,version_text,ierr,errmsg)
 !!
@@ -655,14 +655,14 @@ end subroutine edit_dictionary
 !!       character(len=*),intent(in),optional :: help_text(:)
 !!       character(len=*),intent(in),optional :: version_text(:)
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!     Checks the commandline  and processes the implicit --help|-h,
 !!     --version|-v, --verbose|-V, --post|-? and --usage|-u parameters.
 !!
 !!     If the optional text values are supplied they will be displayed by
 !!     --help and --version command-line options, respectively.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!     HELP_TEXT     if present, will be displayed if program is called with
 !!                   --help switch, and then the program will terminate. If
@@ -686,7 +686,7 @@ end subroutine edit_dictionary
 !!
 !!         strings demo_commandline|grep '@(#)'|tr '>' '\n'|sed -e 's/  */ /g'
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Typical usage:
@@ -811,11 +811,11 @@ end subroutine check_commandline
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    set_args(3) - [ARGUMENTS:M_CLI2] command line argument parsing
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!     subroutine set_args(prototype,help_text,version_text,ierr,errmsg)
 !!
@@ -824,7 +824,7 @@ end subroutine check_commandline
 !!      character(len=*),intent(in),optional              :: version_text(:)
 !!      integer,intent(out),optional                      :: ierr
 !!      character(len=:),intent(out),allocatable,optional :: errmsg
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    SET_ARGS(3) requires a unix-like command prototype which defines
 !!    the command-line options and their default values. When the program
@@ -835,7 +835,7 @@ end subroutine check_commandline
 !!    The built-in --help and --version options require optional help_text
 !!    and version_text values to be provided to be particularly useful.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!    PROTOTYPE   composed of all command arguments concatenated
 !!                into a Unix-like command prototype string. For example:
@@ -862,7 +862,7 @@ end subroutine check_commandline
 !!                  error occurs instead of the program terminating.
 !!    ERRMSG        a description of the error if ierr is present.
 !!
-!!### DEFINING THE PROTOTYPE
+!!##DEFINING THE PROTOTYPE
 !!
 !!    o Keywords start with a single dash for short single-character
 !!      keywords, and with two dashes for longer keywords.
@@ -945,7 +945,7 @@ end subroutine check_commandline
 !!       REMAINING= '"A" "B" "C" " dd "'
 !!       ARGS= ['A','B','C,' dd']
 !!
-!!### USAGE NOTES
+!!##USAGE NOTES
 !!      When invoking the program line note the following restrictions
 !!      (which often differ between various command-line parsers and are
 !!      subject to change):
@@ -975,7 +975,7 @@ end subroutine check_commandline
 !!        line the rest of the command line goes into the character array
 !!        "UNNAMED".
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Sample program:
@@ -1033,7 +1033,7 @@ end subroutine check_commandline
 !!     endif
 !!     end program demo_set_args
 !!
-!!### RESPONSE FILES
+!!##RESPONSE FILES
 !!
 !!  If you have no interest in using external files as abbreviations
 !!  you can ignore this section. Otherwise, before calling set_args(3)
@@ -1155,7 +1155,7 @@ end subroutine check_commandline
 !!
 !!  Now, back to the details on just what you can put in the files.
 !!
-!!### SPECIFICATION FOR RESPONSE FILES
+!!##SPECIFICATION FOR RESPONSE FILES
 !!
 !!   SIMPLE RESPONSE FILES
 !!
@@ -1305,10 +1305,10 @@ end subroutine check_commandline
 !!    anymore. It also allows the @NAME syntax anywhere on the command line,
 !!    not just at the beginning. -- 20201212
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
 !!
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
@@ -1393,18 +1393,18 @@ end subroutine set_args
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    get_subcommand(3) - [ARGUMENTS:M_CLI2] special-case routine for
 !!    handling subcommands on a command line
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    function get_subcommand()
 !!
 !!     character(len=:),allocatable :: get_subcommand
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    In the special case when creating a program with subcommands it
 !!    is assumed the first word on the command line is the subcommand. A
 !!    routine is required to handle response file processing, therefore
@@ -1414,10 +1414,10 @@ end subroutine set_args
 !!    It should not be used by programs not building a more elaborate
 !!    command with subcommands.
 !!
-!!### RETURNS
+!!##RETURNS
 !!    NAME   name of subcommand
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -1515,10 +1515,10 @@ end subroutine set_args
 !!    end subroutine parse
 !!    end program demo_get_subcommand
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
 !!
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 function get_subcommand() result(sub)
@@ -1587,8 +1587,10 @@ character(len=*) :: string
 integer          :: iend
 ! @ is treated as a special character in powershell so allow the prefix to be a suffix and move it to beginning of line
    iend=len_trim(string)
-   if(string(iend-len(G_RESPONSE_PREFIX)+1:iend)== G_RESPONSE_PREFIX)then
-      string(:)= G_RESPONSE_PREFIX//string(1:iend-len(G_RESPONSE_PREFIX))
+   if(iend >= len(G_RESPONSE_PREFIX))then
+      if(string(iend-len(G_RESPONSE_PREFIX)+1:iend)== G_RESPONSE_PREFIX)then
+         string(:)= G_RESPONSE_PREFIX//string(1:iend-len(G_RESPONSE_PREFIX))
+      endif
    endif
 end subroutine move_from_end
 !===================================================================================================================================
@@ -1611,25 +1613,25 @@ end function change_leading_underscore_to_prefix
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    set_usage(3) - [ARGUMENTS:M_CLI2] allow setting a short description
 !!    of keywords for the --usage switch
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!     subroutine set_usage(keyword,description)
 !!
 !!      character(len=*),intent(in) ::  keyword
 !!      character(len=*),intent(in) ::  description
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!     KEYWORD      the name of a command keyword
 !!     DESCRIPTION  a brief one-line description of the keyword
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! sample program:
 !!
@@ -1650,9 +1652,9 @@ end function change_leading_underscore_to_prefix
 !!
 !!    Results:
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 subroutine set_usage(keyword,description,value)
@@ -1669,19 +1671,19 @@ end subroutine set_usage
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    prototype_to_dictionary(3) - [ARGUMENTS:M_CLI2] parse user command
 !!    and store tokens into dictionary
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!     recursive subroutine prototype_to_dictionary(string,pass)
 !!
 !!      character(len=*),intent(in) ::  string
 !!      integer,intent(in)          ::  pass
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!      given a string of form
 !!
 !!        -var value -var value
@@ -1702,13 +1704,13 @@ end subroutine set_usage
 !!
 !!      o  leading and trailing blanks are removed from unquoted values
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!      STRING   string is character input string to define command
 !!      PASS     1=create dictionary, 2=update dictionary, 3=change values
 !!
-!!### RETURNS
+!!##RETURNS
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! sample program:
 !!
@@ -1717,9 +1719,9 @@ end subroutine set_usage
 !!
 !! Results:
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 recursive subroutine prototype_to_dictionary(string,pass)
@@ -1911,19 +1913,19 @@ end subroutine prototype_to_dictionary
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    specified(3) - [ARGUMENTS:M_CLI2] return true if keyword was present
 !!    on command line
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    elemental impure function specified(name)
 !!
 !!     character(len=*),intent(in) :: name
 !!     logical                     :: specified
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    specified(3) returns .true. if the specified keyword was present on
 !!    the command line.
@@ -1938,16 +1940,16 @@ end subroutine prototype_to_dictionary
 !!    easily allow performing the common validations for command line
 !!    arguments without having to learn any additional syntax or methods.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!    NAME   name of commandline argument to query the presence of. Long
 !!           names should always be used.
 !!
-!!### RETURNS
+!!##RETURNS
 !!    SPECIFIED  returns .TRUE. if specified NAME was present on the command
 !!               line when the program was invoked.
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -2049,9 +2051,9 @@ end subroutine prototype_to_dictionary
 !!  > red matches a value in the list
 !!  > ints(:) has expected number of values
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 elemental impure function specified(key)
@@ -2069,30 +2071,30 @@ end function specified
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    update(3) - [ARGUMENTS:M_CLI2] update internal dictionary given
 !!    keyword and value
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!     subroutine update(key,val)
 !!
 !!      character(len=*),intent(in)           :: key
 !!      character(len=*),intent(in),optional  :: val
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!      Update internal dictionary in M_CLI2(3fm) module.
-!!### OPTIONS
+!!##OPTIONS
 !!      key  name of keyword to add, replace, or delete from dictionary
 !!      val  if present add or replace value associated with keyword. If not
 !!           present remove keyword entry from dictionary.
 !!
 !!           If "present" is true, a value will be appended
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 subroutine update(key,val)
@@ -2197,16 +2199,16 @@ end subroutine update
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    wipe_dictionary(3fp) - [ARGUMENTS:M_CLI2] reset private M_CLI2(3fm)
 !!    dictionary to empty
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!      subroutine wipe_dictionary()
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!      reset private M_CLI2(3fm) dictionary to empty
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -2214,9 +2216,9 @@ end subroutine update
 !!      use M_CLI2, only : dictionary
 !!         call wipe_dictionary()
 !!      end program demo_wipe_dictionary
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 subroutine wipe_dictionary()
@@ -2235,18 +2237,18 @@ end subroutine wipe_dictionary
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    get(3) - [ARGUMENTS:M_CLI2] get dictionary value associated with
 !!    key name in private M_CLI2(3fm) dictionary
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    Get dictionary value associated with key name in private M_CLI2(3fm)
 !!    dictionary.
-!!### OPTIONS
-!!### RETURNS
-!!### EXAMPLES
+!!##OPTIONS
+!!##RETURNS
+!!##EXAMPLES
 !!
 !===================================================================================================================================
 function get(key) result(valout)
@@ -2265,21 +2267,21 @@ end function get
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    prototype_and_cmd_args_to_nlist(3) - [ARGUMENTS:M_CLI2] convert
 !!    Unix-like command arguments to table
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!     subroutine prototype_and_cmd_args_to_nlist(prototype)
 !!
 !!      character(len=*) :: prototype
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    create dictionary with character keywords, values, and value lengths
 !!    using the routines for maintaining a list from command line arguments.
-!!### OPTIONS
+!!##OPTIONS
 !!      prototype
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program
 !!
@@ -2322,9 +2324,9 @@ end function get
 !!               write (*,'(i6.6,3a)')(i,'[',unnamed(i),']',i=1,size(unnamed))
 !!            endif
 !!      end program demo_prototype_and_cmd_args_to_nlist
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 subroutine prototype_and_cmd_args_to_nlist(prototype,string)
@@ -2804,19 +2806,19 @@ end function basename
 !===================================================================================================================================
 !>
 !! !>
-!!### NAME
+!!##NAME
 !!     separator(3) - [M_io:ENVIRONMENT] try to determine pathname directory
 !!     separator character
 !!     (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!
 !!     function separator() result(sep)
 !!
 !!      character(len=1) :: sep
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    First testing for the existence of "/.",  then if that fails a list
 !!    of variable names assumed to contain directory paths {PATH|HOME} are
 !!    examined first for a backslash, then a slash. Assuming basically the
@@ -2826,7 +2828,7 @@ end function basename
 !!    Therefore can be very system dependent. If the queries fail the
 !!    default returned is "/".
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !!    sample usage
@@ -3172,26 +3174,26 @@ end subroutine cmd_args_to_dictionary
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    print_dictionary(3) - [ARGUMENTS:M_CLI2] print internal dictionary
 !!    created by calls to set_args(3)
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!     subroutine print_dictionary(header,stop)
 !!
 !!      character(len=*),intent(in),optional :: header
 !!      logical,intent(in),optional          :: stop
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    Print the internal dictionary created by calls to set_args(3).
 !!    This routine is intended to print the state of the argument list
 !!    if an error occurs in using the set_args(3) procedure.
-!!### OPTIONS
+!!##OPTIONS
 !!     HEADER  label to print before printing the state of the command
 !!             argument list.
 !!     STOP    logical value that if true stops the program after displaying
 !!             the dictionary.
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Typical usage:
@@ -3221,9 +3223,9 @@ end subroutine cmd_args_to_dictionary
 !!         version             F        [F]
 !!         usage               F        [F]
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 subroutine print_dictionary(header,stop)
@@ -3296,12 +3298,12 @@ end subroutine specify_by_env
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    get_args(3) - [ARGUMENTS:M_CLI2] return keyword values when parsing
 !!    command line arguments
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   get_args(3) and its convenience functions:
 !!
@@ -3322,7 +3324,7 @@ end subroutine specify_by_env
 !!
 !!      where ${TYPE} may be from the set
 !!              {real,doubleprecision,integer,logical,complex,character(len=:)}
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    GET_ARGS(3) returns the value of keywords after SET_ARGS(3) has
 !!    been called to parse the command line. For fixed-length CHARACTER
@@ -3333,7 +3335,7 @@ end subroutine specify_by_env
 !!    specified if and only if all the values are scalars and the CHARACTER
 !!    variables are fixed-length or pre-allocated.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!     NAME        name of commandline argument to obtain the value of
 !!     VALUE       variable to hold returned value. The kind of the value
@@ -3344,7 +3346,7 @@ end subroutine specify_by_env
 !!                 colon, and whitespace. A string containing an alternate
 !!                 list of delimiter characters may be supplied.
 !!
-!!### CONVENIENCE FUNCTIONS
+!!##CONVENIENCE FUNCTIONS
 !!    There are convenience functions that are replacements for calls to
 !!    get_args(3) for each supported default intrinsic type
 !!
@@ -3361,7 +3363,7 @@ end subroutine specify_by_env
 !!    values on the command line not associated with a keyword that
 !!    should come at the end of the command line.
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Sample program:
@@ -3411,18 +3413,18 @@ end subroutine specify_by_env
 !!     write(*,*)'L=',lget('L')
 !!     end program demo_get_args
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    get_args_fixed_length(3) - [ARGUMENTS:M_CLI2] return keyword values
 !!    for fixed-length string when parsing command line
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    subroutine get_args_fixed_length(name,value)
 !!
@@ -3430,13 +3432,13 @@ end subroutine specify_by_env
 !!     character(len=:),allocatable         :: value
 !!     character(len=*),intent(in),optional :: delimiters
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    get_args_fixed_length(3) returns the value of a string
 !!    keyword when the string value is a fixed-length CHARACTER
 !!    variable.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!    NAME   name of commandline argument to obtain the value of
 !!
@@ -3447,7 +3449,7 @@ end subroutine specify_by_env
 !!                colon, and whitespace. A string containing an alternate
 !!                list of delimiter characters may be supplied.
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -3466,18 +3468,18 @@ end subroutine specify_by_env
 !!
 !!     end program demo_get_args_fixed_length
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    get_args_fixed_size(3) - [ARGUMENTS:M_CLI2] return keyword values
 !!    for fixed-size array when parsing command line arguments
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    subroutine get_args_fixed_size(name,value)
 !!
@@ -3488,13 +3490,13 @@ end subroutine specify_by_env
 !!
 !!     character(len=*),intent(in),optional           :: delimiters
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    get_args_fixed_size(3) returns the value of keywords for fixed-size
 !!    arrays after set_args(3) has been called. On input on the command
 !!    line all values of the array must be specified.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!    NAME        name of commandline argument to obtain the value of
 !!
 !!    VALUE       variable to hold returned values. The kind of the value
@@ -3506,7 +3508,7 @@ end subroutine specify_by_env
 !!                colon, and whitespace. A string containing an alternate
 !!                list of delimiter characters may be supplied.
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -3550,9 +3552,9 @@ end subroutine specify_by_env
 !!     end program demo_get_args_fixed_size
 !!   Results:
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 subroutine get_fixedarray_class(keyword,generic,delimiters)
@@ -4032,22 +4034,22 @@ end subroutine get_scalar_logical
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    longest_command_argument(3) - [ARGUMENTS:M_args] length of longest
 !!    argument on command line
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    function longest_command_argument() result(ilongest)
 !!
 !!     integer :: ilongest
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    length of longest argument on command line. Useful when allocating
 !!    storage for holding arguments.
-!!### RETURNS
+!!##RETURNS
 !!    longest_command_argument  length of longest command argument
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program
 !!
@@ -4055,9 +4057,9 @@ end subroutine get_scalar_logical
 !!      use M_args, only : longest_command_argument
 !!         write(*,*)'longest argument is ',longest_command_argument()
 !!      end program demo_longest_command_argument
-!!### AUTHOR
+!!##AUTHOR
 !!    John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 !===================================================================================================================================
 function longest_command_argument() result(ilongest)
@@ -4087,10 +4089,10 @@ end function longest_command_argument
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    journal(3) - [M_CLI2] converts a list of standard scalar types to a string and writes message
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    subroutine journal(g0,g1,g2,g3,g4,g5,g6,g7,g8,g9,ga,gb,gc,gd,ge,gf,gg,gh,gi,gj,sep,line)
 !!
@@ -4099,10 +4101,10 @@ end function longest_command_argument
 !!     character(len=*),intent(in),optional :: sep
 !!     character(len=:),intent(out),allocatable,optional :: line
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    journal(3) builds and prints a space-separated string from up to twenty scalar values.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!    g[0-9a-j]   optional value to print the value of after the message. May
 !!                be of type INTEGER, LOGICAL, REAL, DOUBLEPRECISION,
 !!                COMPLEX, or CHARACTER.
@@ -4110,9 +4112,9 @@ end function longest_command_argument
 !!    sep         separator to place between values. Defaults to a space.
 !!    line        if present, the output is placed in the variable instead of
 !!                being written
-!!### RETURNS
+!!##RETURNS
 !!    journal     description to print
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -4141,9 +4143,9 @@ end function longest_command_argument
 !!      format=(*(i9:,1x))
 !!      program will now stop
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 !===================================================================================================================================
 subroutine journal(g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, ga, gb, gc, gd, ge, gf, gg, gh, gi, gj, sep,line)
@@ -4376,12 +4378,12 @@ end subroutine a2d
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    split(3) - [M_CLI2:TOKENS] parse string into an array using specified
 !!    delimiters
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    subroutine split(input_line,array,delimiters,order,nulls)
 !!
@@ -4390,11 +4392,11 @@ end subroutine a2d
 !!     character(len=*),optional,intent(in)     :: delimiters
 !!     character(len=*),optional,intent(in)     :: order
 !!     character(len=*),optional,intent(in)     :: nulls
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    SPLIT(3) parses a string using specified delimiter characters and
 !!    store tokens into an allocatable array
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!    INPUT_LINE  Input string to tokenize
 !!
@@ -4424,7 +4426,7 @@ end subroutine a2d
 !!                in the output ARRAY. If NULLS='ignoreend' then only
 !!                trailing delimiters at the right of the string are ignored.
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -4511,9 +4513,9 @@ end subroutine a2d
 !!    > 19 ==>
 !!    > 20 ==>
 !!    >  SIZE:          20
-!!### AUTHOR
+!!##AUTHOR
 !!    John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 !===================================================================================================================================
 subroutine split(input_line,array,delimiters,order,nulls)
@@ -4635,12 +4637,12 @@ end subroutine split
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    replace_str(3) - [M_CLI2:EDITING] function globally replaces one
 !!    substring for another in string
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    function replace_str(targetline,old,new,range,ierr) result (newline)
 !!
@@ -4651,11 +4653,11 @@ end subroutine split
 !!     integer,intent(out),optional   :: ierr
 !!     logical,intent(in),optional    :: clip
 !!     character(len=:),allocatable   :: newline
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    Globally replace one substring for another in string.
 !!    Either CMD or OLD and NEW must be specified.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!     targetline  input line to be changed
 !!     old         old substring to replace
 !!     new         new substring
@@ -4664,10 +4666,10 @@ end subroutine split
 !!     ierr        error code. If ier = -1 bad directive, >= 0 then
 !!                 count of changes made
 !!     clip        whether to return trailing spaces or not. Defaults to .false.
-!!### RETURNS
+!!##RETURNS
 !!     newline     allocatable string returned
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample Program:
 !!
@@ -4742,9 +4744,9 @@ end subroutine split
 !!     replace aa with CCCC instances 3 to 5 [a b ab baaa aaCCCC CCCC CCCC
 !!     a a a aa aaaaaa]
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 !===================================================================================================================================
 function replace_str(targetline,old,new,ierr,range) result (newline)
@@ -4843,11 +4845,11 @@ end function replace_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    quote(3) - [M_CLI2:QUOTES] add quotes to string as if written with
 !!    list-directed input
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   function quote(str,mode,clip) result (quoted_str)
 !!
@@ -4855,12 +4857,12 @@ end function replace_str
 !!    character(len=*),optional,intent(in) :: mode
 !!    logical,optional,intent(in)          :: clip
 !!    character(len=:),allocatable         :: quoted_str
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    Add quotes to a CHARACTER variable as if it was written using
 !!    list-directed input. This is particularly useful for processing
 !!    strings to add to CSV files.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!    str         input string to add quotes to, using the rules of
 !!                list-directed input (single quotes are replaced by two
 !!                adjacent quotes)
@@ -4874,9 +4876,9 @@ end function replace_str
 !!                string. If CLIP
 !!                is .FALSE. spaces are not trimmed
 !!
-!!### RETURNS
+!!##RETURNS
 !!    quoted_str  The output string, which is based on adding quotes to STR.
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -4910,9 +4912,9 @@ end function replace_str
 !!        enddo
 !!     end program demo_quote
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 !-----------------------------------------------------------------------------------------------------------------------------------
 function quote(str,mode,clip) result (quoted_str)
@@ -4958,18 +4960,18 @@ end function quote
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    unquote(3) - [M_CLI2:QUOTES] remove quotes from string as if read
 !!    with list-directed input
 !!    (LICENSE:PD)
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   pure function unquote(quoted_str,esc) result (unquoted_str)
 !!
 !!    character(len=*),intent(in)          :: quoted_str
 !!    character(len=1),optional,intent(in) :: esc
 !!    character(len=:),allocatable         :: unquoted_str
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!    Remove quotes from a CHARACTER variable as if it was read using
 !!    list-directed input. This is particularly useful for processing
 !!    tokens read from input such as CSV files.
@@ -4977,7 +4979,7 @@ end function quote
 !!    Fortran can now read using list-directed input from an internal file,
 !!    which should handle quoted strings, but list-directed input does not
 !!    support escape characters, which UNQUOTE(3) does.
-!!### OPTIONS
+!!##OPTIONS
 !!    quoted_str  input string to remove quotes from, using the rules of
 !!                list-directed input (two adjacent quotes inside a quoted
 !!                region are replaced by a single quote, a single quote or
@@ -4986,10 +4988,10 @@ end function quote
 !!    esc         optional character used to protect the next quote
 !!                character from being processed as a quote, but simply as
 !!                a plain character.
-!!### RETURNS
+!!##RETURNS
 !!    unquoted_str  The output string, which is based on removing quotes
 !!                  from quoted_str.
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -5027,9 +5029,9 @@ end function quote
 !!       enddo
 !!       end program demo_unquote
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 !===================================================================================================================================
 pure function unquote(quoted_str,esc) result (unquoted_str)
@@ -5102,20 +5104,20 @@ end function unquote
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!
 !!    decodebase(3) - [M_CLI2:BASE] convert whole number string in base
 !!                     [2-36] to base 10 number
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   logical function decodebase(string,basein,out10)
 !!
 !!    character(len=*),intent(in)  :: string
 !!    integer,intent(in)           :: basein
 !!    integer,intent(out)          :: out10
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    Convert a numeric string representing a whole number in base BASEIN
 !!    to base 10. The function returns FALSE if BASEIN is not in the range
@@ -5124,7 +5126,7 @@ end function unquote
 !!
 !!    The letters A,B,...,Z represent 10,11,...,36 in the base > 10.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!    string   input string. It represents a whole number in
 !!             the base specified by BASEIN unless BASEIN is set
 !!             to zero. When BASEIN is zero STRING is assumed to
@@ -5133,7 +5135,7 @@ end function unquote
 !!    basein   base of input string; either 0 or from 2 to 36.
 !!    out10    output value in base 10
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -5164,7 +5166,7 @@ end function unquote
 !!
 !!      end program demo_decodebase
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    John S. Urban
 !!
 !!       Ref.: "Math matiques en Turbo-Pascal by
@@ -5173,7 +5175,7 @@ end function unquote
 !!
 !!    based on a F90 Version By J-P Moreau (www.jpmoreau.fr)
 !!
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 logical function decodebase(string,basein,out_baseten)
 
@@ -5252,12 +5254,12 @@ end function decodebase
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    locate_(3) - [M_CLI2] finds the index where a string is found or
 !!                  should be in a sorted array
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   subroutine locate_(list,value,place,ier,errmsg)
 !!
@@ -5268,7 +5270,7 @@ end function decodebase
 !!    integer, intent(out),optional         :: IER
 !!    character(len=*),intent(out),optional :: ERRMSG
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    LOCATE_(3) finds the index where the VALUE is found or should be
 !!    found in an array. The array must be sorted in descending order
@@ -5278,12 +5280,12 @@ end function decodebase
 !!    The array and list must be of the same type (CHARACTER,
 !!    DOUBLEPRECISION, REAL,INTEGER)
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!    VALUE         the value to locate in the list.
 !!    LIST          is the list array.
 !!
-!!### RETURNS
+!!##RETURNS
 !!    PLACE         is the subscript that the entry was found at if it is
 !!                  greater than zero(0).
 !!
@@ -5298,7 +5300,7 @@ end function decodebase
 !!
 !!    ERRMSG        description of any error
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Find if a string is in a sorted array, and insert the string into
@@ -5368,9 +5370,9 @@ end function decodebase
 !!     for "z" index is           -1           9
 !!    SIZE=9 z,xxx,c,b,aaa,[,ZZZZ,ZZZ,,
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    1989,2017 John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 subroutine locate_c(list,value,place,ier,errmsg)
 
@@ -5448,29 +5450,29 @@ end subroutine locate_c
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    remove_(3) - [M_CLI2] remove entry from an allocatable array at specified position
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   subroutine remove_(list,place)
 !!
 !!    character(len=:)|doubleprecision|real|integer,intent(inout) :: list(:)
 !!    integer, intent(out) :: PLACE
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    Remove a value from an allocatable array at the specified index.
 !!    The array is assumed to be sorted in descending order. It may be of
 !!    type CHARACTER, DOUBLEPRECISION, REAL, or INTEGER.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!    list    is the list array.
 !!    PLACE   is the subscript for the entry that should be removed
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Sample program
@@ -5506,9 +5508,9 @@ end subroutine locate_c
 !!     SIZE=8 bb,b,b,ab,aaa,ZZZ,Z,,
 !!     SIZE=7 bb,b,b,aaa,ZZZ,Z,,
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    1989,2017 John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 subroutine remove_c(list,place)
 
@@ -5572,11 +5574,11 @@ end subroutine remove_i
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    replace_(3) - [M_CLI2] replace entry in a string array at specified position
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   subroutine replace_(list,value,place)
 !!
@@ -5584,7 +5586,7 @@ end subroutine remove_i
 !!    character(len=:)|doubleprecision|real|integer,intent(in) :: list(:)
 !!    integer, intent(in)                                      :: place
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    replace a value in an allocatable array at the specified index. Unless the
 !!    array needs the string length to increase this is merely an assign of a value
@@ -5595,13 +5597,13 @@ end subroutine remove_i
 !!
 !!    The value and list must be of the same type.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!    VALUE         the value to place in the array
 !!    LIST          is the array.
 !!    PLACE         is the subscript that the entry should be placed at
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Replace key-value pairs in a dictionary
@@ -5660,9 +5662,9 @@ end subroutine remove_i
 !!    b==>value of b
 !!    a==>value of a again
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    1989,2017 John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 subroutine replace_c(list,value,place)
 
@@ -5735,11 +5737,11 @@ end subroutine replace_i
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    insert_(3) - [M_CLI2] insert entry into a string array at specified position
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!   subroutine insert_(list,value,place)
 !!
@@ -5747,19 +5749,19 @@ end subroutine replace_i
 !!    character(len=:)|doubleprecision|real|integer,intent(in) :: list(:)
 !!    integer,intent(in)    :: place
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!
 !!    Insert a value into an allocatable array at the specified index.
 !!    The list and value must be of the same type (CHARACTER, DOUBLEPRECISION,
 !!    REAL, or INTEGER)
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!
 !!    list    is the list array. Must be sorted in descending order.
 !!    value   the value to place in the array
 !!    PLACE   is the subscript that the entry should be placed at
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !!
 !! Find if a string is in a sorted array, and insert the string into
@@ -5814,9 +5816,9 @@ end subroutine replace_i
 !!     array is now SIZE=9 xxx,c,b,aaa,[,ZZZZ,ZZZ,ZZ,,
 !!     array is now SIZE=10 z,xxx,c,b,aaa,[,ZZZZ,ZZZ,ZZ,,
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!    1989,2017 John S. Urban
-!!### LICENSE
+!!##LICENSE
 !!    Public Domain
 subroutine insert_c(list,value,place)
 
@@ -6175,11 +6177,11 @@ end subroutine locate_key
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!### NAME
+!!##NAME
 !!    set_mode(3) - [ARGUMENTS:M_CLI2] turn on optional modes+
 !!    (LICENSE:PD)
 !!
-!!### SYNOPSIS
+!!##SYNOPSIS
 !!
 !!    subroutine set_mode(key,mode[,env_prefix])
 !!
@@ -6187,10 +6189,10 @@ end subroutine locate_key
 !!     logical,intent(in),optional :: mode
 !!     character(len=*),intent(in),optional :: env_prefix
 !!
-!!### DESCRIPTION
+!!##DESCRIPTION
 !!     Allow optional behaviors.
 !!
-!!### OPTIONS
+!!##OPTIONS
 !!    KEY    name of option
 !!
 !!    The following KEY values are allowed:
@@ -6237,7 +6239,7 @@ end subroutine locate_key
 !!                names are always the long names and are always converted
 !!                to uppercase.
 !!
-!!### EXAMPLES
+!!##EXAMPLES
 !!
 !! Sample program:
 !!
@@ -6286,9 +6288,9 @@ end subroutine locate_key
 !!       print all,'-t               ... ',lget('t')
 !!    end program demo_set_mode
 !!
-!!### AUTHOR
+!!##AUTHOR
 !!      John S. Urban, 2019
-!!### LICENSE
+!!##LICENSE
 !!      Public Domain
 !===================================================================================================================================
 elemental impure subroutine set_mode(key,mode,env_prefix)
